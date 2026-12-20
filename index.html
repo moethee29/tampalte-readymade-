@@ -1,0 +1,226 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="p:domain_verify" content="" />
+  <title>MY DIGITAL STORE — Freebies, Notion Systems & Digital Printables</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=JetBrains+Mono:wght@500;600&family=Plus+Jakarta+Sans:wght@600;700;800&display=swap" rel="stylesheet" />
+  <style>
+    :root { --brand: #FF500A; }
+    body { font-family: 'DM Sans', system-ui, sans-serif; }
+    h1, h2, h3, .font-display { font-family: 'Plus Jakarta Sans', system-ui, sans-serif; }
+    .font-mono { font-family: 'JetBrains Mono', monospace; }
+    .brand-bg { background-color: var(--brand); }
+    .brand-text { color: var(--brand); }
+    .brand-border { border-color: var(--brand); }
+  </style>
+</head>
+<body class="bg-slate-50 text-slate-900 min-h-screen flex flex-col">
+  <header class="bg-white border-b border-slate-200 sticky top-0 z-30">
+    <div class="max-w-6xl mx-auto px-4 sm:px-6 h-16 flex items-center justify-between gap-4">
+      <a href="#" class="flex items-center gap-3 min-w-0">
+        <img id="store-logo" src="https://ik.imagekit.io/wypbjws3i/1797474650778.jpg?updatedAt=1797474812280" alt="MY DIGITAL STORE" onerror="this.style.display='none';document.getElementById('logo-fallback').style.display='flex';" class="w-9 h-9 rounded-lg object-cover border border-slate-200 shrink-0" />
+        <div id="logo-fallback" class="hidden w-9 h-9 rounded-lg brand-bg text-white items-center justify-center font-display font-bold text-sm shrink-0">S</div>
+        <span class="font-display font-bold text-base sm:text-lg tracking-tight truncate">MY DIGITAL STORE</span>
+      </a>
+      <div class="flex items-center gap-3 shrink-0">
+        <button onclick="toggleCurrency()" id="currency-btn" class="px-3 py-1.5 rounded-lg border border-slate-200 text-xs font-semibold text-slate-700 hover:bg-slate-50 transition">
+          USD / MMK
+        </button>
+        <a href="https://t.me/mydigitalstore" target="_blank" rel="noopener noreferrer" class="brand-bg text-white px-4 py-2 rounded-lg text-xs font-semibold hover:opacity-90 transition whitespace-nowrap">
+          Telegram Support
+        </a>
+      </div>
+    </div>
+  </header>
+
+  <main class="max-w-6xl mx-auto w-full px-4 sm:px-6 py-8 sm:py-12 flex-1 space-y-10">
+    <section class="bg-white border border-slate-200 rounded-2xl p-6 sm:p-10 flex flex-col md:flex-row items-start md:items-center justify-between gap-6">
+      <div class="space-y-2 max-w-xl">
+        <p class="text-xs font-medium text-slate-500">1 USD = 5,000 MMK · Instant Digital Delivery</p>
+        <h1 class="font-display text-2xl sm:text-4xl font-extrabold tracking-tight text-slate-900">MY DIGITAL STORE</h1>
+        <p class="text-sm sm:text-base text-slate-600 leading-relaxed">Freebies, Notion Systems & Digital Printables</p>
+      </div>
+      <div class="flex flex-wrap gap-2 text-xs text-slate-600">
+        <span class="px-3 py-1.5 bg-slate-100 rounded-lg font-medium">USDT BEP20</span>
+        <span class="px-3 py-1.5 bg-slate-100 rounded-lg font-medium">BNB</span>
+        <span class="px-3 py-1.5 bg-slate-100 rounded-lg font-medium">KBZ Pay</span>
+        <span class="px-3 py-1.5 bg-slate-100 rounded-lg font-medium">Wave Money</span>
+      </div>
+    </section>
+
+    <section class="space-y-4">
+      <div class="flex items-center justify-between">
+        <h2 class="font-display text-lg font-bold text-slate-900">Featured Digital Products</h2>
+        <span class="text-xs text-slate-500" id="rate-display">1 USD = 5,000 MMK</span>
+      </div>
+      <div id="product-grid" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-5"></div>
+    </section>
+  </main>
+
+  <footer class="border-t border-slate-200 bg-white mt-12">
+    <div class="max-w-6xl mx-auto px-4 sm:px-6 py-6 flex flex-col sm:flex-row items-center justify-between gap-3 text-xs text-slate-500">
+      <span>&copy; 2026 MY DIGITAL STORE</span>
+      <div class="flex items-center gap-4">
+        <a href="mailto:support@mydigitalstore.com" class="hover:text-slate-800">support@mydigitalstore.com</a>
+        <a href="https://t.me/mydigitalstore" target="_blank" rel="noopener noreferrer" class="hover:text-slate-800">Telegram</a>
+      </div>
+    </div>
+  </footer>
+
+  <!-- Checkout Modal -->
+  <div id="checkout-modal" class="hidden fixed inset-0 bg-slate-900/50 backdrop-blur-xs z-50 flex items-center justify-center p-4">
+    <div class="bg-white border border-slate-200 rounded-2xl max-w-md w-full p-6 space-y-4 shadow-xl">
+      <div class="flex items-center justify-between border-b border-slate-100 pb-3">
+        <div>
+          <h3 id="modal-title" class="font-display font-bold text-base text-slate-900">Checkout</h3>
+          <p id="modal-price" class="text-xs text-slate-500 font-mono mt-0.5"></p>
+        </div>
+        <button onclick="closeCheckout()" class="w-8 h-8 rounded-lg hover:bg-slate-100 text-slate-500 font-bold">&times;</button>
+      </div>
+
+      <div class="grid grid-cols-2 gap-2 text-xs font-semibold">
+        <button onclick="selectMethod('usdt')" class="method-btn px-3 py-2 rounded-lg border border-slate-200 hover:border-slate-400">USDT (BEP20)</button>
+        <button onclick="selectMethod('bnb')" class="method-btn px-3 py-2 rounded-lg border border-slate-200 hover:border-slate-400">BNB (BEP20)</button>
+        <button onclick="selectMethod('kbz')" class="method-btn px-3 py-2 rounded-lg border border-slate-200 hover:border-slate-400">KBZ Pay</button>
+        <button onclick="selectMethod('wave')" class="method-btn px-3 py-2 rounded-lg border border-slate-200 hover:border-slate-400">Wave Money</button>
+      </div>
+
+      <div id="method-details" class="bg-slate-50 border border-slate-200 rounded-xl p-4 text-xs space-y-2"></div>
+
+      <div class="flex gap-2 pt-1">
+        <a id="external-nowpay" href="" target="_blank" rel="noopener noreferrer" class="flex-1 text-center py-2 rounded-lg border border-slate-200 text-xs font-semibold hover:bg-slate-50">NOWPayments</a>
+        <a id="external-rocketr" href="" target="_blank" rel="noopener noreferrer" class="flex-1 text-center py-2 rounded-lg border border-slate-200 text-xs font-semibold hover:bg-slate-50">Rocketr</a>
+      </div>
+    </div>
+  </div>
+
+  <script>
+    const STORE_CONFIG = {
+      name: "MY DIGITAL STORE",
+      rateNote: "1 USD = 5,000 MMK",
+      firebase: {
+        apiKey: "AIzaSyBFSOzRe4c6Hd57z2VYou-IMfPQ7DiHNpg",
+        authDomain: "sarpay-f4547.firebaseapp.com",
+        projectId: "sarpay-f4547",
+        storageBucket: "sarpay-f4547.firebasestorage.app",
+        messagingSenderId: "405355268245",
+        appId: "1:405355268245:web:d16104e32a0883fdd0f39c"
+      },
+      payments: {
+        usdtBep20: "0xcbc52E185cA430A9Fee9fD983E4Ca78A6cdED0B0",
+        bnb: "0xcbc52E185cA430A9Fee9fD983E4Ca78A6cdED0B0",
+        kbz: { name: "U Kyaw", phone: "09250534099", qr: "" },
+        wave: { name: "U Kyaw", phone: "09250534099", qr: "" }
+      },
+      autoPay: {
+        enabled: true,
+        mode: "manual_admin",
+        bscScanKey: "",
+        decimalOffsetMin: parseFloat("0.001") || 0.001,
+        timeoutMinutes: parseInt("15", 10) || 15
+      }
+    };
+
+    const PRODUCTS = [
+      { id: 1, title: "2026 Productivity Notion OS", category: "Template", priceUsd: 8, desc: "All-in-one planner, habit tracker, and project workspace." },
+      { id: 2, title: "Printable Aesthetic Planners", category: "PDF Bundle", priceUsd: 5, desc: "Minimalist daily, weekly, and monthly printable sheets." },
+      { id: 3, title: "Social Media Brand Kit", category: "Canva Pack", priceUsd: 12, desc: "45 editable templates for Instagram, Pinterest, and promos." }
+    ];
+
+    let showMMK = false;
+    let activeProduct = null;
+    const rateMatch = STORE_CONFIG.rateNote.replace(/,/g, "").match(/(\d{3,6})/);
+    const mmkRate = rateMatch ? parseInt(rateMatch[1], 10) : 5000;
+
+    function formatPrice(usd) {
+      return showMMK ? (usd * mmkRate).toLocaleString() + " MMK" : "$" + usd.toFixed(2) + " USD";
+    }
+
+    function renderProducts() {
+      const grid = document.getElementById("product-grid");
+      grid.innerHTML = PRODUCTS.map(p => `
+        <article class="bg-white border border-slate-200 rounded-xl p-5 flex flex-col justify-between gap-4 hover:border-slate-300 transition">
+          <div>
+            <p class="text-xs text-slate-500">${p.category}</p>
+            <h3 class="font-display font-bold text-base text-slate-900 mt-1">${p.title}</h3>
+            <p class="text-xs text-slate-600 mt-1.5 leading-relaxed">${p.desc}</p>
+          </div>
+          <div class="flex items-center justify-between pt-3 border-t border-slate-100">
+            <span class="font-mono font-semibold text-sm text-slate-900">${formatPrice(p.priceUsd)}</span>
+            <button onclick="openCheckout(${p.id})" class="brand-bg text-white px-3.5 py-1.5 rounded-lg text-xs font-semibold hover:opacity-90 transition">Buy Now</button>
+          </div>
+        </article>
+      `).join("");
+    }
+
+    function toggleCurrency() {
+      showMMK = !showMMK;
+      document.getElementById("currency-btn").textContent = showMMK ? "Showing MMK" : "USD / MMK";
+      renderProducts();
+    }
+
+    function openCheckout(id) {
+      activeProduct = PRODUCTS.find(p => p.id === id);
+      document.getElementById("modal-title").textContent = activeProduct.title;
+      document.getElementById("modal-price").textContent = "$" + activeProduct.priceUsd.toFixed(2) + " USD · " + (activeProduct.priceUsd * mmkRate).toLocaleString() + " MMK";
+      document.getElementById("checkout-modal").classList.remove("hidden");
+      selectMethod("usdt");
+    }
+
+    function closeCheckout() {
+      document.getElementById("checkout-modal").classList.add("hidden");
+    }
+
+    function selectMethod(method) {
+      const box = document.getElementById("method-details");
+      if (!activeProduct) return;
+      if (method === "usdt") {
+        const offset = STORE_CONFIG.autoPay.enabled ? (STORE_CONFIG.autoPay.decimalOffsetMin * 3) : 0;
+        const exact = (activeProduct.priceUsd + offset).toFixed(3);
+        box.innerHTML = `
+          <p class="font-semibold text-slate-800">Send exact USDT (BEP20)</p>
+          <p class="font-mono text-lg font-bold brand-text">${exact} USDT</p>
+          <p class="font-mono break-all bg-white p-2 rounded border border-slate-200">${STORE_CONFIG.payments.usdtBep20 || "Not configured"}</p>
+          <p class="text-slate-500">Mode: ${STORE_CONFIG.autoPay.mode} · Timeout: ${STORE_CONFIG.autoPay.timeoutMinutes} min</p>
+        `;
+      } else if (method === "bnb") {
+        box.innerHTML = `
+          <p class="font-semibold text-slate-800">BNB (BEP20) Wallet</p>
+          <p class="font-mono break-all bg-white p-2 rounded border border-slate-200">${STORE_CONFIG.payments.bnb || "Not configured"}</p>
+        `;
+      } else if (method === "kbz") {
+        const k = STORE_CONFIG.payments.kbz;
+        box.innerHTML = `
+          <p class="font-semibold text-slate-800">KBZ Pay · ${(activeProduct.priceUsd * mmkRate).toLocaleString()} MMK</p>
+          <p>Name: <strong>${k.name || "-"}</strong></p>
+          <p class="font-mono">Phone: <strong>${k.phone || "-"}</strong></p>
+          ${k.qr ? `<img src="${k.qr}" alt="KBZ QR" class="w-28 h-28 object-contain rounded border border-slate-200 bg-white mt-2" />` : ""}
+        `;
+      } else if (method === "wave") {
+        const w = STORE_CONFIG.payments.wave;
+        box.innerHTML = `
+          <p class="font-semibold text-slate-800">Wave Money · ${(activeProduct.priceUsd * mmkRate).toLocaleString()} MMK</p>
+          <p>Name: <strong>${w.name || "-"}</strong></p>
+          <p class="font-mono">Phone: <strong>${w.phone || "-"}</strong></p>
+          ${w.qr ? `<img src="${w.qr}" alt="Wave QR" class="w-28 h-28 object-contain rounded border border-slate-200 bg-white mt-2" />` : ""}
+        `;
+      }
+    }
+
+    (function init() {
+      const logo = document.getElementById("store-logo");
+      const fb = document.getElementById("logo-fallback");
+      fb.textContent = (STORE_CONFIG.name || "S").charAt(0).toUpperCase();
+      if (!logo.getAttribute("src")) {
+        logo.style.display = "none";
+        fb.style.display = "flex";
+      }
+      renderProducts();
+    })();
+  </script>
+</body>
+</html>
