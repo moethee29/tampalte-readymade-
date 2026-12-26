@@ -4,6 +4,7 @@
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
   <title>Funny ID Template Maker Pro - GBTK STUDIO</title>
+  <script src="https://cdn.jsdelivr.net/npm/qrcode-generator@1.4.4/qrcode.min.js"></script>
   <style>
     * { box-sizing: border-box; font-family: 'Segoe UI', Tahoma, 'Myanmar Text', sans-serif; }
     body { margin: 0; padding: 12px; background: #fdf2f8; color: #1f2937; }
@@ -102,6 +103,7 @@
       <button class="tab-btn active" data-tab="frontPage">1. Front ID Maker</button>
       <button class="tab-btn" data-tab="backPage" id="tabBackBtn">2. Back ID Editor (VIP)</button>
       <button class="tab-btn" data-tab="mockupPage" id="tabMockupBtn">3. Card Holder & BG (VIP)</button>
+      <button class="tab-btn" data-tab="dvPage" id="tabDvBtn">4. Funny DV Licence (VIP)</button>
     </div>
 
     <!-- PAGE 1: FRONT ID -->
@@ -260,6 +262,45 @@
         <button class="btn-primary" id="refreshMockupBtn">လက်ရှိ Front/Back ID များ ပြန်ယူမည်</button>
         <button class="btn-gray" id="resetMockupPosBtn">နေရာ/အရွယ်အစား Reset</button>
         <button class="btn-gold" id="downloadMockupBtn">Mockup HD PNG ဒေါင်းလုဒ်ဆွဲရန်</button>
+      </div>
+    </div>
+
+    <!-- PAGE 4: FUNNY DV LICENCE (FRONT + BACK + QR/BARCODE) -->
+    <div id="dvPage" class="page-section">
+      <div class="btn-group" style="justify-content:center; margin-bottom:10px;">
+        <button type="button" class="btn-primary" id="dvShowFrontBtn">DV Front</button>
+        <button type="button" class="btn-gray" id="dvShowBackBtn">DV Back (QR & Barcode)</button>
+      </div>
+
+      <div id="dvFrontWrap">
+        <div class="canvas-wrap">
+          <canvas id="dvFrontCanvas" width="900" height="560"></canvas>
+          <p class="tip">DV Front ပေါ်က စာလုံးများကို အောက်ပါအကွက်များတွင် ပြင်ဆင်နိုင်ပါသည်။</p>
+        </div>
+        <div class="grid" style="margin-bottom:10px;">
+          <div class="field"><label>DV Front Background ပုံ Upload (Optional)</label><input type="file" id="dvFrontBgUpload" accept="image/*" /></div>
+          <div class="field"><label>ဓာတ်ပုံ Upload (ကြောင်/ခွေး/သူငယ်ချင်းပုံ)</label><input type="file" id="dvPhotoUpload" accept="image/*" /></div>
+        </div>
+        <div id="dvFrontFieldsBox" class="grid"></div>
+        <div class="actions">
+          <button class="btn-primary" id="downloadDvFrontBtn">DV Front PNG ဒေါင်းလုဒ်ဆွဲရန်</button>
+        </div>
+      </div>
+
+      <div id="dvBackWrap" style="display:none;">
+        <div class="canvas-wrap">
+          <canvas id="dvBackCanvas" width="900" height="560"></canvas>
+          <p class="tip">QR Code နှင့် Barcode စာသားများကို အောက်တွင် ပြင်ဆင်နိုင်ပါသည်။</p>
+        </div>
+        <div class="grid" style="margin-bottom:10px;">
+          <div class="field"><label>DV Back Background ပုံ Upload (Optional)</label><input type="file" id="dvBackBgUpload" accept="image/*" /></div>
+          <div class="field"><label>QR Code စာသား (Edit)</label><input type="text" id="dvQrTextInput" value="TOM|B/00299/24|14/PPN(N)3496210" /></div>
+          <div class="field"><label>Barcode ဂဏန်း/စာသား (Edit)</label><input type="text" id="dvBarTextInput" value="Q1-048713-B0029924" /></div>
+        </div>
+        <div id="dvBackFieldsBox" class="grid"></div>
+        <div class="actions">
+          <button class="btn-primary" id="downloadDvBackBtn">DV Back PNG ဒေါင်းလုဒ်ဆွဲရန်</button>
+        </div>
       </div>
     </div>
   </div>
@@ -532,13 +573,16 @@
     }
 
     function switchTab(tabId) {
-      if ((tabId === "backPage" || tabId === "mockupPage") && !isVip && !isAdmin) { document.getElementById("payModal").style.display = "flex"; return; }
+      if ((tabId === "backPage" || tabId === "mockupPage" || tabId === "dvPage") && !isVip && !isAdmin) {
+        document.getElementById("payModal").style.display = "flex"; return;
+      }
       document.querySelectorAll(".page-section").forEach(el => el.classList.remove("active"));
       document.querySelectorAll(".tab-btn").forEach(el => el.classList.remove("active"));
       document.getElementById(tabId).classList.add("active");
       document.querySelector(`.tab-btn[data-tab="${tabId}"]`).classList.add("active");
       if (tabId === "backPage") drawBackCard();
       if (tabId === "mockupPage") drawMockup();
+      if (tabId === "dvPage") { drawDvFront(); drawDvBack(); }
     }
     document.querySelectorAll(".tab-btn").forEach(btn => btn.addEventListener("click", () => switchTab(btn.dataset.tab)));
     document.getElementById("newFeatureBtn").onclick = () => switchTab("backPage");
@@ -573,7 +617,7 @@
         }
       } catch (e) { console.log("Defaults:", e.message); }
       applyTelegramLink(); applyVipPricesUI(); renderUI(); renderBackUI(); renderReadymadeButtons(); renderOrderHistory();
-      drawCard(); drawBackCard(); drawMockup();
+      drawCard(); drawBackCard(); drawMockup(); renderDvInputs(); drawDvFront(); drawDvBack();
     }
 
     async function checkVipStatus() {
@@ -824,6 +868,145 @@
       };
     });
 
+    // --- PAGE 4: FUNNY DV LICENCE ---
+    const dvFrontCanvas = document.getElementById("dvFrontCanvas"), dvfctx = dvFrontCanvas.getContext("2d");
+    const dvBackCanvas = document.getElementById("dvBackCanvas"), dvbctx = dvBackCanvas.getContext("2d");
+    let dvFrontBg = null, dvBackBg = null, dvUserPhoto = null;
+
+    let dvFrontFields = [
+      { id: "dvNoMm", label: "အမှတ် (မြန်မာ)", value: "ခ/၀၀၅၉၉/၂၄", x: 295, y: 185, size: 25, color: "#111111" },
+      { id: "dvNoEn", label: "No. (EN)", value: "B/00299/24", x: 295, y: 222, size: 25, color: "#111111" },
+      { id: "dvNameMm", label: "အမည် (မြန်မာ)", value: "TOM", x: 295, y: 262, size: 25, color: "#111111" },
+      { id: "dvNameEn", label: "Name (EN)", value: "TOM", x: 295, y: 299, size: 25, color: "#111111" },
+      { id: "dvNrcMm", label: "မှတ်ပုံတင်အမှတ် (မြန်မာ)", value: "၁၄/ပပန(နိုင်)၃၄၉၆၂၁၀", x: 295, y: 338, size: 23, color: "#111111" },
+      { id: "dvNrcEn", label: "N.R.C No. (EN)", value: "14/PPN(N)3496210", x: 295, y: 374, size: 23, color: "#111111" },
+      { id: "dvDobMm", label: "မွေးသက္ကရာဇ် (မြန်မာ)", value: "၁၀-၁-၁၉၈၉", x: 295, y: 412, size: 23, color: "#111111" },
+      { id: "dvDobEn", label: "Date of Birth (EN)", value: "10-1-1989", x: 295, y: 446, size: 23, color: "#111111" },
+      { id: "dvBloodMm", label: "သွေးအုပ်စု (မြန်မာ)", value: "ဘီ", x: 295, y: 484, size: 23, color: "#111111" },
+      { id: "dvBloodEn", label: "Blood Type (EN)", value: "B", x: 295, y: 518, size: 23, color: "#111111" },
+      { id: "dvExpMm", label: "ကုန်ဆုံးရက် (မြန်မာ)", value: "၁၂-၉-၂၀၂၉", x: 295, y: 548, size: 20, color: "#111111" },
+      { id: "dvSign", label: "လက်မှတ်", value: "Meow~", x: 675, y: 468, size: 32, color: "#1f2937" }
+    ];
+
+    let dvBackFields = [
+      { id: "dvIssuedMm", label: "စတင်ထုတ်ပေးသည့်နှစ် (MM)", value: "၂၀၀၄", x: 270, y: 52, size: 25, color: "#111111" },
+      { id: "dvIssuedEn", label: "Issued Year (EN)", value: "2004", x: 805, y: 52, size: 25, color: "#111111" },
+      { id: "dvClassMm", label: "ခွင့်ပြုလိုင်စင် (MM)", value: "ခ", x: 105, y: 245, size: 26, color: "#111111" },
+      { id: "dvClassEn", label: "Licence Class (EN)", value: "B", x: 105, y: 315, size: 26, color: "#111111" },
+      { id: "dvVehMm", label: "မောင်းနှင်ခွင့်ရှိသည့်ယာဉ် (MM)", value: "(၃)တန်အထိ ကိုယ်ပိုင်မော်တော်ယာဉ်များ", x: 225, y: 245, size: 21, color: "#111111" },
+      { id: "dvVehEn", label: "Vehicle Class (EN)", value: "Up to 3 tons (Except Commercial Vehicles)", x: 225, y: 315, size: 21, color: "#111111" },
+      { id: "dvAddrMm", label: "လိပ်စာ (MM)", value: "၁၂၃၄၊ ပေါင်းလောင်းရပ်ကွက်၊ နေပြည်တော်", x: 135, y: 376, size: 20, color: "#111111" },
+      { id: "dvAddrEn", label: "Address (EN)", value: "1234, PAUNG LAUNG QTR, NAY PYI TAW", x: 135, y: 408, size: 19, color: "#111111" },
+      { id: "dvSerial", label: "ညာဘက်ထောင်လိုက် အမှတ်", value: "Q1-048713", x: 865, y: 265, size: 28, color: "#111111" }
+    ];
+
+    function renderDvInputs() {
+      const fBox = document.getElementById("dvFrontFieldsBox"); fBox.innerHTML = "";
+      dvFrontFields.forEach(f => {
+        const d = document.createElement("div"); d.className = "field";
+        const l = document.createElement("label"); l.textContent = f.label;
+        const i = document.createElement("input"); i.type = "text"; i.value = f.value;
+        i.oninput = e => { f.value = e.target.value; drawDvFront(); };
+        d.append(l, i); fBox.appendChild(d);
+      });
+      const bBox = document.getElementById("dvBackFieldsBox"); bBox.innerHTML = "";
+      dvBackFields.forEach(f => {
+        const d = document.createElement("div"); d.className = "field";
+        const l = document.createElement("label"); l.textContent = f.label;
+        const i = document.createElement("input"); i.type = "text"; i.value = f.value;
+        i.oninput = e => { f.value = e.target.value; drawDvBack(); };
+        d.append(l, i); bBox.appendChild(d);
+      });
+    }
+
+    function drawDvFront() {
+      dvfctx.clearRect(0, 0, dvFrontCanvas.width, dvFrontCanvas.height);
+      if (dvFrontBg) dvfctx.drawImage(dvFrontBg, 0, 0, dvFrontCanvas.width, dvFrontCanvas.height);
+      else {
+        const g = dvfctx.createLinearGradient(0, 0, dvFrontCanvas.width, dvFrontCanvas.height);
+        g.addColorStop(0, "#d9f99d"); g.addColorStop(0.5, "#bbf7d0"); g.addColorStop(1, "#a7f3d0");
+        dvfctx.fillStyle = g; drawRoundRect(dvfctx, 0, 0, dvFrontCanvas.width, dvFrontCanvas.height, 28); dvfctx.fill();
+        dvfctx.fillStyle = "#065f46"; dvfctx.textAlign = "center"; dvfctx.font = 'bold 34px "Myanmar Text", sans-serif';
+        dvfctx.fillText("ကုန်းလမ်းပို့ဆောင်ရေးညွှန်ကြားမှုဦးစီးဌာန", 480, 68);
+        dvfctx.font = 'bold 28px Arial, sans-serif'; dvfctx.fillText("MYANMAR DRIVING LICENCE", 480, 110);
+        dvfctx.fillStyle = "#111111"; dvfctx.textAlign = "left"; dvfctx.font = 'bold 22px "Myanmar Text", sans-serif';
+        [["အမှတ်", 185], ["No.", 222], ["အမည်", 262], ["Name", 299], ["မှတ်ပုံတင်အမှတ်", 338], ["N.R.C No.", 374], ["မွေးသက္ကရာဇ်", 412], ["Date of Birth", 446], ["သွေးအုပ်စု", 484], ["Blood Type", 518], ["ကုန်ဆုံးရက်", 548]]
+          .forEach(([txt, y]) => dvfctx.fillText(txt + "  -", 40, y));
+        dvfctx.fillStyle = "#ffffff"; dvfctx.fillRect(625, 165, 225, 260);
+        dvfctx.strokeStyle = "#065f46"; dvfctx.lineWidth = 2; dvfctx.strokeRect(625, 165, 225, 260);
+        dvfctx.fillStyle = "#111111"; dvfctx.textAlign = "center"; dvfctx.font = 'bold 20px "Myanmar Text", sans-serif';
+        dvfctx.fillText("ညွှန်ကြားရေးမှူး(ယာဉ်စစ်)", 738, 520);
+      }
+      if (dvUserPhoto) drawPhotoCover(dvfctx, dvUserPhoto, 625, 165, 225, 260);
+      dvfctx.textAlign = "left";
+      dvFrontFields.forEach(f => { dvfctx.fillStyle = f.color || "#111111"; dvfctx.font = `bold ${f.size || 22}px "Myanmar Text", Arial, sans-serif`; dvfctx.fillText(f.value || "", f.x, f.y); });
+    }
+
+    function drawBarcodeOnCanvas(c, text, x, y, w, h) {
+      const str = String(text || "000000"); c.fillStyle = "#ffffff"; c.fillRect(x, y, w, h); c.fillStyle = "#111111";
+      let seed = 0; for (let i = 0; i < str.length; i++) seed += str.charCodeAt(i) * (i + 1);
+      const bars = Math.max(48, str.length * 4), step = w / bars;
+      for (let i = 0; i < bars; i++) {
+        if (((seed * (i + 3) + i * 17) % 11) > 4 || i < 2 || i > bars - 3) c.fillRect(x + i * step, y, Math.max(1, step * 0.72), h);
+      }
+    }
+
+    function drawQrOnCanvas(c, text, x, y, size) {
+      if (typeof qrcode === "undefined") { c.fillStyle = "#111"; c.fillRect(x, y, size, size); return; }
+      const qr = qrcode(0, "M"); qr.addData(String(text || "DV-LICENCE")); qr.make();
+      const count = qr.getModuleCount(), cell = size / count;
+      c.fillStyle = "#ffffff"; c.fillRect(x - 4, y - 4, size + 8, size + 8); c.fillStyle = "#111111";
+      for (let r = 0; r < count; r++) for (let col = 0; col < count; col++) if (qr.isDark(r, col)) c.fillRect(x + col * cell, y + r * cell, cell + 0.4, cell + 0.4);
+    }
+
+    function drawDvBack() {
+      dvbctx.clearRect(0, 0, dvBackCanvas.width, dvBackCanvas.height);
+      if (dvBackBg) dvbctx.drawImage(dvBackBg, 0, 0, dvBackCanvas.width, dvBackCanvas.height);
+      else {
+        dvbctx.fillStyle = "#ffffff"; drawRoundRect(dvbctx, 0, 0, dvBackCanvas.width, dvBackCanvas.height, 24); dvbctx.fill();
+        dvbctx.fillStyle = "#111111"; dvbctx.font = 'bold 24px "Myanmar Text", sans-serif';
+        dvbctx.fillText("စတင်ထုတ်ပေးသည့်နှစ် -", 28, 52); dvbctx.fillText("Issued Year -", 640, 52);
+        dvbctx.fillStyle = "#111111"; dvbctx.fillRect(0, 74, 900, 56);
+        dvbctx.fillStyle = "#ffffff"; dvbctx.textAlign = "center"; dvbctx.font = "bold 28px Arial, sans-serif";
+        dvbctx.fillText("ROAD TRANSPORT ADMINISTRATION DEPARTMENT", 450, 112);
+        dvbctx.strokeStyle = "#111111"; dvbctx.lineWidth = 2; dvbctx.strokeRect(24, 150, 795, 195);
+        dvbctx.beginPath(); dvbctx.moveTo(200, 150); dvbctx.lineTo(200, 345); dvbctx.moveTo(24, 210); dvbctx.lineTo(819, 210); dvbctx.stroke();
+        dvbctx.fillStyle = "#111111"; dvbctx.textAlign = "center"; dvbctx.font = 'bold 20px "Myanmar Text", sans-serif';
+        dvbctx.fillText("ခွင့်ပြုလိုင်စင်", 112, 178); dvbctx.fillText("Licence Class", 112, 200);
+        dvbctx.fillText("မောင်းနှင်ခွင့်ရှိသည့်ယာဉ်", 510, 178); dvbctx.fillText("Vehicle Class", 510, 200);
+        dvbctx.textAlign = "left"; dvbctx.fillText("လိပ်စာ -", 28, 376); dvbctx.fillText("Address -", 28, 408);
+      }
+      dvBackFields.forEach(f => {
+        if (f.id === "dvSerial") {
+          dvbctx.save(); dvbctx.translate(f.x, f.y); dvbctx.rotate(-Math.PI / 2);
+          dvbctx.fillStyle = f.color || "#111111"; dvbctx.textAlign = "center"; dvbctx.font = `bold ${f.size || 28}px Arial, sans-serif`;
+          dvbctx.fillText(f.value || "", 0, 0); dvbctx.restore();
+        } else {
+          dvbctx.fillStyle = f.color || "#111111"; dvbctx.textAlign = "left"; dvbctx.font = `bold ${f.size || 22}px "Myanmar Text", Arial, sans-serif`;
+          dvbctx.fillText(f.value || "", f.x, f.y);
+        }
+      });
+      drawBarcodeOnCanvas(dvbctx, document.getElementById("dvBarTextInput").value, 40, 442, 690, 88);
+      drawQrOnCanvas(dvbctx, document.getElementById("dvQrTextInput").value, 755, 422, 118);
+    }
+
+    document.getElementById("dvShowFrontBtn").onclick = () => {
+      document.getElementById("dvFrontWrap").style.display = "block"; document.getElementById("dvBackWrap").style.display = "none";
+      document.getElementById("dvShowFrontBtn").className = "btn-primary"; document.getElementById("dvShowBackBtn").className = "btn-gray"; drawDvFront();
+    };
+    document.getElementById("dvShowBackBtn").onclick = () => {
+      document.getElementById("dvFrontWrap").style.display = "none"; document.getElementById("dvBackWrap").style.display = "block";
+      document.getElementById("dvShowBackBtn").className = "btn-primary"; document.getElementById("dvShowFrontBtn").className = "btn-gray"; drawDvBack();
+    };
+    document.getElementById("dvFrontBgUpload").onchange = e => loadImage(e.target.files[0], img => { dvFrontBg = img; drawDvFront(); });
+    document.getElementById("dvBackBgUpload").onchange = e => loadImage(e.target.files[0], img => { dvBackBg = img; drawDvBack(); });
+    document.getElementById("dvPhotoUpload").onchange = e => loadImage(e.target.files[0], img => { dvUserPhoto = img; drawDvFront(); });
+    document.getElementById("dvQrTextInput").oninput = drawDvBack;
+    document.getElementById("dvBarTextInput").oninput = drawDvBack;
+    document.getElementById("downloadDvFrontBtn").onclick = () => downloadCanvas(dvFrontCanvas, "funny-dv-front.png");
+    document.getElementById("downloadDvBackBtn").onclick = () => downloadCanvas(dvBackCanvas, "funny-dv-back.png");
+
+    // --- Downloads ---
     function downloadCanvas(cnv, filename) { const a = document.createElement("a"); a.download = filename; a.href = cnv.toDataURL("image/png"); a.click(); }
     document.getElementById("downloadBtn").onclick = () => { if (isVip || isAdmin) { drawCard(false); downloadCanvas(canvas, "funny-id-front-vip.png"); drawCard(true); } else document.getElementById("payModal").style.display = "flex"; };
     document.getElementById("downloadFreeBtn").onclick = () => { document.getElementById("payModal").style.display = "none"; drawCard(true); downloadCanvas(canvas, "funny-id-preview.png"); };
