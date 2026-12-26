@@ -313,10 +313,11 @@
           <div><label>Seal Size: <span id="dvSealSizeVal">120</span>px</label><input type="range" id="dvSealSizeRange" min="50" max="240" value="120" style="width:100%;" /></div>
         </div>
         <div class="toolbar" style="background:#eef2ff; border-color:#c7d2fe;">
-          <div><label>Photo X: <span id="dvPhXVal">625</span></label><input type="range" id="dvPhXRange" min="0" max="800" value="625" style="width:100%;" /></div>
-          <div><label>Photo Y: <span id="dvPhYVal">165</span></label><input type="range" id="dvPhYRange" min="0" max="450" value="165" style="width:100%;" /></div>
-          <div><label>Photo Width: <span id="dvPhWVal">225</span></label><input type="range" id="dvPhWRange" min="80" max="400" value="225" style="width:100%;" /></div>
-          <div><label>Photo Height: <span id="dvPhHVal">260</span></label><input type="range" id="dvPhHRange" min="80" max="420" value="260" style="width:100%;" /></div>
+          <div><label>Photo X: <span id="dvPhXVal">653</span></label><input type="range" id="dvPhXRange" min="0" max="800" value="653" style="width:100%;" /></div>
+          <div><label>Photo Y: <span id="dvPhYVal">146</span></label><input type="range" id="dvPhYRange" min="0" max="450" value="146" style="width:100%;" /></div>
+          <div><label>Photo Width: <span id="dvPhWVal">204</span></label><input type="range" id="dvPhWRange" min="80" max="400" value="204" style="width:100%;" /></div>
+          <div><label>Photo Height: <span id="dvPhHVal">244</span></label><input type="range" id="dvPhHRange" min="80" max="420" value="244" style="width:100%;" /></div>
+          <div><button type="button" class="btn-primary" id="dvAutoFitPhotoBtn" style="width:100%;">ကွက်တိပြန်ချိန်မည် (Reset Photo)</button></div>
         </div>
         <div class="grid" style="margin-bottom:10px;">
           <div class="field"><label>DV Front Background ပုံ Upload (Optional)</label><input type="file" id="dvFrontBgUpload" accept="image/*" /></div>
@@ -609,7 +610,7 @@
     let mockupCustomBg = null, mockupFrontOverride = null, mockupBackOverride = null;
     let dvFrontBg = null, dvBackBg = null, dvUserPhoto = null, dvSealImg = null;
     let dvSealPos = { x: 695, y: 215 };
-    let dvPhotoBox = { x: 625, y: 165, w: 225, h: 260 };
+    let dvPhotoBox = { x: 653, y: 146, w: 204, h: 244 };
 
     const canvas = document.getElementById("idCanvas"), ctx = canvas.getContext("2d");
     const backCanvas = document.getElementById("backCanvas"), bctx = backCanvas.getContext("2d");
@@ -835,18 +836,22 @@
     attachDrag(backCanvas, () => backFields, () => backActiveId, id => backActiveId = id, syncBackToolbar, () => drawBackCard());
     attachDrag(dvBackCanvas, () => dvBackFields, () => dvbActiveId, id => dvbActiveId = id, syncDvbToolbar, () => drawDvBack());
 
-    // Special Drag for DV Front (Text + Seal + Photo Box)
+    function syncDvPhotoSliders() {
+      document.getElementById("dvPhXRange").value = dvPhotoBox.x; document.getElementById("dvPhXVal").textContent = dvPhotoBox.x;
+      document.getElementById("dvPhYRange").value = dvPhotoBox.y; document.getElementById("dvPhYVal").textContent = dvPhotoBox.y;
+      document.getElementById("dvPhWRange").value = dvPhotoBox.w; document.getElementById("dvPhWVal").textContent = dvPhotoBox.w;
+      document.getElementById("dvPhHRange").value = dvPhotoBox.h; document.getElementById("dvPhHVal").textContent = dvPhotoBox.h;
+    }
+
     let dvfDragMode = null, dvfOffX = 0, dvfOffY = 0;
     const getDvfPos = e => { const r = dvFrontCanvas.getBoundingClientRect(), cx = e.touches ? e.touches[0].clientX : e.clientX, cy = e.touches ? e.touches[0].clientY : e.clientY; return { x: (cx - r.left) * (dvFrontCanvas.width / r.width), y: (cy - r.top) * (dvFrontCanvas.height / r.height) }; };
     const dvfStart = e => {
       const p = getDvfPos(e);
       const sealSize = Number(document.getElementById("dvSealSizeRange").value) || 120;
-      // 1. Check Seal Hit
       if (Math.hypot(p.x - dvSealPos.x, p.y - dvSealPos.y) <= sealSize / 2) {
         dvfDragMode = "seal"; dvfOffX = p.x - dvSealPos.x; dvfOffY = p.y - dvSealPos.y;
         if (e.cancelable) e.preventDefault(); return;
       }
-      // 2. Check Text Hit
       for (let i = dvFrontFields.length - 1; i >= 0; i--) {
         const f = dvFrontFields[i];
         dvfctx.font = `bold ${f.size}px ${f.font}`;
@@ -856,7 +861,6 @@
           syncDvfToolbar(); if (e.cancelable) e.preventDefault(); return;
         }
       }
-      // 3. Check Photo Box Hit
       if (p.x >= dvPhotoBox.x && p.x <= dvPhotoBox.x + dvPhotoBox.w && p.y >= dvPhotoBox.y && p.y <= dvPhotoBox.y + dvPhotoBox.h) {
         dvfDragMode = "photo"; dvfOffX = p.x - dvPhotoBox.x; dvfOffY = p.y - dvPhotoBox.y;
         if (e.cancelable) e.preventDefault();
@@ -866,13 +870,8 @@
       if (!dvfDragMode) return;
       const p = getDvfPos(e);
       if (dvfDragMode === "seal") { dvSealPos.x = Math.round(p.x - dvfOffX); dvSealPos.y = Math.round(p.y - dvfOffY); }
-      else if (dvfDragMode === "photo") {
-        dvPhotoBox.x = Math.round(p.x - dvfOffX); dvPhotoBox.y = Math.round(p.y - dvfOffY);
-        document.getElementById("dvPhXRange").value = dvPhotoBox.x; document.getElementById("dvPhXVal").textContent = dvPhotoBox.x;
-        document.getElementById("dvPhYRange").value = dvPhotoBox.y; document.getElementById("dvPhYVal").textContent = dvPhotoBox.y;
-      } else if (dvfDragMode === "text") {
-        const f = getDvfActive(); if (f) { f.x = Math.round(p.x - dvfOffX); f.y = Math.round(p.y - dvfOffY); }
-      }
+      else if (dvfDragMode === "photo") { dvPhotoBox.x = Math.round(p.x - dvfOffX); dvPhotoBox.y = Math.round(p.y - dvfOffY); syncDvPhotoSliders(); }
+      else if (dvfDragMode === "text") { const f = getDvfActive(); if (f) { f.x = Math.round(p.x - dvfOffX); f.y = Math.round(p.y - dvfOffY); } }
       drawDvFront(); if (e.cancelable) e.preventDefault();
     };
     dvFrontCanvas.addEventListener("mousedown", dvfStart); window.addEventListener("mousemove", dvfMove); window.addEventListener("mouseup", () => dvfDragMode = null);
@@ -1078,12 +1077,10 @@
         dvfctx.fillText("ညွှန်ကြားရေးမှူး(ယာဉ်စစ်)", 738, 520);
       }
       if (dvUserPhoto) drawPhotoCover(dvfctx, dvUserPhoto, dvPhotoBox.x, dvPhotoBox.y, dvPhotoBox.w, dvPhotoBox.h);
-
       const sealBlur = Number(document.getElementById("dvSealBlurRange").value) || 0;
       const sealOp = (Number(document.getElementById("dvSealOpRange").value) || 75) / 100;
       const sealSize = Number(document.getElementById("dvSealSizeRange").value) || 120;
       drawDefaultSeal(dvfctx, dvSealPos.x, dvSealPos.y, sealSize, sealBlur, sealOp);
-
       dvfctx.textAlign = "left";
       dvFrontFields.forEach(f => {
         dvfctx.save(); dvfctx.filter = f.blur > 0 ? `blur(${f.blur}px)` : "none";
@@ -1132,17 +1129,17 @@
       drawQrOnCanvas(dvbctx, document.getElementById("dvQrTextInput").value, 755, 422, 118);
     }
 
-    // DV Photo Box Sliders
     ["dvPhXRange", "dvPhYRange", "dvPhWRange", "dvPhHRange"].forEach(id => {
       document.getElementById(id).oninput = e => {
         const val = Number(e.target.value);
-        if (id === "dvPhXRange") { dvPhotoBox.x = val; document.getElementById("dvPhXVal").textContent = val; }
-        if (id === "dvPhYRange") { dvPhotoBox.y = val; document.getElementById("dvPhYVal").textContent = val; }
-        if (id === "dvPhWRange") { dvPhotoBox.w = val; document.getElementById("dvPhWVal").textContent = val; }
-        if (id === "dvPhHRange") { dvPhotoBox.h = val; document.getElementById("dvPhHVal").textContent = val; }
-        drawDvFront();
+        if (id === "dvPhXRange") dvPhotoBox.x = val;
+        if (id === "dvPhYRange") dvPhotoBox.y = val;
+        if (id === "dvPhWRange") dvPhotoBox.w = val;
+        if (id === "dvPhHRange") dvPhotoBox.h = val;
+        syncDvPhotoSliders(); drawDvFront();
       };
     });
+    document.getElementById("dvAutoFitPhotoBtn").onclick = () => { dvPhotoBox = { x: 653, y: 146, w: 204, h: 244 }; syncDvPhotoSliders(); drawDvFront(); };
 
     document.getElementById("dvfActiveSelect").onchange = e => { dvfActiveId = e.target.value; syncDvfToolbar(); };
     document.getElementById("dvfFontSelect").onchange = e => { const f = getDvfActive(); if (f) { f.font = e.target.value; drawDvFront(); } };
