@@ -29,9 +29,7 @@
       background: #fff; color: #9d174d; font-weight: 700; cursor: pointer; font-size: 0.85rem;
     }
     .tab-btn.active { background: #db2777; color: #fff; border-color: #db2777; }
-    .btn-vip-feature {
-      background: linear-gradient(135deg, #7c3aed, #db2777); color: #fff; border: none;
-    }
+    .btn-vip-feature { background: linear-gradient(135deg, #7c3aed, #db2777); color: #fff; border: none; }
     .canvas-wrap {
       text-align: center; background: #f9fafb; padding: 8px;
       border-radius: 12px; border: 2px dashed #f9a8d4; margin-bottom: 12px; touch-action: none;
@@ -48,12 +46,9 @@
       gap: 8px; align-items: end;
     }
     .readymade-bar {
-      background: #fdf2f8; border: 1px solid #f9a8d4; padding: 10px; border-radius: 12px;
-      margin-bottom: 12px;
+      background: #fdf2f8; border: 1px solid #f9a8d4; padding: 10px; border-radius: 12px; margin-bottom: 12px;
     }
-    .readymade-list {
-      display: flex; flex-wrap: wrap; gap: 6px; margin-top: 6px;
-    }
+    .readymade-list { display: flex; flex-wrap: wrap; gap: 6px; margin-top: 6px; }
     .btn-rm {
       background: #fff; border: 1px solid #db2777; color: #be185d;
       padding: 6px 10px; border-radius: 8px; font-size: 0.8rem; font-weight: 700; cursor: pointer;
@@ -89,6 +84,7 @@
     .modal h2 { margin-top: 0; font-size: 1.1rem; color: #be185d; }
     .card-box { background: #f9fafb; border: 1px solid #e5e7eb; border-radius: 10px; padding: 10px; margin-bottom: 10px; }
     .row-flex { display: flex; gap: 6px; margin-bottom: 6px; align-items: center; flex-wrap: wrap; }
+    .save-status { font-size: 0.78rem; color: #059669; font-weight: 700; margin-left: 6px; }
   </style>
 </head>
 <body>
@@ -102,34 +98,25 @@
       </div>
     </div>
 
-    <!-- Navigation Tabs -->
     <div class="nav-tabs">
       <button class="tab-btn active" data-tab="frontPage">1. Front ID Maker</button>
       <button class="tab-btn" data-tab="backPage" id="tabBackBtn">2. Back ID Editor (VIP)</button>
       <button class="tab-btn" data-tab="mockupPage" id="tabMockupBtn">3. Card Holder & BG (VIP)</button>
     </div>
 
-    <!-- ==================== PAGE 1: FRONT ID ==================== -->
+    <!-- PAGE 1: FRONT ID -->
     <div id="frontPage" class="page-section active">
       <div class="canvas-wrap">
         <canvas id="idCanvas" width="900" height="580"></canvas>
         <p class="tip">Canvas ပေါ်က စာလုံးများကို လက်/မောက်စ်ဖြင့် ဆွဲရွှေ့နိုင်ပါသည်။</p>
       </div>
-
       <div class="readymade-bar">
         <label>Readymade Front ID Templates</label>
         <div id="frontReadymadeList" class="readymade-list"></div>
       </div>
-
       <div class="toolbar">
-        <div>
-          <label>ရွေးထားသော စာသား</label>
-          <select id="activeFieldSelect"></select>
-        </div>
-        <div>
-          <label>Font Style</label>
-          <select id="fontStyleSelect"></select>
-        </div>
+        <div><label>ရွေးထားသော စာသား</label><select id="activeFieldSelect"></select></div>
+        <div><label>Font Style</label><select id="fontStyleSelect"></select></div>
         <div>
           <label>Size (+ / -) & Color</label>
           <div class="btn-group">
@@ -149,48 +136,31 @@
           </div>
         </div>
       </div>
-
       <div class="grid" style="margin-bottom:10px;">
-        <div class="field">
-          <label>Front နောက်ခံ Template ပုံ Upload (Optional)</label>
-          <input type="file" id="bgUpload" accept="image/*" />
-        </div>
-        <div class="field">
-          <label>ထည့်မည့်ပုံ (ကြောင်/ခွေး/သူငယ်ချင်းပုံ)</label>
-          <input type="file" id="photoUpload" accept="image/*" />
-        </div>
+        <div class="field"><label>Front နောက်ခံ Template ပုံ Upload (Optional)</label><input type="file" id="bgUpload" accept="image/*" /></div>
+        <div class="field"><label>ထည့်မည့်ပုံ (ကြောင်/ခွေး/သူငယ်ချင်းပုံ)</label><input type="file" id="photoUpload" accept="image/*" /></div>
       </div>
-
       <div id="fieldsContainer" class="grid"></div>
-
       <div class="actions">
         <button class="btn-primary" id="downloadBtn">Front ID PNG ဒေါင်းလုဒ်ဆွဲရန်</button>
-        <button class="btn-gold" id="openPayBtn">VIP Unlock (Watermark ဖြုတ်ရန်)</button>
+        <button class="btn-gold" id="openPayBtn">VIP Unlock (Auto Payment)</button>
         <button class="btn-gray" id="resetBtn">အားလုံးရှင်းမည်</button>
       </div>
     </div>
 
-    <!-- ==================== PAGE 2: BACK ID EDITOR (VIP) ==================== -->
+    <!-- PAGE 2: BACK ID EDITOR (VIP) -->
     <div id="backPage" class="page-section">
       <div class="canvas-wrap">
         <canvas id="backCanvas" width="900" height="580"></canvas>
         <p class="tip">Back ID ပေါ်က စာလုံးများကိုလည်း လက်/မောက်စ်ဖြင့် ဆွဲရွှေ့နိုင်ပါသည်။</p>
       </div>
-
       <div class="readymade-bar">
         <label>Readymade Back ID Templates</label>
         <div id="backReadymadeList" class="readymade-list"></div>
       </div>
-
       <div class="toolbar">
-        <div>
-          <label>ရွေးထားသော စာသား (Back)</label>
-          <select id="backActiveSelect"></select>
-        </div>
-        <div>
-          <label>Font Style</label>
-          <select id="backFontSelect"></select>
-        </div>
+        <div><label>ရွေးထားသော စာသား (Back)</label><select id="backActiveSelect"></select></div>
+        <div><label>Font Style</label><select id="backFontSelect"></select></div>
         <div>
           <label>Size (+ / -) & Color</label>
           <div class="btn-group">
@@ -210,38 +180,29 @@
           </div>
         </div>
       </div>
-
       <div class="grid" style="margin-bottom:10px;">
-        <div class="field">
-          <label>Back ID နောက်ခံ Template ပုံ Upload (Optional)</label>
-          <input type="file" id="backBgUpload" accept="image/*" />
-        </div>
-        <div class="field">
-          <label>လက်ဗွေ (Fingerprint) ပုံ Upload (Optional)</label>
-          <input type="file" id="fingerprintUpload" accept="image/*" />
-        </div>
+        <div class="field"><label>Back ID နောက်ခံ Template ပုံ Upload (Optional)</label><input type="file" id="backBgUpload" accept="image/*" /></div>
+        <div class="field"><label>လက်ဗွေ (Fingerprint) ပုံ Upload (Optional)</label><input type="file" id="fingerprintUpload" accept="image/*" /></div>
       </div>
-
       <div id="backFieldsContainer" class="grid"></div>
-
       <div class="actions">
         <button class="btn-primary" id="downloadBackBtn">Back ID PNG ဒေါင်းလုဒ်ဆွဲရန်</button>
         <button class="btn-vip-feature" id="sendToMockupBtn">Mockup Studio သို့ ပို့မည်</button>
       </div>
     </div>
 
-    <!-- ==================== PAGE 3: CARD HOLDER & BG MOCKUP (VIP) ==================== -->
+    <!-- PAGE 3: CARD HOLDER & BG MOCKUP (VIP) -->
     <div id="mockupPage" class="page-section">
       <div class="canvas-wrap">
         <canvas id="mockupCanvas" width="1080" height="800"></canvas>
         <p class="tip">Canvas ပေါ်က ကတ်များကို လက်/မောက်စ်ဖြင့် ဆွဲရွှေ့နိုင်ပါသည်။</p>
       </div>
-
       <div class="toolbar">
         <div>
           <label>Card Holder Design</label>
           <select id="holderStyleSelect">
             <option value="sideBySide">Side by Side (ဘေးချင်းယှဉ်)</option>
+            <option value="plasticCard">Clear Plastic Card Case (ပလတ်စတစ်ကတ်အိတ်)</option>
             <option value="lanyard">Clear Vertical Lanyard (လည်ဆွဲကြိုးပါ)</option>
             <option value="sleeve">Leather Wallet Sleeve (သားရေအိတ်ပုံစံ)</option>
             <option value="tilted">Tilted Realistic Cards (စောင်းတင်ထားပုံ)</option>
@@ -272,30 +233,13 @@
           </div>
         </div>
       </div>
-
       <div class="toolbar" style="background:#f3f4f6; border-color:#d1d5db;">
-        <div>
-          <label>Rotate (စောင်းအနေအထား): <span id="mkRotVal">0°</span></label>
-          <input type="range" id="mkRotateRange" min="-45" max="45" value="0" style="width:100%;" />
-        </div>
-        <div>
-          <label>Shadow Blur (အရိပ်မှုန်): <span id="shBlurVal">24</span></label>
-          <input type="range" id="shBlurRange" min="0" max="60" value="24" style="width:100%;" />
-        </div>
-        <div>
-          <label>Shadow X (ဘယ်/ညာ): <span id="shXVal">0</span></label>
-          <input type="range" id="shXRange" min="-40" max="40" value="0" style="width:100%;" />
-        </div>
-        <div>
-          <label>Shadow Y (အပေါ်/အောက်): <span id="shYVal">12</span></label>
-          <input type="range" id="shYRange" min="-40" max="40" value="12" style="width:100%;" />
-        </div>
-        <div>
-          <label>Shadow Opacity: <span id="shOpVal">0.30</span></label>
-          <input type="range" id="shOpRange" min="0" max="80" value="30" style="width:100%;" />
-        </div>
+        <div><label>Rotate: <span id="mkRotVal">0°</span></label><input type="range" id="mkRotateRange" min="-45" max="45" value="0" style="width:100%;" /></div>
+        <div><label>Shadow Blur: <span id="shBlurVal">24</span></label><input type="range" id="shBlurRange" min="0" max="60" value="24" style="width:100%;" /></div>
+        <div><label>Shadow X: <span id="shXVal">0</span></label><input type="range" id="shXRange" min="-40" max="40" value="0" style="width:100%;" /></div>
+        <div><label>Shadow Y: <span id="shYVal">12</span></label><input type="range" id="shYRange" min="-40" max="40" value="12" style="width:100%;" /></div>
+        <div><label>Shadow Opacity: <span id="shOpVal">0.30</span></label><input type="range" id="shOpRange" min="0" max="80" value="30" style="width:100%;" /></div>
       </div>
-
       <div class="grid" style="margin-bottom:10px;">
         <div class="field">
           <label>Background Design ရွေးပါ</label>
@@ -307,24 +251,11 @@
             <option value="darkLuxury">Dark Luxury Desk</option>
           </select>
         </div>
-        <div class="field">
-          <label>Custom Background ပုံ Upload (Optional)</label>
-          <input type="file" id="mockupCustomBgUpload" accept="image/*" />
-        </div>
-        <div class="field">
-          <label>Front ID PNG ပြောင်းတင်ရန် (Optional)</label>
-          <input type="file" id="mockupFrontUpload" accept="image/*" />
-        </div>
-        <div class="field">
-          <label>Back ID PNG ပြောင်းတင်ရန် (Optional)</label>
-          <input type="file" id="mockupBackUpload" accept="image/*" />
-        </div>
-        <div class="field">
-          <label>Card Holder အရောင်</label>
-          <input type="color" id="holderColorInput" value="#1f2937" />
-        </div>
+        <div class="field"><label>Custom Background ပုံ Upload (Optional)</label><input type="file" id="mockupCustomBgUpload" accept="image/*" /></div>
+        <div class="field"><label>Front ID PNG ပြောင်းတင်ရန် (Optional)</label><input type="file" id="mockupFrontUpload" accept="image/*" /></div>
+        <div class="field"><label>Back ID PNG ပြောင်းတင်ရန် (Optional)</label><input type="file" id="mockupBackUpload" accept="image/*" /></div>
+        <div class="field"><label>Card Holder အရောင်</label><input type="color" id="holderColorInput" value="#1f2937" /></div>
       </div>
-
       <div class="actions">
         <button class="btn-primary" id="refreshMockupBtn">လက်ရှိ Front/Back ID များ ပြန်ယူမည်</button>
         <button class="btn-gray" id="resetMockupPosBtn">နေရာ/အရွယ်အစား Reset</button>
@@ -340,99 +271,113 @@
         <h2>Admin Panel (Firebase)</h2>
         <button class="btn-gray" id="closeAdminBtn">X</button>
       </div>
-
       <div id="adminLoginView" class="card-box">
-        <p style="font-size:0.9rem; margin:0 0 10px; text-align:center;">
-          Admin အဖြစ်ဝင်ရောက်ရန် Gmail နှင့် Password ရိုက်ထည့်ပါ။
-        </p>
-        <div class="field" style="padding:0; margin-bottom:8px;">
-          <label>Gmail (Email)</label>
-          <input type="text" id="adminEmailInput" placeholder="admin@gmail.com" />
-        </div>
-        <div class="field" style="padding:0; margin-bottom:10px;">
-          <label>Password</label>
-          <input type="password" id="adminPasswordInput" placeholder="Password" />
-        </div>
+        <p style="font-size:0.9rem; margin:0 0 10px; text-align:center;">Admin အဖြစ်ဝင်ရောက်ရန် Gmail နှင့် Password ရိုက်ထည့်ပါ။</p>
+        <div class="field" style="padding:0; margin-bottom:8px;"><label>Gmail (Email)</label><input type="text" id="adminEmailInput" placeholder="admin@gmail.com" /></div>
+        <div class="field" style="padding:0; margin-bottom:10px;"><label>Password</label><input type="password" id="adminPasswordInput" placeholder="Password" /></div>
         <button class="btn-primary" id="emailLoginBtn" style="width:100%;">Login ဝင်မည်</button>
       </div>
-
       <div id="adminDashboardView" style="display:none;">
         <div class="card-box" style="display:flex; justify-content:space-between; align-items:center;">
           <span id="adminUserEmail" style="font-size:0.82rem; font-weight:700;"></span>
           <button class="btn-danger" id="logoutBtn" style="padding:5px 10px;">Logout</button>
         </div>
-
         <div class="card-box">
-          <h3 style="margin:0 0 8px; font-size:0.95rem;">1. Font အသစ်ထည့်ရန်</h3>
+          <h3 style="margin:0 0 8px; font-size:0.95rem;">1. Font အသစ်ထည့်ရန် (Auto-Save) <span id="saveStatus1" class="save-status"></span></h3>
           <div class="row-flex">
             <input type="text" id="newFontName" placeholder="Font နာမည်" style="flex:1;" />
             <input type="text" id="newFontFamily" placeholder="CSS Family" style="flex:1;" />
           </div>
           <input type="text" id="newFontUrl" placeholder="Google Font CSS URL (optional)" style="margin-bottom:6px;" />
-          <button class="btn-primary" id="addFontBtn">Font ထည့်မည်</button>
+          <button class="btn-primary" id="addFontBtn">Font ထည့်မည် (Auto Save)</button>
           <div id="fontListAdmin" style="margin-top:8px; font-size:0.8rem;"></div>
         </div>
-
         <div class="card-box">
-          <h3 style="margin:0 0 8px; font-size:0.95rem;">2. Readymade Template အသစ်ထည့်ရန်</h3>
+          <h3 style="margin:0 0 8px; font-size:0.95rem;">2. Readymade Template အသစ်ထည့်ရန် (Auto-Save) <span id="saveStatus2" class="save-status"></span></h3>
           <div class="row-flex">
-            <select id="newRmType" style="width:110px;">
-              <option value="front">Front ID</option>
-              <option value="back">Back ID</option>
-            </select>
+            <select id="newRmType" style="width:110px;"><option value="front">Front ID</option><option value="back">Back ID</option></select>
             <input type="text" id="newRmName" placeholder="နာမည် (ဥပမာ: FRONT ID (3))" style="flex:1;" />
           </div>
           <input type="text" id="newRmUrl" placeholder="Image URL (https://...)" style="margin-bottom:6px;" />
-          <button class="btn-primary" id="addRmBtn">Readymade ထည့်မည်</button>
+          <button class="btn-primary" id="addRmBtn">Readymade ထည့်မည် (Auto Save)</button>
           <div id="rmListAdmin" style="margin-top:8px; font-size:0.8rem;"></div>
         </div>
-
         <div class="card-box">
-          <h3 style="margin:0 0 8px; font-size:0.95rem;">3. Front Text Field Edit</h3>
+          <h3 style="margin:0 0 8px; font-size:0.95rem;">3. Front Text Field Edit (Auto-Save) <span id="saveStatus3" class="save-status"></span></h3>
           <div class="row-flex">
             <input type="text" id="newFieldLabel" placeholder="Field အမည်သစ်" style="flex:2;" />
             <input type="text" id="newFieldDefault" placeholder="Default စာသား" style="flex:2;" />
             <button class="btn-primary" id="addFieldBtn">+ ထည့်</button>
           </div>
           <div id="fieldListAdmin" style="margin-top:8px; font-size:0.82rem;"></div>
+          <button class="btn-dark" id="saveFieldsBtn" style="margin-top:6px; width:100%;">Edit လုပ်ထားသမျှ Firebase သို့ သိမ်းမည်</button>
         </div>
-
         <div class="card-box">
           <h3 style="margin:0 0 8px; font-size:0.95rem;">4. VIP Unlock Link ထုတ်ရန် (Device Limit)</h3>
           <div class="row-flex">
-            <label style="font-size:0.8rem;">သက်တမ်း (နာရီ):</label>
-            <input type="number" id="vipHours" value="24" style="width:75px;" />
-            <label style="font-size:0.8rem;">Device ကန့်သတ်:</label>
-            <input type="number" id="vipMaxDevices" value="2" min="1" max="10" style="width:65px;" />
+            <label style="font-size:0.8rem;">သက်တမ်း (နာရီ):</label><input type="number" id="vipHours" value="24" style="width:75px;" />
+            <label style="font-size:0.8rem;">Device ကန့်သတ်:</label><input type="number" id="vipMaxDevices" value="2" min="1" max="10" style="width:65px;" />
           </div>
           <button class="btn-gold" id="genVipBtn" style="width:100%;">Generate VIP Link</button>
           <input type="text" id="vipLinkOutput" readonly placeholder="VIP Link..." style="margin-top:6px;" />
           <button class="btn-sm" id="copyVipBtn" style="margin-top:6px;">Copy Link</button>
         </div>
-
-        <button class="btn-dark" id="saveCloudBtn" style="width:100%;">Firebase သို့ Settings သိမ်းမည်</button>
+        <div class="card-box">
+          <h3 style="margin:0 0 8px; font-size:0.95rem;">5. Customer Service Telegram Link</h3>
+          <input type="text" id="adminTelegramInput" value="https://t.me/Tharlin29" placeholder="https://t.me/..." />
+        </div>
+        <button class="btn-dark" id="saveCloudBtn" style="width:100%;">Firebase သို့ Settings အားလုံး သိမ်းမည်</button>
       </div>
     </div>
   </div>
 
-  <!-- Payment / VIP Modal -->
+  <!-- Payment / VIP Auto Verify Modal -->
   <div class="modal-bg" id="payModal">
     <div class="modal">
       <div style="display:flex; justify-content:space-between; align-items:center;">
-        <h2>VIP Unlock</h2>
+        <h2>VIP Unlock (Auto Payment)</h2>
         <button class="btn-gray" id="closePayBtn">X</button>
       </div>
       <div class="card-box">
-        <p style="font-size:0.88rem; margin-top:0;">
-          VIP Unlock လုပ်ပြီးပါက Watermark မပါဘဲ Front/Back ID နှင့် Card Holder & Background Mockup Studio (New Feature) အားလုံးကို အသုံးပြုနိုင်ပါမည်။
-        </p>
-        <p style="font-size:0.85rem;"><b>KBZ Pay / Wave Money:</b> ငွေလွှဲပြီး Admin ဆီ Screenshot ပို့၍ VIP Link ရယူနိုင်ပါသည်။</p>
-        <p style="font-size:0.85rem;"><b>Crypto (USDT BEP20 / BNB):</b> Admin ထံမှ တိုက်ရိုက် ဝယ်ယူနိုင်ပါသည်။</p>
-        <button class="btn-primary" id="downloadFreeBtn" style="width:100%; margin-top:6px;">Watermark ဖြင့် Front ID အခမဲ့ ဒေါင်းလုဒ်ဆွဲမည်</button>
+        <label style="display:block; margin-bottom:6px;">၁။ VIP Plan ရွေးချယ်ပါ</label>
+        <div class="grid" style="grid-template-columns: repeat(2, 1fr); gap:6px;" id="vipPlansGrid">
+          <button type="button" class="btn-rm active" data-plan="3DAY" data-usd="2">3 DAY — $2</button>
+          <button type="button" class="btn-rm" data-plan="7DAY" data-usd="5">7 DAY — $5</button>
+          <button type="button" class="btn-rm" data-plan="1MONTH" data-usd="8">1 MONTH — $8</button>
+          <button type="button" class="btn-rm" data-plan="3MONTH" data-usd="16">3 MONTH — $16</button>
+        </div>
       </div>
+      <div class="card-box">
+        <label>၂။ USDT (BEP20) သို့မဟုတ် BNB လွှဲရန် Address</label>
+        <div style="display:flex; gap:6px; margin-top:6px;">
+          <input type="text" id="walletAddrInput" value="0x0ed6952e661723008713B2729A8AaADFfcF64dc1" readonly style="font-size:0.78rem;" />
+          <button type="button" class="btn-sm" id="copyWalletBtn">Copy</button>
+        </div>
+        <p style="font-size:0.78rem; color:#6b7280; margin:6px 0 0;">ရွေးထားသော ပမာဏ: <b id="selectedPlanPriceText">$2</b> (Network: <b>BNB Smart Chain / BEP20</b>)</p>
+      </div>
+      <div class="card-box">
+        <label>၃။ ငွေလွှဲပြီး TxID (Transaction Hash) ထည့်ပါ</label>
+        <input type="text" id="txHashInput" placeholder="0x..." style="margin-top:6px; margin-bottom:8px;" />
+        <button type="button" class="btn-gold" id="verifyTxBtn" style="width:100%;">Verify Payment & Get VIP Link</button>
+        <div id="verifyResultBox" style="margin-top:8px; font-size:0.84rem; display:none;"></div>
+      </div>
+      <div class="card-box" style="display:flex; justify-content:space-between; align-items:center; gap:8px; flex-wrap:wrap;">
+        <span style="font-size:0.82rem;"><b>KBZPay / Wave / Custom Service:</b></span>
+        <a id="telegramServiceLink" href="https://t.me/Tharlin29" target="_blank" rel="noopener noreferrer"
+           style="display:inline-flex; align-items:center; gap:6px; background:#0088cc; color:#fff; text-decoration:none; padding:7px 12px; border-radius:8px; font-size:0.84rem; font-weight:700;">
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
+            <path d="M12 0C5.373 0 0 5.373 0 12s5.373 12 12 12 12-5.373 12-12S18.627 0 12 0zm5.894 8.221l-1.97 9.28c-.145.658-.537.818-1.084.508l-3-2.21-1.446 1.394c-.16.16-.295.295-.605.295l.213-3.053 5.56-5.023c.242-.213-.054-.333-.373-.12l-6.871 4.326-2.962-.924c-.643-.204-.657-.643.136-.953l11.57-4.461c.537-.194 1.006.131.832.941z"/>
+          </svg>
+          Telegram Support
+        </a>
+      </div>
+      <div class="card-box">
+        <h3 style="margin:0 0 6px; font-size:0.9rem;">Order History (ဝယ်ယူမှုမှတ်တမ်း)</h3>
+        <div id="orderHistoryList" style="font-size:0.8rem; color:#374151;">မှတ်တမ်း မရှိသေးပါ။</div>
+      </div>
+      <button class="btn-primary" id="downloadFreeBtn" style="width:100%;">Watermark ဖြင့် Front ID အခမဲ့ ဒေါင်းလုဒ်ဆွဲမည်</button>
     </div>
   </div>
-
   <script type="module">
     import { initializeApp } from "https://www.gstatic.com/firebasejs/10.12.2/firebase-app.js";
     import { getAuth, signInWithEmailAndPassword, signOut, onAuthStateChanged } from "https://www.gstatic.com/firebasejs/10.12.2/firebase-auth.js";
@@ -453,20 +398,16 @@
     const auth = getAuth(app);
     const db = getFirestore(app);
 
-    let isVip = false;
-    let isAdmin = false;
+    let isVip = false, isAdmin = false;
+    let telegramUrl = "https://t.me/Tharlin29";
+    let selectedPlanId = "3DAY", selectedPlanUsd = 2;
 
-    // Device ID for VIP 2-device limit
     function getDeviceId() {
       let id = localStorage.getItem("funny_id_device_id");
-      if (!id) {
-        id = "dev_" + Math.random().toString(36).slice(2) + Date.now().toString(36);
-        localStorage.setItem("funny_id_device_id", id);
-      }
+      if (!id) { id = "dev_" + Math.random().toString(36).slice(2) + Date.now().toString(36); localStorage.setItem("funny_id_device_id", id); }
       return id;
     }
 
-    // Default Readymade Templates (ImageKit URLs)
     let readymadeTemplates = [
       { type: "front", name: "FRONT ID (1)", url: "https://ik.imagekit.io/wypbjws3i/dd3100b2f6d11a36d56b0f6e3786590e.jpg" },
       { type: "front", name: "FRONT ID (2)", url: "https://ik.imagekit.io/wypbjws3i/624267bb0a7737845ba7702f4ee2d877.jpg" },
@@ -505,75 +446,46 @@
       { id: "renewAge", label: "အသက်( )နှစ်", value: "၁၈", x: 235, y: 476, size: 21, color: "#111111", font: fonts[0].family }
     ];
 
-    let activeFieldId = fields[0].id;
-    let backActiveId = backFields[0].id;
-
-    let bgImage = null, userPhoto = null;
-    let backBgImage = null, fingerprintImg = null;
+    let activeFieldId = fields[0].id, backActiveId = backFields[0].id;
+    let bgImage = null, userPhoto = null, backBgImage = null, fingerprintImg = null;
     let mockupCustomBg = null, mockupFrontOverride = null, mockupBackOverride = null;
 
-    const canvas = document.getElementById("idCanvas");
-    const ctx = canvas.getContext("2d");
-    const backCanvas = document.getElementById("backCanvas");
-    const bctx = backCanvas.getContext("2d");
-    const mockupCanvas = document.getElementById("mockupCanvas");
-    const mctx = mockupCanvas.getContext("2d");
+    const canvas = document.getElementById("idCanvas"), ctx = canvas.getContext("2d");
+    const backCanvas = document.getElementById("backCanvas"), bctx = backCanvas.getContext("2d");
+    const mockupCanvas = document.getElementById("mockupCanvas"), mctx = mockupCanvas.getContext("2d");
 
-    // Load remote image safely with CORS
+    // --- AUTO-SAVE TO FIREBASE HELPER ---
+    async function saveSettingsToFirebase(statusElId = "", showAlert = false) {
+      telegramUrl = (document.getElementById("adminTelegramInput")?.value || "").trim() || "https://t.me/Tharlin29";
+      const sEl = statusElId ? document.getElementById(statusElId) : null;
+      if (sEl) sEl.textContent = "Saving...";
+      try {
+        await setDoc(doc(db, "funny_id_settings", "config"), {
+          fonts, fields, readymadeTemplates, telegramUrl, updatedAt: Date.now()
+        });
+        applyTelegramLink();
+        if (sEl) {
+          sEl.textContent = "✓ Saved!";
+          setTimeout(() => { if (sEl.textContent === "✓ Saved!") sEl.textContent = ""; }, 2500);
+        }
+        if (showAlert) alert("Firebase သို့ အောင်မြင်စွာ သိမ်းဆည်းပြီးပါပြီ။");
+      } catch (e) {
+        if (sEl) sEl.textContent = "Save Error!";
+        alert("Save Error: " + e.message);
+      }
+    }
+
+    function applyTelegramLink() {
+      const a = document.getElementById("telegramServiceLink"); if (a) a.href = telegramUrl || "https://t.me/Tharlin29";
+      const inp = document.getElementById("adminTelegramInput"); if (inp) inp.value = telegramUrl || "https://t.me/Tharlin29";
+    }
+
     function loadImageUrl(url, cb) {
-      const img = new Image();
-      img.crossOrigin = "anonymous";
-      img.onload = () => cb(img);
-      img.onerror = () => alert("ပုံဖွင့်မရပါ: " + url);
+      const img = new Image(); img.crossOrigin = "anonymous";
+      img.onload = () => cb(img); img.onerror = () => alert("ပုံဖွင့်မရပါ: " + url);
       img.src = url;
     }
 
-    function renderReadymadeButtons() {
-      const fBox = document.getElementById("frontReadymadeList");
-      const bBox = document.getElementById("backReadymadeList");
-      const fronts = readymadeTemplates.filter(t => t.type === "front");
-      const backs = readymadeTemplates.filter(t => t.type === "back");
-
-      fBox.innerHTML = fronts.map(t => `<button type="button" class="btn-rm" data-url="${t.url}">${t.name}</button>`).join("");
-      bBox.innerHTML = backs.map(t => `<button type="button" class="btn-rm" data-url="${t.url}">${t.name}</button>`).join("");
-
-      fBox.querySelectorAll(".btn-rm").forEach(btn => {
-        btn.onclick = () => {
-          fBox.querySelectorAll(".btn-rm").forEach(b => b.classList.remove("active"));
-          btn.classList.add("active");
-          loadImageUrl(btn.dataset.url, img => { bgImage = img; drawCard(); });
-        };
-      });
-      bBox.querySelectorAll(".btn-rm").forEach(btn => {
-        btn.onclick = () => {
-          bBox.querySelectorAll(".btn-rm").forEach(b => b.classList.remove("active"));
-          btn.classList.add("active");
-          loadImageUrl(btn.dataset.url, img => { backBgImage = img; drawBackCard(); });
-        };
-      });
-    }
-
-    // --- Tab / VIP Navigation ---
-    function switchTab(tabId) {
-      if ((tabId === "backPage" || tabId === "mockupPage") && !isVip && !isAdmin) {
-        document.getElementById("payModal").style.display = "flex";
-        return;
-      }
-      document.querySelectorAll(".page-section").forEach(el => el.classList.remove("active"));
-      document.querySelectorAll(".tab-btn").forEach(el => el.classList.remove("active"));
-      document.getElementById(tabId).classList.add("active");
-      document.querySelector(`.tab-btn[data-tab="${tabId}"]`).classList.add("active");
-      if (tabId === "backPage") drawBackCard();
-      if (tabId === "mockupPage") drawMockup();
-    }
-
-    document.querySelectorAll(".tab-btn").forEach(btn => {
-      btn.addEventListener("click", () => switchTab(btn.dataset.tab));
-    });
-    document.getElementById("newFeatureBtn").addEventListener("click", () => switchTab("backPage"));
-    document.getElementById("sendToMockupBtn").addEventListener("click", () => switchTab("mockupPage"));
-
-    // --- Shared Helpers ---
     const loadImage = (file, cb) => {
       if (!file) return;
       const r = new FileReader();
@@ -581,133 +493,99 @@
       r.readAsDataURL(file);
     };
 
-    function drawDot(c, x1, y1, x2, y2) {
-      c.save(); c.setLineDash([4, 4]); c.strokeStyle = "#1f1f1f"; c.lineWidth = 2;
-      c.beginPath(); c.moveTo(x1, y1); c.lineTo(x2, y2); c.stroke(); c.restore();
+    function renderReadymadeButtons() {
+      const fBox = document.getElementById("frontReadymadeList"), bBox = document.getElementById("backReadymadeList");
+      fBox.innerHTML = readymadeTemplates.filter(t => t.type === "front").map(t => `<button type="button" class="btn-rm" data-url="${t.url}">${t.name}</button>`).join("");
+      bBox.innerHTML = readymadeTemplates.filter(t => t.type === "back").map(t => `<button type="button" class="btn-rm" data-url="${t.url}">${t.name}</button>`).join("");
+      fBox.querySelectorAll(".btn-rm").forEach(btn => {
+        btn.onclick = () => { fBox.querySelectorAll(".btn-rm").forEach(b => b.classList.remove("active")); btn.classList.add("active"); loadImageUrl(btn.dataset.url, img => { bgImage = img; drawCard(); }); };
+      });
+      bBox.querySelectorAll(".btn-rm").forEach(btn => {
+        btn.onclick = () => { bBox.querySelectorAll(".btn-rm").forEach(b => b.classList.remove("active")); btn.classList.add("active"); loadImageUrl(btn.dataset.url, img => { backBgImage = img; drawBackCard(); }); };
+      });
     }
 
+    function switchTab(tabId) {
+      if ((tabId === "backPage" || tabId === "mockupPage") && !isVip && !isAdmin) { document.getElementById("payModal").style.display = "flex"; return; }
+      document.querySelectorAll(".page-section").forEach(el => el.classList.remove("active"));
+      document.querySelectorAll(".tab-btn").forEach(el => el.classList.remove("active"));
+      document.getElementById(tabId).classList.add("active");
+      document.querySelector(`.tab-btn[data-tab="${tabId}"]`).classList.add("active");
+      if (tabId === "backPage") drawBackCard();
+      if (tabId === "mockupPage") drawMockup();
+    }
+    document.querySelectorAll(".tab-btn").forEach(btn => btn.addEventListener("click", () => switchTab(btn.dataset.tab)));
+    document.getElementById("newFeatureBtn").onclick = () => switchTab("backPage");
+    document.getElementById("sendToMockupBtn").onclick = () => switchTab("mockupPage");
+
+    function drawDot(c, x1, y1, x2, y2) { c.save(); c.setLineDash([4, 4]); c.strokeStyle = "#1f1f1f"; c.lineWidth = 2; c.beginPath(); c.moveTo(x1, y1); c.lineTo(x2, y2); c.stroke(); c.restore(); }
     function drawPinkPattern(c, w, h) {
-      const grad = c.createLinearGradient(0, 0, w, h);
-      grad.addColorStop(0, "#f4b6d8");
-      grad.addColorStop(0.5, "#e89ec7");
-      grad.addColorStop(1, "#efb1d4");
-      c.fillStyle = grad; c.fillRect(0, 0, w, h);
-      c.strokeStyle = "rgba(180, 60, 120, 0.14)";
-      c.lineWidth = 1.5;
-      for (let y = 0; y < h + 40; y += 22) {
-        c.beginPath();
-        for (let x = 0; x <= w; x += 20) {
-          const offset = Math.sin((x + y) * 0.03) * 10;
-          if (x === 0) c.moveTo(x, y + offset); else c.lineTo(x, y + offset);
-        }
-        c.stroke();
-      }
+      const grad = c.createLinearGradient(0, 0, w, h); grad.addColorStop(0, "#f4b6d8"); grad.addColorStop(0.5, "#e89ec7"); grad.addColorStop(1, "#efb1d4");
+      c.fillStyle = grad; c.fillRect(0, 0, w, h); c.strokeStyle = "rgba(180,60,120,0.14)"; c.lineWidth = 1.5;
+      for (let y = 0; y < h + 40; y += 22) { c.beginPath(); for (let x = 0; x <= w; x += 20) { const o = Math.sin((x + y) * 0.03) * 10; if (x === 0) c.moveTo(x, y + o); else c.lineTo(x, y + o); } c.stroke(); }
     }
-
     function drawPhotoCover(c, img, x, y, w, h) {
-      const ir = img.width / img.height, br = w / h;
-      let sx, sy, sw, sh;
-      if (ir > br) { sh = img.height; sw = sh * br; sx = (img.width - sw) / 2; sy = 0; }
-      else { sw = img.width; sh = sw / br; sx = 0; sy = (img.height - sh) / 2; }
+      const ir = img.width / img.height, br = w / h; let sx, sy, sw, sh;
+      if (ir > br) { sh = img.height; sw = sh * br; sx = (img.width - sw) / 2; sy = 0; } else { sw = img.width; sh = sw / br; sx = 0; sy = (img.height - sh) / 2; }
       c.drawImage(img, sx, sy, sw, sh, x, y, w, h);
     }
-
     function injectFontUrl(url) {
       if (!url || document.querySelector(`link[href="${url}"]`)) return;
-      const link = document.createElement("link");
-      link.rel = "stylesheet"; link.href = url;
-      document.head.appendChild(link);
+      const link = document.createElement("link"); link.rel = "stylesheet"; link.href = url; document.head.appendChild(link);
     }
 
-    // --- Cloud Settings & VIP (with 2-Device Limit) ---
     async function loadSettings() {
       try {
         const snap = await getDoc(doc(db, "funny_id_settings", "config"));
         if (snap.exists()) {
           const data = snap.data();
-          if (Array.isArray(data.fonts) && data.fonts.length) {
-            fonts = data.fonts;
-            fonts.forEach(f => injectFontUrl(f.url));
-          }
-          if (Array.isArray(data.fields) && data.fields.length) {
-            fields = data.fields;
-            activeFieldId = fields[0].id;
-          }
-          if (Array.isArray(data.readymadeTemplates) && data.readymadeTemplates.length) {
-            readymadeTemplates = data.readymadeTemplates;
-          }
+          if (Array.isArray(data.fonts) && data.fonts.length) { fonts = data.fonts; fonts.forEach(f => injectFontUrl(f.url)); }
+          if (Array.isArray(data.fields) && data.fields.length) { fields = data.fields; activeFieldId = fields[0].id; }
+          if (Array.isArray(data.readymadeTemplates) && data.readymadeTemplates.length) readymadeTemplates = data.readymadeTemplates;
+          if (data.telegramUrl) telegramUrl = data.telegramUrl;
         }
-      } catch (e) { console.log("Defaults loaded:", e.message); }
-      renderUI(); renderBackUI(); renderReadymadeButtons();
+      } catch (e) { console.log("Defaults:", e.message); }
+      applyTelegramLink(); renderUI(); renderBackUI(); renderReadymadeButtons(); renderOrderHistory();
       drawCard(); drawBackCard(); drawMockup();
     }
 
     async function checkVipStatus() {
-      const token = new URLSearchParams(window.location.search).get("vip");
-      if (!token) return;
+      const token = new URLSearchParams(window.location.search).get("vip"); if (!token) return;
       try {
-        const ref = doc(db, "funny_id_vip", token);
-        const snap = await getDoc(ref);
-        if (!snap.exists()) { alert("VIP Link မမှန်ကန်ပါ။"); return; }
+        const ref = doc(db, "funny_id_vip", token), snap = await getDoc(ref);
+        if (!snap.exists()) return alert("VIP Link မမှန်ကန်ပါ။");
         const data = snap.data();
-        if (Date.now() > data.expiresAt) { alert("VIP Link သက်တမ်းကုန်ဆုံးသွားပါပြီ။"); return; }
-
-        const maxDevices = Number(data.maxDevices) || 2;
-        const usedDevices = Array.isArray(data.devices) ? data.devices : [];
-        const myDevice = getDeviceId();
-
-        if (usedDevices.includes(myDevice)) {
-          isVip = true;
-        } else if (usedDevices.length < maxDevices) {
-          await updateDoc(ref, { devices: arrayUnion(myDevice) });
-          isVip = true;
-        } else {
-          alert(`ဤ VIP Link သည် Device ကန့်သတ်ချက် (${maxDevices} ခု) ပြည့်သွားပါပြီ။`);
-          return;
-        }
-
+        if (Date.now() > data.expiresAt) return alert("VIP Link သက်တမ်းကုန်ဆုံးသွားပါပြီ။");
+        const maxD = Number(data.maxDevices) || 2, used = Array.isArray(data.devices) ? data.devices : [], dev = getDeviceId();
+        if (used.includes(dev)) isVip = true;
+        else if (used.length < maxD) { await updateDoc(ref, { devices: arrayUnion(dev) }); isVip = true; }
+        else return alert(`ဤ VIP Link သည် Device ကန့်သတ်ချက် (${maxD} ခု) ပြည့်သွားပါပြီ။`);
         document.getElementById("vipBadge").style.display = "inline-block";
         document.getElementById("openPayBtn").style.display = "none";
         drawCard(); drawBackCard(); drawMockup();
       } catch (e) { console.log("VIP check:", e.message); }
     }
 
-    // --- FRONT ID ---
     const getActiveField = () => fields.find(f => f.id === activeFieldId) || fields[0];
-
     function renderUI() {
-      const sel = document.getElementById("activeFieldSelect");
-      sel.innerHTML = fields.map(f => `<option value="${f.id}" ${f.id === activeFieldId ? "selected" : ""}>${f.label}</option>`).join("");
-      const fsel = document.getElementById("fontStyleSelect");
-      fsel.innerHTML = fonts.map(fn => `<option value="${fn.family}" ${getActiveField()?.font === fn.family ? "selected" : ""}>${fn.name}</option>`).join("");
-
-      const active = getActiveField();
-      if (active) {
-        document.getElementById("sizeDisplay").textContent = active.size;
-        document.getElementById("fontColorInput").value = active.color;
-      }
-
-      const container = document.getElementById("fieldsContainer");
-      container.innerHTML = "";
+      document.getElementById("activeFieldSelect").innerHTML = fields.map(f => `<option value="${f.id}" ${f.id === activeFieldId ? "selected" : ""}>${f.label}</option>`).join("");
+      document.getElementById("fontStyleSelect").innerHTML = fonts.map(fn => `<option value="${fn.family}" ${getActiveField()?.font === fn.family ? "selected" : ""}>${fn.name}</option>`).join("");
+      const a = getActiveField(); if (a) { document.getElementById("sizeDisplay").textContent = a.size; document.getElementById("fontColorInput").value = a.color; }
+      const c = document.getElementById("fieldsContainer"); c.innerHTML = "";
       fields.forEach(f => {
-        const div = document.createElement("div");
-        div.className = "field" + (f.id === activeFieldId ? " active" : "");
-        const lbl = document.createElement("label"); lbl.textContent = f.label;
-        const inp = document.createElement("input"); inp.type = "text"; inp.value = f.value;
-        inp.addEventListener("focus", () => { activeFieldId = f.id; syncToolbar(); });
-        inp.addEventListener("input", (e) => { f.value = e.target.value; drawCard(); });
-        div.append(lbl, inp);
-        container.appendChild(div);
+        const d = document.createElement("div"); d.className = "field" + (f.id === activeFieldId ? " active" : "");
+        const l = document.createElement("label"); l.textContent = f.label;
+        const i = document.createElement("input"); i.type = "text"; i.value = f.value;
+        i.addEventListener("focus", () => { activeFieldId = f.id; syncToolbar(); });
+        i.addEventListener("input", e => { f.value = e.target.value; drawCard(); });
+        d.append(l, i); c.appendChild(d);
       });
       renderAdminLists();
     }
-
     function syncToolbar() {
       const f = getActiveField(); if (!f) return;
-      document.getElementById("activeFieldSelect").value = f.id;
-      document.getElementById("fontStyleSelect").value = f.font;
-      document.getElementById("sizeDisplay").textContent = f.size;
-      document.getElementById("fontColorInput").value = f.color;
+      document.getElementById("activeFieldSelect").value = f.id; document.getElementById("fontStyleSelect").value = f.font;
+      document.getElementById("sizeDisplay").textContent = f.size; document.getElementById("fontColorInput").value = f.color;
       document.querySelectorAll("#fieldsContainer .field").forEach((el, idx) => el.classList.toggle("active", fields[idx]?.id === activeFieldId));
     }
 
@@ -716,162 +594,82 @@
       if (bgImage) ctx.drawImage(bgImage, 0, 0, canvas.width, canvas.height);
       else {
         drawPinkPattern(ctx, canvas.width, canvas.height);
-        ctx.fillStyle = "#1f1f1f"; ctx.textAlign = "center";
-        ctx.font = 'bold 34px "Myanmar Text", sans-serif';
-        ctx.fillText("နိုင်ငံသားစိစစ်ရေးကတ်ပြား", canvas.width / 2, 62);
-        ctx.fillStyle = "#ffffff"; ctx.fillRect(68, 88, 218, 224);
-        ctx.strokeStyle = "#9ca3af"; ctx.strokeRect(68, 88, 218, 224);
-        ctx.fillStyle = "#1f1f1f"; ctx.textAlign = "left";
-        ctx.font = 'bold 23px "Myanmar Text", sans-serif';
-        [{ l: "အမှတ်", y: 125 }, { l: "ရက်စွဲ", y: 175 }, { l: "အမည်", y: 225 },
-         { l: "ဖခင်အမည်", y: 275 }, { l: "မွေးသက္ကရာဇ်", y: 325 }, { l: "လူမျိုး/ဘာသာ", y: 375 }]
-          .forEach(r => { ctx.fillText(r.l, 345, r.y); drawDot(ctx, 520, r.y + 4, 855, r.y + 4); });
-        ctx.fillText("အရပ်", 345, 428); drawDot(ctx, 420, 432, 635, 432);
-        ctx.fillText("သွေးအုပ်စု", 645, 428); drawDot(ctx, 765, 432, 855, 432);
-        ctx.fillText("ထင်ရှားသည့်အမှတ်အသား", 345, 480); drawDot(ctx, 625, 484, 855, 484);
-        drawDot(ctx, 50, 392, 290, 392);
-        ctx.font = 'bold 21px "Myanmar Text", sans-serif';
-        ctx.fillText("ထုတ်ပေးသူလက်မှတ်", 55, 428);
-        ctx.fillText("အမည်", 55, 476); drawDot(ctx, 135, 480, 290, 480);
-        ctx.fillText("ရာထူး", 55, 524); drawDot(ctx, 135, 528, 290, 528);
+        ctx.fillStyle = "#1f1f1f"; ctx.textAlign = "center"; ctx.font = 'bold 34px "Myanmar Text", sans-serif'; ctx.fillText("နိုင်ငံသားစိစစ်ရေးကတ်ပြား", canvas.width / 2, 62);
+        ctx.fillStyle = "#ffffff"; ctx.fillRect(68, 88, 218, 224); ctx.strokeStyle = "#9ca3af"; ctx.strokeRect(68, 88, 218, 224);
+        ctx.fillStyle = "#1f1f1f"; ctx.textAlign = "left"; ctx.font = 'bold 23px "Myanmar Text", sans-serif';
+        [{ l: "အမှတ်", y: 125 }, { l: "ရက်စွဲ", y: 175 }, { l: "အမည်", y: 225 }, { l: "ဖခင်အမည်", y: 275 }, { l: "မွေးသက္ကရာဇ်", y: 325 }, { l: "လူမျိုး/ဘာသာ", y: 375 }].forEach(r => { ctx.fillText(r.l, 345, r.y); drawDot(ctx, 520, r.y + 4, 855, r.y + 4); });
+        ctx.fillText("အရပ်", 345, 428); drawDot(ctx, 420, 432, 635, 432); ctx.fillText("သွေးအုပ်စု", 645, 428); drawDot(ctx, 765, 432, 855, 432);
+        ctx.fillText("ထင်ရှားသည့်အမှတ်အသား", 345, 480); drawDot(ctx, 625, 484, 855, 484); drawDot(ctx, 50, 392, 290, 392);
+        ctx.font = 'bold 21px "Myanmar Text", sans-serif'; ctx.fillText("ထုတ်ပေးသူလက်မှတ်", 55, 428); ctx.fillText("အမည်", 55, 476); drawDot(ctx, 135, 480, 290, 480); ctx.fillText("ရာထူး", 55, 524); drawDot(ctx, 135, 528, 290, 528);
       }
-
       if (userPhoto) drawPhotoCover(ctx, userPhoto, 68, 88, 218, 224);
-      else if (!bgImage) {
-        ctx.fillStyle = "#9ca3af"; ctx.textAlign = "center"; ctx.font = "18px sans-serif";
-        ctx.fillText("ပုံထည့်ရန်", 177, 200);
-      }
-
+      else if (!bgImage) { ctx.fillStyle = "#9ca3af"; ctx.textAlign = "center"; ctx.font = "18px sans-serif"; ctx.fillText("ပုံထည့်ရန်", 177, 200); }
       ctx.textAlign = "left";
-      fields.forEach(f => {
-        ctx.fillStyle = f.color || "#111111";
-        ctx.font = `bold ${f.size || 24}px ${f.font || "'Myanmar Text', sans-serif"}`;
-        ctx.fillText(f.value || "", f.x, f.y);
-      });
-
+      fields.forEach(f => { ctx.fillStyle = f.color || "#111111"; ctx.font = `bold ${f.size || 24}px ${f.font || "'Myanmar Text', sans-serif"}`; ctx.fillText(f.value || "", f.x, f.y); });
       if (includeWatermark && !isVip && !isAdmin) {
         ctx.save(); ctx.translate(canvas.width / 2, canvas.height / 2); ctx.rotate(-0.35);
-        ctx.fillStyle = "rgba(0,0,0,0.16)"; ctx.textAlign = "center"; ctx.font = "bold 48px sans-serif";
-        ctx.fillText("PREVIEW - GBTK STUDIO", 0, 0); ctx.restore();
+        ctx.fillStyle = "rgba(0,0,0,0.16)"; ctx.textAlign = "center"; ctx.font = "bold 48px sans-serif"; ctx.fillText("PREVIEW - GBTK STUDIO", 0, 0); ctx.restore();
       }
     }
 
-    // --- BACK ID EDITOR ---
     const getBackActive = () => backFields.find(f => f.id === backActiveId) || backFields[0];
-
     function renderBackUI() {
-      const sel = document.getElementById("backActiveSelect");
-      sel.innerHTML = backFields.map(f => `<option value="${f.id}" ${f.id === backActiveId ? "selected" : ""}>${f.label}</option>`).join("");
-      const fsel = document.getElementById("backFontSelect");
-      fsel.innerHTML = fonts.map(fn => `<option value="${fn.family}" ${getBackActive()?.font === fn.family ? "selected" : ""}>${fn.name}</option>`).join("");
-      const active = getBackActive();
-      if (active) {
-        document.getElementById("backSizeDisplay").textContent = active.size;
-        document.getElementById("backColorInput").value = active.color;
-      }
-
-      const container = document.getElementById("backFieldsContainer");
-      container.innerHTML = "";
+      document.getElementById("backActiveSelect").innerHTML = backFields.map(f => `<option value="${f.id}" ${f.id === backActiveId ? "selected" : ""}>${f.label}</option>`).join("");
+      document.getElementById("backFontSelect").innerHTML = fonts.map(fn => `<option value="${fn.family}" ${getBackActive()?.font === fn.family ? "selected" : ""}>${fn.name}</option>`).join("");
+      const a = getBackActive(); if (a) { document.getElementById("backSizeDisplay").textContent = a.size; document.getElementById("backColorInput").value = a.color; }
+      const c = document.getElementById("backFieldsContainer"); c.innerHTML = "";
       backFields.forEach(f => {
-        const div = document.createElement("div");
-        div.className = "field" + (f.id === backActiveId ? " active" : "");
-        const lbl = document.createElement("label"); lbl.textContent = f.label;
-        const inp = document.createElement("input"); inp.type = "text"; inp.value = f.value;
-        inp.addEventListener("focus", () => { backActiveId = f.id; syncBackToolbar(); });
-        inp.addEventListener("input", (e) => { f.value = e.target.value; drawBackCard(); });
-        div.append(lbl, inp);
-        container.appendChild(div);
+        const d = document.createElement("div"); d.className = "field" + (f.id === backActiveId ? " active" : "");
+        const l = document.createElement("label"); l.textContent = f.label;
+        const i = document.createElement("input"); i.type = "text"; i.value = f.value;
+        i.addEventListener("focus", () => { backActiveId = f.id; syncBackToolbar(); });
+        i.addEventListener("input", e => { f.value = e.target.value; drawBackCard(); });
+        d.append(l, i); c.appendChild(d);
       });
     }
-
     function syncBackToolbar() {
       const f = getBackActive(); if (!f) return;
-      document.getElementById("backActiveSelect").value = f.id;
-      document.getElementById("backFontSelect").value = f.font;
-      document.getElementById("backSizeDisplay").textContent = f.size;
-      document.getElementById("backColorInput").value = f.color;
+      document.getElementById("backActiveSelect").value = f.id; document.getElementById("backFontSelect").value = f.font;
+      document.getElementById("backSizeDisplay").textContent = f.size; document.getElementById("backColorInput").value = f.color;
       document.querySelectorAll("#backFieldsContainer .field").forEach((el, idx) => el.classList.toggle("active", backFields[idx]?.id === backActiveId));
     }
-
     function drawBackCard() {
       bctx.clearRect(0, 0, backCanvas.width, backCanvas.height);
       if (backBgImage) bctx.drawImage(backBgImage, 0, 0, backCanvas.width, backCanvas.height);
       else {
         drawPinkPattern(bctx, backCanvas.width, backCanvas.height);
-        bctx.fillStyle = "#1f1f1f"; bctx.textAlign = "left";
-        bctx.font = 'bold 24px "Myanmar Text", sans-serif';
-        bctx.fillText("အမှတ်စဉ်", 42, 80); drawDot(bctx, 165, 84, 490, 84);
-        bctx.fillText("သက်သေခံကတ်ပြားအမှတ်", 42, 130); drawDot(bctx, 415, 134, 860, 134);
-
-        bctx.strokeStyle = "#374151"; bctx.lineWidth = 2;
-        bctx.strokeRect(42, 152, 232, 210);
-        bctx.fillStyle = "#374151"; bctx.textAlign = "center";
-        bctx.font = 'bold 20px "Myanmar Text", sans-serif';
-        bctx.fillText("လက်ဗွေပုံစံ", 158, 260);
-
-        bctx.textAlign = "left"; bctx.fillStyle = "#1f1f1f";
-        bctx.font = 'bold 23px "Myanmar Text", sans-serif';
-        bctx.fillText("အလုပ်အကိုင်", 300, 182); drawDot(bctx, 460, 186, 860, 186);
-        bctx.fillText("နေရပ်လိပ်စာ", 300, 230); drawDot(bctx, 460, 234, 860, 234);
-        drawDot(bctx, 460, 274, 860, 274);
-        bctx.fillText("ထိုးမြဲလက်မှတ်", 300, 322); drawDot(bctx, 460, 326, 860, 326);
-
-        bctx.font = 'bold 20px "Myanmar Text", sans-serif';
-        bctx.fillText("၁။  ဤကတ်ပြားကို အမြဲဆောင်ထားရမည်။", 42, 400);
+        bctx.fillStyle = "#1f1f1f"; bctx.textAlign = "left"; bctx.font = 'bold 24px "Myanmar Text", sans-serif';
+        bctx.fillText("အမှတ်စဉ်", 42, 80); drawDot(bctx, 165, 84, 490, 84); bctx.fillText("သက်သေခံကတ်ပြားအမှတ်", 42, 130); drawDot(bctx, 415, 134, 860, 134);
+        bctx.strokeStyle = "#374151"; bctx.lineWidth = 2; bctx.strokeRect(42, 152, 232, 210);
+        bctx.fillStyle = "#374151"; bctx.textAlign = "center"; bctx.font = 'bold 20px "Myanmar Text", sans-serif'; bctx.fillText("လက်ဗွေပုံစံ", 158, 260);
+        bctx.textAlign = "left"; bctx.fillStyle = "#1f1f1f"; bctx.font = 'bold 23px "Myanmar Text", sans-serif';
+        bctx.fillText("အလုပ်အကိုင်", 300, 182); drawDot(bctx, 460, 186, 860, 186); bctx.fillText("နေရပ်လိပ်စာ", 300, 230); drawDot(bctx, 460, 234, 860, 234); drawDot(bctx, 460, 274, 860, 274); bctx.fillText("ထိုးမြဲလက်မှတ်", 300, 322); drawDot(bctx, 460, 326, 860, 326);
+        bctx.font = 'bold 20px "Myanmar Text", sans-serif'; bctx.fillText("၁။  ဤကတ်ပြားကို အမြဲဆောင်ထားရမည်။", 42, 400);
         bctx.fillText("၂။  ပျောက်ဆုံး၊ ပျက်စီးသည့်အခါ သက်ဆိုင်ရာ ရဲစခန်း၊ မြို့နယ်လဝကရုံးသို့ သတင်းပို့ရမည်။", 42, 438);
         bctx.fillText("၃။  ဤလက်မှတ်ကို အသက် (       ) နှစ်ပြည့်လျှင် လဲလှယ်ရမည်။ ပျက်ကွက်ပါက အရေးယူခံရမည်။", 42, 476);
       }
-
       if (fingerprintImg) drawPhotoCover(bctx, fingerprintImg, 42, 152, 232, 210);
-
       bctx.textAlign = "left";
-      backFields.forEach(f => {
-        bctx.fillStyle = f.color || "#111111";
-        bctx.font = `bold ${f.size || 24}px ${f.font || "'Myanmar Text', sans-serif"}`;
-        bctx.fillText(f.value || "", f.x, f.y);
-      });
+      backFields.forEach(f => { bctx.fillStyle = f.color || "#111111"; bctx.font = `bold ${f.size || 24}px ${f.font || "'Myanmar Text', sans-serif"}`; bctx.fillText(f.value || "", f.x, f.y); });
     }
 
-    // --- Generic Drag Helper ---
     function attachDrag(cnv, getList, getActiveIdFn, setActiveIdFn, syncFn, drawFn) {
       let dragging = false, offX = 0, offY = 0;
-      const getPos = (e) => {
-        const rect = cnv.getBoundingClientRect();
-        const cx = e.touches ? e.touches[0].clientX : e.clientX;
-        const cy = e.touches ? e.touches[0].clientY : e.clientY;
-        return { x: (cx - rect.left) * (cnv.width / rect.width), y: (cy - rect.top) * (cnv.height / rect.height) };
-      };
-      const start = (e) => {
-        const pos = getPos(e);
-        const list = getList();
-        const tmp = cnv.getContext("2d");
+      const getPos = e => { const r = cnv.getBoundingClientRect(), cx = e.touches ? e.touches[0].clientX : e.clientX, cy = e.touches ? e.touches[0].clientY : e.clientY; return { x: (cx - r.left) * (cnv.width / r.width), y: (cy - r.top) * (cnv.height / r.height) }; };
+      const start = e => {
+        const pos = getPos(e), list = getList(), tmp = cnv.getContext("2d");
         for (let i = list.length - 1; i >= 0; i--) {
-          const f = list[i];
-          tmp.font = `bold ${f.size}px ${f.font}`;
-          const w = Math.max(tmp.measureText(f.value || "Text").width, 40);
-          if (pos.x >= f.x - 10 && pos.x <= f.x + w + 10 && pos.y >= f.y - f.size - 8 && pos.y <= f.y + 10) {
-            setActiveIdFn(f.id); dragging = true; offX = pos.x - f.x; offY = pos.y - f.y;
-            syncFn(); if (e.cancelable) e.preventDefault(); break;
-          }
+          const f = list[i]; tmp.font = `bold ${f.size}px ${f.font}`; const w = Math.max(tmp.measureText(f.value || "Text").width, 40);
+          if (pos.x >= f.x - 10 && pos.x <= f.x + w + 10 && pos.y >= f.y - f.size - 8 && pos.y <= f.y + 10) { setActiveIdFn(f.id); dragging = true; offX = pos.x - f.x; offY = pos.y - f.y; syncFn(); if (e.cancelable) e.preventDefault(); break; }
         }
       };
-      const move = (e) => {
-        if (!dragging) return;
-        const f = getList().find(x => x.id === getActiveIdFn());
-        if (!f) return;
-        const pos = getPos(e);
-        f.x = Math.round(pos.x - offX); f.y = Math.round(pos.y - offY);
-        drawFn(); if (e.cancelable) e.preventDefault();
-      };
-      const end = () => { dragging = false; };
-      cnv.addEventListener("mousedown", start); window.addEventListener("mousemove", move); window.addEventListener("mouseup", end);
-      cnv.addEventListener("touchstart", start, { passive: false }); window.addEventListener("touchmove", move, { passive: false }); window.addEventListener("touchend", end);
+      const move = e => { if (!dragging) return; const f = getList().find(x => x.id === getActiveIdFn()); if (!f) return; const p = getPos(e); f.x = Math.round(p.x - offX); f.y = Math.round(p.y - offY); drawFn(); if (e.cancelable) e.preventDefault(); };
+      cnv.addEventListener("mousedown", start); window.addEventListener("mousemove", move); window.addEventListener("mouseup", () => dragging = false);
+      cnv.addEventListener("touchstart", start, { passive: false }); window.addEventListener("touchmove", move, { passive: false }); window.addEventListener("touchend", () => dragging = false);
     }
-
     attachDrag(canvas, () => fields, () => activeFieldId, id => activeFieldId = id, syncToolbar, () => drawCard());
     attachDrag(backCanvas, () => backFields, () => backActiveId, id => backActiveId = id, syncBackToolbar, () => drawBackCard());
 
-    // --- Toolbar Events (Front) ---
     document.getElementById("activeFieldSelect").onchange = e => { activeFieldId = e.target.value; syncToolbar(); };
     document.getElementById("fontStyleSelect").onchange = e => { const f = getActiveField(); if (f) { f.font = e.target.value; drawCard(); } };
     document.getElementById("fontColorInput").oninput = e => { const f = getActiveField(); if (f) { f.color = e.target.value; drawCard(); } };
@@ -882,7 +680,6 @@
     document.getElementById("moveUpBtn").onclick = () => { const f = getActiveField(); if (f) { f.y -= 5; drawCard(); } };
     document.getElementById("moveDownBtn").onclick = () => { const f = getActiveField(); if (f) { f.y += 5; drawCard(); } };
 
-    // --- Toolbar Events (Back) ---
     document.getElementById("backActiveSelect").onchange = e => { backActiveId = e.target.value; syncBackToolbar(); };
     document.getElementById("backFontSelect").onchange = e => { const f = getBackActive(); if (f) { f.font = e.target.value; drawBackCard(); } };
     document.getElementById("backColorInput").oninput = e => { const f = getBackActive(); if (f) { f.color = e.target.value; drawBackCard(); } };
@@ -893,7 +690,6 @@
     document.getElementById("backMoveUp").onclick = () => { const f = getBackActive(); if (f) { f.y -= 5; drawBackCard(); } };
     document.getElementById("backMoveDown").onclick = () => { const f = getBackActive(); if (f) { f.y += 5; drawBackCard(); } };
 
-    // --- Uploads ---
     document.getElementById("bgUpload").onchange = e => loadImage(e.target.files[0], img => { bgImage = img; drawCard(); });
     document.getElementById("photoUpload").onchange = e => loadImage(e.target.files[0], img => { userPhoto = img; drawCard(); });
     document.getElementById("backBgUpload").onchange = e => loadImage(e.target.files[0], img => { backBgImage = img; drawBackCard(); });
@@ -902,16 +698,10 @@
     document.getElementById("mockupFrontUpload").onchange = e => loadImage(e.target.files[0], img => { mockupFrontOverride = img; drawMockup(); });
     document.getElementById("mockupBackUpload").onchange = e => loadImage(e.target.files[0], img => { mockupBackOverride = img; drawMockup(); });
 
-    // --- PAGE 3: MOCKUP STUDIO ---
-    let mkState = {
-      front: { x: 295, y: 400, w: 450, h: 290, rot: 0 },
-      back:  { x: 785, y: 400, w: 450, h: 290, rot: 0 }
-    };
-
+    let mkState = { front: { x: 295, y: 400, w: 450, h: 290, rot: 0 }, back: { x: 785, y: 400, w: 450, h: 290, rot: 0 } };
     function applyMockupPreset() {
-      const style = document.getElementById("holderStyleSelect").value;
-      const mode = document.getElementById("cardModeSelect").value;
-      if (style === "sideBySide") {
+      const style = document.getElementById("holderStyleSelect").value, mode = document.getElementById("cardModeSelect").value;
+      if (style === "sideBySide" || style === "plasticCard") {
         if (mode === "frontOnly") mkState.front = { x: 540, y: 400, w: 660, h: 425, rot: 0 };
         else if (mode === "backOnly") mkState.back = { x: 540, y: 400, w: 660, h: 425, rot: 0 };
         else { mkState.front = { x: 295, y: 400, w: 450, h: 290, rot: 0 }; mkState.back = { x: 785, y: 400, w: 450, h: 290, rot: 0 }; }
@@ -928,143 +718,87 @@
       }
       syncMockupControls(); drawMockup();
     }
-
-    function syncMockupControls() {
-      const card = mkState[document.getElementById("mockupTargetSelect").value];
-      document.getElementById("mkSizeDisplay").textContent = Math.round((card.w / 450) * 100) + "%";
-      document.getElementById("mkRotateRange").value = card.rot;
-      document.getElementById("mkRotVal").textContent = card.rot + "°";
-    }
-
-    function drawRoundRect(c, x, y, w, h, r) {
-      c.beginPath(); c.moveTo(x + r, y); c.arcTo(x + w, y, x + w, y + h, r);
-      c.arcTo(x + w, y + h, x, y + h, r); c.arcTo(x, y + h, x, y, r);
-      c.arcTo(x, y, x + w, y, r); c.closePath();
-    }
-
+    function syncMockupControls() { const c = mkState[document.getElementById("mockupTargetSelect").value]; document.getElementById("mkSizeDisplay").textContent = Math.round((c.w / 450) * 100) + "%"; document.getElementById("mkRotateRange").value = c.rot; document.getElementById("mkRotVal").textContent = c.rot + "°"; }
+    function drawRoundRect(c, x, y, w, h, r) { c.beginPath(); c.moveTo(x + r, y); c.arcTo(x + w, y, x + w, y + h, r); c.arcTo(x + w, y + h, x, y + h, r); c.arcTo(x, y + h, x, y, r); c.arcTo(x, y, x + w, y, r); c.closePath(); }
     function drawMockupBg(style) {
-      const w = mockupCanvas.width, h = mockupCanvas.height;
-      if (mockupCustomBg) { drawPhotoCover(mctx, mockupCustomBg, 0, 0, w, h); return; }
-      if (style === "whitePaper") {
-        mctx.fillStyle = "#e5e7eb"; mctx.fillRect(0, 0, w, h);
-        mctx.save(); mctx.shadowColor = "rgba(0,0,0,0.18)"; mctx.shadowBlur = 24; mctx.shadowOffsetY = 10;
-        mctx.fillStyle = "#ffffff"; mctx.fillRect(90, 60, w - 180, h - 120); mctx.restore();
-      } else if (style === "linedPaper") {
-        mctx.fillStyle = "#fdfbf7"; mctx.fillRect(0, 0, w, h);
-        mctx.strokeStyle = "#bfdbfe"; mctx.lineWidth = 2;
-        for (let y = 70; y < h; y += 38) { mctx.beginPath(); mctx.moveTo(0, y); mctx.lineTo(w, y); mctx.stroke(); }
-        mctx.strokeStyle = "#fca5a5"; mctx.beginPath(); mctx.moveTo(110, 0); mctx.lineTo(110, h); mctx.stroke();
-      } else if (style === "woodDesk") {
-        const g = mctx.createLinearGradient(0, 0, 0, h); g.addColorStop(0, "#b07d56"); g.addColorStop(1, "#8c5b37");
-        mctx.fillStyle = g; mctx.fillRect(0, 0, w, h);
-        mctx.strokeStyle = "rgba(60,30,10,0.15)"; mctx.lineWidth = 3;
-        for (let y = 0; y < h; y += 32) { mctx.beginPath(); mctx.moveTo(0, y); mctx.lineTo(w, y); mctx.stroke(); }
-      } else if (style === "pastelPink") {
-        const g = mctx.createLinearGradient(0, 0, w, h); g.addColorStop(0, "#fce7f3"); g.addColorStop(1, "#f9a8d4");
-        mctx.fillStyle = g; mctx.fillRect(0, 0, w, h);
+      const w = mockupCanvas.width, h = mockupCanvas.height; if (mockupCustomBg) { drawPhotoCover(mctx, mockupCustomBg, 0, 0, w, h); return; }
+      if (style === "whitePaper") { mctx.fillStyle = "#e5e7eb"; mctx.fillRect(0, 0, w, h); mctx.save(); mctx.shadowColor = "rgba(0,0,0,0.18)"; mctx.shadowBlur = 24; mctx.shadowOffsetY = 10; mctx.fillStyle = "#fff"; mctx.fillRect(90, 60, w - 180, h - 120); mctx.restore(); }
+      else if (style === "linedPaper") { mctx.fillStyle = "#fdfbf7"; mctx.fillRect(0, 0, w, h); mctx.strokeStyle = "#bfdbfe"; mctx.lineWidth = 2; for (let y = 70; y < h; y += 38) { mctx.beginPath(); mctx.moveTo(0, y); mctx.lineTo(w, y); mctx.stroke(); } mctx.strokeStyle = "#fca5a5"; mctx.beginPath(); mctx.moveTo(110, 0); mctx.lineTo(110, h); mctx.stroke(); }
+      else if (style === "woodDesk") { const g = mctx.createLinearGradient(0, 0, 0, h); g.addColorStop(0, "#b07d56"); g.addColorStop(1, "#8c5b37"); mctx.fillStyle = g; mctx.fillRect(0, 0, w, h); mctx.strokeStyle = "rgba(60,30,10,0.15)"; mctx.lineWidth = 3; for (let y = 0; y < h; y += 32) { mctx.beginPath(); mctx.moveTo(0, y); mctx.lineTo(w, y); mctx.stroke(); } }
+      else if (style === "pastelPink") { const g = mctx.createLinearGradient(0, 0, w, h); g.addColorStop(0, "#fce7f3"); g.addColorStop(1, "#f9a8d4"); mctx.fillStyle = g; mctx.fillRect(0, 0, w, h); }
+      else { const g = mctx.createLinearGradient(0, 0, w, h); g.addColorStop(0, "#1f2937"); g.addColorStop(1, "#111827"); mctx.fillStyle = g; mctx.fillRect(0, 0, w, h); }
+    }
+    function drawCardTransformed(src, st, isPlastic = false) {
+      const blur = Number(document.getElementById("shBlurRange").value), sx = Number(document.getElementById("shXRange").value), sy = Number(document.getElementById("shYRange").value), op = Number(document.getElementById("shOpRange").value) / 100;
+      mctx.save(); mctx.translate(st.x, st.y); mctx.rotate((st.rot * Math.PI) / 180);
+
+      if (isPlastic) {
+        // Outer Clear Plastic Pouch with Shadow
+        mctx.save();
+        mctx.shadowColor = `rgba(0,0,0,${op})`; mctx.shadowBlur = blur; mctx.shadowOffsetX = sx; mctx.shadowOffsetY = sy;
+        drawRoundRect(mctx, -st.w / 2 - 18, -st.h / 2 - 18, st.w + 36, st.h + 36, 20);
+        mctx.fillStyle = "rgba(255,255,255,0.42)"; mctx.fill();
+        mctx.restore();
+        mctx.save();
+        drawRoundRect(mctx, -st.w / 2 - 18, -st.h / 2 - 18, st.w + 36, st.h + 36, 20);
+        mctx.strokeStyle = "rgba(255,255,255,0.85)"; mctx.lineWidth = 3; mctx.stroke();
+        mctx.restore();
       } else {
-        const g = mctx.createLinearGradient(0, 0, w, h); g.addColorStop(0, "#1f2937"); g.addColorStop(1, "#111827");
-        mctx.fillStyle = g; mctx.fillRect(0, 0, w, h);
+        mctx.save(); mctx.shadowColor = `rgba(0,0,0,${op})`; mctx.shadowBlur = blur; mctx.shadowOffsetX = sx; mctx.shadowOffsetY = sy;
+        drawRoundRect(mctx, -st.w / 2, -st.h / 2, st.w, st.h, 14); mctx.fillStyle = "#fff"; mctx.fill(); mctx.restore();
       }
-    }
 
-    function drawCardTransformed(src, st) {
-      const blur = Number(document.getElementById("shBlurRange").value);
-      const sx = Number(document.getElementById("shXRange").value);
-      const sy = Number(document.getElementById("shYRange").value);
-      const op = Number(document.getElementById("shOpRange").value) / 100;
-
+      // Inner Card Image
       mctx.save();
-      mctx.translate(st.x, st.y);
-      mctx.rotate((st.rot * Math.PI) / 180);
-
-      mctx.save();
-      mctx.shadowColor = `rgba(0,0,0,${op})`;
-      mctx.shadowBlur = blur;
-      mctx.shadowOffsetX = sx;
-      mctx.shadowOffsetY = sy;
-      drawRoundRect(mctx, -st.w / 2, -st.h / 2, st.w, st.h, 14);
-      mctx.fillStyle = "#fff";
-      mctx.fill();
-      mctx.restore();
-
-      mctx.save();
-      drawRoundRect(mctx, -st.w / 2, -st.h / 2, st.w, st.h, 14);
-      mctx.clip();
+      drawRoundRect(mctx, -st.w / 2, -st.h / 2, st.w, st.h, 12); mctx.clip();
       mctx.drawImage(src, -st.w / 2, -st.h / 2, st.w, st.h);
+
+      if (isPlastic) {
+        // Glossy Plastic Diagonal Reflection Overlay
+        const g = mctx.createLinearGradient(-st.w / 2, -st.h / 2, st.w / 2, st.h / 2);
+        g.addColorStop(0, "rgba(255,255,255,0.38)");
+        g.addColorStop(0.32, "rgba(255,255,255,0.06)");
+        g.addColorStop(0.48, "rgba(255,255,255,0.22)");
+        g.addColorStop(0.65, "rgba(255,255,255,0.0)");
+        g.addColorStop(1, "rgba(255,255,255,0.18)");
+        mctx.fillStyle = g;
+        mctx.fillRect(-st.w / 2, -st.h / 2, st.w, st.h);
+      }
       mctx.restore();
+
+      if (isPlastic) {
+        // Top Heat-Seal Plastic Edge Line
+        mctx.save();
+        mctx.strokeStyle = "rgba(255,255,255,0.7)"; mctx.lineWidth = 2;
+        mctx.beginPath(); mctx.moveTo(-st.w / 2 - 14, -st.h / 2 - 8); mctx.lineTo(st.w / 2 + 14, -st.h / 2 - 8); mctx.stroke();
+        mctx.restore();
+      }
       mctx.restore();
     }
-
     function drawMockup() {
-      const style = document.getElementById("holderStyleSelect").value;
-      const mode = document.getElementById("cardModeSelect").value;
-      const bgStyle = document.getElementById("mockupBgSelect").value;
-      const holderColor = document.getElementById("holderColorInput").value;
-      drawMockupBg(bgStyle);
-
-      drawCard(false);
-      drawBackCard();
-      const fSrc = mockupFrontOverride || canvas;
-      const bSrc = mockupBackOverride || backCanvas;
-
-      if (style === "lanyard") {
-        mctx.fillStyle = holderColor; mctx.fillRect(510, 0, 60, 130);
-        mctx.fillStyle = "#9ca3af"; drawRoundRect(mctx, 495, 115, 90, 34, 8); mctx.fill();
-        mctx.save(); mctx.shadowColor = "rgba(0,0,0,0.3)"; mctx.shadowBlur = 24;
-        drawRoundRect(mctx, 270, 145, 540, 560, 22); mctx.fillStyle = holderColor; mctx.fill(); mctx.restore();
-        drawRoundRect(mctx, 292, 175, 496, 505, 16); mctx.fillStyle = "rgba(255,255,255,0.22)"; mctx.fill();
-      } else if (style === "sleeve") {
-        mctx.save(); mctx.shadowColor = "rgba(0,0,0,0.35)"; mctx.shadowBlur = 28;
-        drawRoundRect(mctx, 180, 110, 720, 580, 28); mctx.fillStyle = holderColor; mctx.fill(); mctx.restore();
-        mctx.save(); mctx.setLineDash([8, 6]); mctx.strokeStyle = "rgba(255,255,255,0.45)"; mctx.lineWidth = 2;
-        drawRoundRect(mctx, 196, 126, 688, 548, 22); mctx.stroke(); mctx.restore();
-      }
-
-      if (mode === "both" || mode === "backOnly") drawCardTransformed(bSrc, mkState.back);
-      if (mode === "both" || mode === "frontOnly") drawCardTransformed(fSrc, mkState.front);
-
-      if (style === "sleeve") {
-        drawRoundRect(mctx, 210, 460, 660, 200, 16);
-        mctx.fillStyle = holderColor; mctx.fill();
-        mctx.fillStyle = "rgba(255,255,255,0.75)"; mctx.textAlign = "center"; mctx.font = "bold 24px sans-serif";
-        mctx.fillText("GBTK STUDIO • ID HOLDER", 540, 575);
-      }
+      const style = document.getElementById("holderStyleSelect").value, mode = document.getElementById("cardModeSelect").value, bgStyle = document.getElementById("mockupBgSelect").value, holderColor = document.getElementById("holderColorInput").value;
+      const isPlastic = style === "plasticCard";
+      drawMockupBg(bgStyle); drawCard(false); drawBackCard();
+      const fSrc = mockupFrontOverride || canvas, bSrc = mockupBackOverride || backCanvas;
+      if (style === "lanyard") { mctx.fillStyle = holderColor; mctx.fillRect(510, 0, 60, 130); mctx.fillStyle = "#9ca3af"; drawRoundRect(mctx, 495, 115, 90, 34, 8); mctx.fill(); mctx.save(); mctx.shadowColor = "rgba(0,0,0,0.3)"; mctx.shadowBlur = 24; drawRoundRect(mctx, 270, 145, 540, 560, 22); mctx.fillStyle = holderColor; mctx.fill(); mctx.restore(); drawRoundRect(mctx, 292, 175, 496, 505, 16); mctx.fillStyle = "rgba(255,255,255,0.22)"; mctx.fill(); }
+      else if (style === "sleeve") { mctx.save(); mctx.shadowColor = "rgba(0,0,0,0.35)"; mctx.shadowBlur = 28; drawRoundRect(mctx, 180, 110, 720, 580, 28); mctx.fillStyle = holderColor; mctx.fill(); mctx.restore(); mctx.save(); mctx.setLineDash([8, 6]); mctx.strokeStyle = "rgba(255,255,255,0.45)"; mctx.lineWidth = 2; drawRoundRect(mctx, 196, 126, 688, 548, 22); mctx.stroke(); mctx.restore(); }
+      if (mode === "both" || mode === "backOnly") drawCardTransformed(bSrc, mkState.back, isPlastic);
+      if (mode === "both" || mode === "frontOnly") drawCardTransformed(fSrc, mkState.front, isPlastic);
+      if (style === "sleeve") { drawRoundRect(mctx, 210, 460, 660, 200, 16); mctx.fillStyle = holderColor; mctx.fill(); mctx.fillStyle = "rgba(255,255,255,0.75)"; mctx.textAlign = "center"; mctx.font = "bold 24px sans-serif"; mctx.fillText("GBTK STUDIO • ID HOLDER", 540, 575); }
       drawCard(true);
     }
 
     let mkDragging = false, mkOffX = 0, mkOffY = 0;
-    function getMkPos(e) {
-      const rect = mockupCanvas.getBoundingClientRect();
-      const cx = e.touches ? e.touches[0].clientX : e.clientX;
-      const cy = e.touches ? e.touches[0].clientY : e.clientY;
-      return { x: (cx - rect.left) * (mockupCanvas.width / rect.width), y: (cy - rect.top) * (mockupCanvas.height / rect.height) };
-    }
-    function mkStart(e) {
-      const pos = getMkPos(e);
-      const mode = document.getElementById("cardModeSelect").value;
-      const hit = (st) => Math.abs(pos.x - st.x) <= st.w / 2 && Math.abs(pos.y - st.y) <= st.h / 2;
-      if ((mode === "both" || mode === "frontOnly") && hit(mkState.front)) {
-        document.getElementById("mockupTargetSelect").value = "front";
-        mkDragging = true; mkOffX = pos.x - mkState.front.x; mkOffY = pos.y - mkState.front.y;
-      } else if ((mode === "both" || mode === "backOnly") && hit(mkState.back)) {
-        document.getElementById("mockupTargetSelect").value = "back";
-        mkDragging = true; mkOffX = pos.x - mkState.back.x; mkOffY = pos.y - mkState.back.y;
-      }
+    const getMkPos = e => { const r = mockupCanvas.getBoundingClientRect(), cx = e.touches ? e.touches[0].clientX : e.clientX, cy = e.touches ? e.touches[0].clientY : e.clientY; return { x: (cx - r.left) * (mockupCanvas.width / r.width), y: (cy - r.top) * (mockupCanvas.height / r.height) }; };
+    const mkStart = e => {
+      const p = getMkPos(e), mode = document.getElementById("cardModeSelect").value, hit = st => Math.abs(p.x - st.x) <= st.w / 2 && Math.abs(p.y - st.y) <= st.h / 2;
+      if ((mode === "both" || mode === "frontOnly") && hit(mkState.front)) { document.getElementById("mockupTargetSelect").value = "front"; mkDragging = true; mkOffX = p.x - mkState.front.x; mkOffY = p.y - mkState.front.y; }
+      else if ((mode === "both" || mode === "backOnly") && hit(mkState.back)) { document.getElementById("mockupTargetSelect").value = "back"; mkDragging = true; mkOffX = p.x - mkState.back.x; mkOffY = p.y - mkState.back.y; }
       if (mkDragging) { syncMockupControls(); if (e.cancelable) e.preventDefault(); }
-    }
-    function mkMove(e) {
-      if (!mkDragging) return;
-      const pos = getMkPos(e);
-      const target = document.getElementById("mockupTargetSelect").value;
-      mkState[target].x = Math.round(pos.x - mkOffX);
-      mkState[target].y = Math.round(pos.y - mkOffY);
-      drawMockup(); if (e.cancelable) e.preventDefault();
-    }
-    function mkEnd() { mkDragging = false; }
-
-    mockupCanvas.addEventListener("mousedown", mkStart); window.addEventListener("mousemove", mkMove); window.addEventListener("mouseup", mkEnd);
-    mockupCanvas.addEventListener("touchstart", mkStart, { passive: false }); window.addEventListener("touchmove", mkMove, { passive: false }); window.addEventListener("touchend", mkEnd);
+    };
+    const mkMove = e => { if (!mkDragging) return; const p = getMkPos(e), t = document.getElementById("mockupTargetSelect").value; mkState[t].x = Math.round(p.x - mkOffX); mkState[t].y = Math.round(p.y - mkOffY); drawMockup(); if (e.cancelable) e.preventDefault(); };
+    mockupCanvas.addEventListener("mousedown", mkStart); window.addEventListener("mousemove", mkMove); window.addEventListener("mouseup", () => mkDragging = false);
+    mockupCanvas.addEventListener("touchstart", mkStart, { passive: false }); window.addEventListener("touchmove", mkMove, { passive: false }); window.addEventListener("touchend", () => mkDragging = false);
 
     document.getElementById("holderStyleSelect").onchange = applyMockupPreset;
     document.getElementById("cardModeSelect").onchange = applyMockupPreset;
@@ -1073,22 +807,11 @@
     document.getElementById("holderColorInput").oninput = drawMockup;
     document.getElementById("resetMockupPosBtn").onclick = applyMockupPreset;
     document.getElementById("refreshMockupBtn").onclick = () => { mockupFrontOverride = null; mockupBackOverride = null; drawMockup(); };
-
-    document.getElementById("mkSizePlus").onclick = () => {
-      const t = mkState[document.getElementById("mockupTargetSelect").value];
-      t.w = Math.round(t.w * 1.08); t.h = Math.round(t.h * 1.08); syncMockupControls(); drawMockup();
-    };
-    document.getElementById("mkSizeMinus").onclick = () => {
-      const t = mkState[document.getElementById("mockupTargetSelect").value];
-      if (t.w > 120) { t.w = Math.round(t.w * 0.92); t.h = Math.round(t.h * 0.92); }
-      syncMockupControls(); drawMockup();
-    };
-    document.getElementById("mkRotateRange").oninput = (e) => {
-      const t = mkState[document.getElementById("mockupTargetSelect").value];
-      t.rot = Number(e.target.value); document.getElementById("mkRotVal").textContent = t.rot + "°"; drawMockup();
-    };
+    document.getElementById("mkSizePlus").onclick = () => { const t = mkState[document.getElementById("mockupTargetSelect").value]; t.w = Math.round(t.w * 1.08); t.h = Math.round(t.h * 1.08); syncMockupControls(); drawMockup(); };
+    document.getElementById("mkSizeMinus").onclick = () => { const t = mkState[document.getElementById("mockupTargetSelect").value]; if (t.w > 120) { t.w = Math.round(t.w * 0.92); t.h = Math.round(t.h * 0.92); } syncMockupControls(); drawMockup(); };
+    document.getElementById("mkRotateRange").oninput = e => { const t = mkState[document.getElementById("mockupTargetSelect").value]; t.rot = Number(e.target.value); document.getElementById("mkRotVal").textContent = t.rot + "°"; drawMockup(); };
     ["shBlurRange", "shXRange", "shYRange", "shOpRange"].forEach(id => {
-      document.getElementById(id).oninput = (e) => {
+      document.getElementById(id).oninput = e => {
         if (id === "shBlurRange") document.getElementById("shBlurVal").textContent = e.target.value;
         if (id === "shXRange") document.getElementById("shXVal").textContent = e.target.value;
         if (id === "shYRange") document.getElementById("shYVal").textContent = e.target.value;
@@ -1097,131 +820,119 @@
       };
     });
 
-    // --- Downloads ---
-    function downloadCanvas(cnv, filename) {
-      const link = document.createElement("a");
-      link.download = filename; link.href = cnv.toDataURL("image/png"); link.click();
-    }
-    document.getElementById("downloadBtn").onclick = () => {
-      if (isVip || isAdmin) { drawCard(false); downloadCanvas(canvas, "funny-id-front-vip.png"); drawCard(true); }
-      else document.getElementById("payModal").style.display = "flex";
-    };
-    document.getElementById("downloadFreeBtn").onclick = () => {
-      document.getElementById("payModal").style.display = "none";
-      drawCard(true); downloadCanvas(canvas, "funny-id-preview.png");
-    };
+    function downloadCanvas(cnv, filename) { const a = document.createElement("a"); a.download = filename; a.href = cnv.toDataURL("image/png"); a.click(); }
+    document.getElementById("downloadBtn").onclick = () => { if (isVip || isAdmin) { drawCard(false); downloadCanvas(canvas, "funny-id-front-vip.png"); drawCard(true); } else document.getElementById("payModal").style.display = "flex"; };
+    document.getElementById("downloadFreeBtn").onclick = () => { document.getElementById("payModal").style.display = "none"; drawCard(true); downloadCanvas(canvas, "funny-id-preview.png"); };
     document.getElementById("downloadBackBtn").onclick = () => downloadCanvas(backCanvas, "funny-id-back-vip.png");
     document.getElementById("downloadMockupBtn").onclick = () => { drawMockup(); downloadCanvas(mockupCanvas, "funny-id-mockup-vip.png"); };
-
     document.getElementById("openPayBtn").onclick = () => document.getElementById("payModal").style.display = "flex";
     document.getElementById("closePayBtn").onclick = () => document.getElementById("payModal").style.display = "none";
     document.getElementById("resetBtn").onclick = () => { fields.forEach(f => f.value = ""); userPhoto = null; document.getElementById("photoUpload").value = ""; renderUI(); drawCard(); };
 
-    // --- Admin Panel ---
+    // Auto Payment Plans, Wallet Copy, Order History & Verify TxID
+    document.querySelectorAll("#vipPlansGrid [data-plan]").forEach(btn => {
+      btn.onclick = () => {
+        document.querySelectorAll("#vipPlansGrid [data-plan]").forEach(b => b.classList.remove("active"));
+        btn.classList.add("active"); selectedPlanId = btn.dataset.plan; selectedPlanUsd = Number(btn.dataset.usd);
+        document.getElementById("selectedPlanPriceText").textContent = "$" + selectedPlanUsd;
+      };
+    });
+    document.getElementById("copyWalletBtn").onclick = () => { const i = document.getElementById("walletAddrInput"); i.select(); navigator.clipboard.writeText(i.value); alert("Wallet Address ကို Copy ကူးပြီးပါပြီ။"); };
+
+    function getOrderHistory() { try { return JSON.parse(localStorage.getItem("funny_id_orders_history") || "[]"); } catch { return []; } }
+    function saveOrderHistory(order) { const list = getOrderHistory().filter(o => o.txHash !== order.txHash); list.unshift(order); localStorage.setItem("funny_id_orders_history", JSON.stringify(list.slice(0, 20))); renderOrderHistory(); }
+    function renderOrderHistory() {
+      const box = document.getElementById("orderHistoryList"), list = getOrderHistory();
+      if (!list.length) { box.innerHTML = "မှတ်တမ်း မရှိသေးပါ။"; return; }
+      box.innerHTML = list.map(o => `<div style="padding:6px; border-bottom:1px solid #e5e7eb;"><b>${o.planLabel}</b> (${o.tokenUsed || "Crypto"} • $${o.paidUsd || ""})<br/><span style="color:#6b7280;">Exp: ${new Date(o.expiresAt).toLocaleString()}</span><br/><a href="${window.location.origin}${window.location.pathname}?vip=${o.vipToken}" style="color:#db2777; font-weight:700;">VIP Link ဖွင့်ရန်</a></div>`).join("");
+    }
+    document.getElementById("verifyTxBtn").onclick = async () => {
+      const txHash = document.getElementById("txHashInput").value.trim(), resBox = document.getElementById("verifyResultBox");
+      if (!txHash) return alert("TxID (0x...) ထည့်ပါ။");
+      resBox.style.display = "block"; resBox.innerHTML = "Blockchain ပေါ်တွင် စစ်ဆေးနေပါသည်...";
+      try {
+        const r = await fetch("/api/verify-bsc", { method: "POST", headers: { "Content-Type": "application/json" }, body: JSON.stringify({ txHash, planId: selectedPlanId, deviceId: getDeviceId() }) });
+        const data = await r.json();
+        if (!r.ok || !data.success) { resBox.innerHTML = `<span style="color:#dc2626; font-weight:700;">${data.error || "စစ်ဆေးမရပါ။"}</span>`; return; }
+        const vipUrl = `${window.location.origin}${window.location.pathname}?vip=${data.vipToken}`;
+        saveOrderHistory({ txHash, vipToken: data.vipToken, planLabel: data.planLabel, paidUsd: data.paidUsd || selectedPlanUsd, tokenUsed: data.tokenUsed || "Crypto", expiresAt: data.expiresAt });
+        isVip = true; document.getElementById("vipBadge").style.display = "inline-block"; document.getElementById("openPayBtn").style.display = "none";
+        drawCard(); drawBackCard(); drawMockup();
+        resBox.innerHTML = `<div style="background:#dcfce7; padding:8px; border-radius:8px; color:#166534;"><b>အောင်မြင်ပါသည်။ VIP ဖွင့်ပြီးပါပြီ။</b><br/><input type="text" value="${vipUrl}" readonly style="margin:6px 0;" /><a href="${vipUrl}" class="btn-primary" style="display:inline-block; text-decoration:none; padding:6px 10px; border-radius:6px;">VIP Link ဖွင့်မည်</a></div>`;
+      } catch (e) { resBox.innerHTML = `<span style="color:#dc2626;">Error: ${e.message}</span>`; }
+    };
+
+    // Admin Panel
     document.getElementById("openAdminBtn").onclick = () => document.getElementById("adminModal").style.display = "flex";
     document.getElementById("closeAdminBtn").onclick = () => document.getElementById("adminModal").style.display = "none";
-
-    onAuthStateChanged(auth, (user) => {
-      if (user) {
-        isAdmin = true;
-        document.getElementById("adminLoginView").style.display = "none";
-        document.getElementById("adminDashboardView").style.display = "block";
-        document.getElementById("adminUserEmail").textContent = user.email;
-        document.getElementById("vipBadge").style.display = "inline-block";
-        renderAdminLists(); drawCard();
-      } else {
-        isAdmin = false;
-        document.getElementById("adminLoginView").style.display = "block";
-        document.getElementById("adminDashboardView").style.display = "none";
-      }
+    onAuthStateChanged(auth, user => {
+      if (user) { isAdmin = true; document.getElementById("adminLoginView").style.display = "none"; document.getElementById("adminDashboardView").style.display = "block"; document.getElementById("adminUserEmail").textContent = user.email; document.getElementById("vipBadge").style.display = "inline-block"; renderAdminLists(); drawCard(); }
+      else { isAdmin = false; document.getElementById("adminLoginView").style.display = "block"; document.getElementById("adminDashboardView").style.display = "none"; }
     });
-
     document.getElementById("emailLoginBtn").onclick = async () => {
-      const email = document.getElementById("adminEmailInput").value.trim();
-      const pass = document.getElementById("adminPasswordInput").value;
+      const email = document.getElementById("adminEmailInput").value.trim(), pass = document.getElementById("adminPasswordInput").value;
       if (!email || !pass) return alert("Gmail နှင့် Password နှစ်ခုလုံး ထည့်ပါ။");
-      try { await signInWithEmailAndPassword(auth, email, pass); }
-      catch (e) { alert("Login Error: " + e.message); }
+      try { await signInWithEmailAndPassword(auth, email, pass); } catch (e) { alert("Login Error: " + e.message); }
     };
     document.getElementById("logoutBtn").onclick = () => signOut(auth);
 
     function renderAdminLists() {
       const fList = document.getElementById("fontListAdmin");
       fList.innerHTML = fonts.map((fn, idx) => `<div class="row-flex"><span>${fn.name}</span><button class="btn-danger" style="padding:2px 6px;" data-delfont="${idx}">x</button></div>`).join("");
-      fList.querySelectorAll("[data-delfont]").forEach(btn => {
-        btn.onclick = () => { if (fonts.length > 1) { fonts.splice(Number(btn.dataset.delfont), 1); renderUI(); renderBackUI(); } };
+      fList.querySelectorAll("[data-delfont]").forEach(btn => btn.onclick = async () => {
+        if (fonts.length > 1) { fonts.splice(Number(btn.dataset.delfont), 1); renderUI(); renderBackUI(); await saveSettingsToFirebase("saveStatus1"); }
       });
 
       const rmList = document.getElementById("rmListAdmin");
       rmList.innerHTML = readymadeTemplates.map((t, idx) => `<div class="row-flex"><span>[${t.type.toUpperCase()}] ${t.name}</span><button class="btn-danger" style="padding:2px 6px;" data-delrm="${idx}">x</button></div>`).join("");
-      rmList.querySelectorAll("[data-delrm]").forEach(btn => {
-        btn.onclick = () => { readymadeTemplates.splice(Number(btn.dataset.delrm), 1); renderReadymadeButtons(); renderAdminLists(); };
+      rmList.querySelectorAll("[data-delrm]").forEach(btn => btn.onclick = async () => {
+        readymadeTemplates.splice(Number(btn.dataset.delrm), 1); renderReadymadeButtons(); renderAdminLists(); await saveSettingsToFirebase("saveStatus2");
       });
 
       const fdList = document.getElementById("fieldListAdmin");
       fdList.innerHTML = fields.map((f, idx) => `<div class="row-flex"><input type="text" value="${f.label}" data-editlabel="${idx}" style="flex:1; padding:4px;" /><button class="btn-danger" style="padding:4px 8px;" data-delfield="${idx}">ဖျက်</button></div>`).join("");
-      fdList.querySelectorAll("[data-editlabel]").forEach(inp => { inp.oninput = (e) => { fields[Number(inp.dataset.editlabel)].label = e.target.value; }; });
-      fdList.querySelectorAll("[data-delfield]").forEach(btn => {
-        btn.onclick = () => {
-          fields.splice(Number(btn.dataset.delfield), 1);
-          if (!fields.find(x => x.id === activeFieldId) && fields[0]) activeFieldId = fields[0].id;
-          renderUI(); drawCard();
-        };
+      fdList.querySelectorAll("[data-editlabel]").forEach(inp => inp.oninput = e => fields[Number(inp.dataset.editlabel)].label = e.target.value);
+      fdList.querySelectorAll("[data-delfield]").forEach(btn => btn.onclick = async () => {
+        fields.splice(Number(btn.dataset.delfield), 1);
+        if (!fields.find(x => x.id === activeFieldId) && fields[0]) activeFieldId = fields[0].id;
+        renderUI(); drawCard(); await saveSettingsToFirebase("saveStatus3");
       });
     }
 
-    document.getElementById("addFontBtn").onclick = () => {
-      const name = document.getElementById("newFontName").value.trim();
-      const family = document.getElementById("newFontFamily").value.trim() || `'${name}', sans-serif`;
-      const url = document.getElementById("newFontUrl").value.trim();
-      if (!name) return alert("Font နာမည်ထည့်ပါ");
-      injectFontUrl(url); fonts.push({ name, family, url });
+    document.getElementById("addFontBtn").onclick = async () => {
+      const n = document.getElementById("newFontName").value.trim(), fam = document.getElementById("newFontFamily").value.trim() || `'${n}', sans-serif`, u = document.getElementById("newFontUrl").value.trim();
+      if (!n) return alert("Font နာမည်ထည့်ပါ");
+      injectFontUrl(u); fonts.push({ name: n, family: fam, url: u });
       document.getElementById("newFontName").value = ""; document.getElementById("newFontFamily").value = ""; document.getElementById("newFontUrl").value = "";
       renderUI(); renderBackUI();
+      await saveSettingsToFirebase("saveStatus1");
     };
-    document.getElementById("addRmBtn").onclick = () => {
-      const type = document.getElementById("newRmType").value;
-      const name = document.getElementById("newRmName").value.trim();
-      const url = document.getElementById("newRmUrl").value.trim();
-      if (!name || !url) return alert("Readymade နာမည်နှင့် URL ထည့်ပါ");
-      readymadeTemplates.push({ type, name, url });
+    document.getElementById("addRmBtn").onclick = async () => {
+      const t = document.getElementById("newRmType").value, n = document.getElementById("newRmName").value.trim(), u = document.getElementById("newRmUrl").value.trim();
+      if (!n || !u) return alert("Readymade နာမည်နှင့် URL ထည့်ပါ");
+      readymadeTemplates.push({ type: t, name: n, url: u });
       document.getElementById("newRmName").value = ""; document.getElementById("newRmUrl").value = "";
       renderReadymadeButtons(); renderAdminLists();
+      await saveSettingsToFirebase("saveStatus2");
     };
-    document.getElementById("addFieldBtn").onclick = () => {
-      const label = document.getElementById("newFieldLabel").value.trim();
-      const val = document.getElementById("newFieldDefault").value.trim();
-      if (!label) return alert("Field အမည်ထည့်ပါ");
-      fields.push({ id: "f_" + Date.now(), label, value: val, x: 400, y: 200, size: 24, color: "#111111", font: fonts[0].family });
+    document.getElementById("addFieldBtn").onclick = async () => {
+      const l = document.getElementById("newFieldLabel").value.trim(), v = document.getElementById("newFieldDefault").value.trim();
+      if (!l) return alert("Field အမည်ထည့်ပါ");
+      fields.push({ id: "f_" + Date.now(), label: l, value: v, x: 400, y: 200, size: 24, color: "#111111", font: fonts[0].family });
       document.getElementById("newFieldLabel").value = ""; document.getElementById("newFieldDefault").value = "";
       renderUI(); drawCard();
+      await saveSettingsToFirebase("saveStatus3");
     };
-    document.getElementById("saveCloudBtn").onclick = async () => {
-      try {
-        await setDoc(doc(db, "funny_id_settings", "config"), { fonts, fields, readymadeTemplates, updatedAt: Date.now() });
-        alert("Firebase သို့ အောင်မြင်စွာ သိမ်းဆည်းပြီးပါပြီ။");
-        renderUI(); renderBackUI(); renderReadymadeButtons(); drawCard();
-      } catch (e) { alert("Save Error: " + e.message); }
-    };
+    document.getElementById("saveFieldsBtn").onclick = () => saveSettingsToFirebase("saveStatus3", true);
+    document.getElementById("saveCloudBtn").onclick = () => saveSettingsToFirebase("", true);
+
     document.getElementById("genVipBtn").onclick = async () => {
-      const hours = Number(document.getElementById("vipHours").value) || 24;
-      const maxDevices = Number(document.getElementById("vipMaxDevices").value) || 2;
-      const token = Math.random().toString(36).slice(2) + Date.now().toString(36);
-      const expiresAt = Date.now() + hours * 3600 * 1000;
-      try {
-        await setDoc(doc(db, "funny_id_vip", token), {
-          expiresAt,
-          maxDevices,
-          devices: [],
-          createdBy: auth.currentUser?.email || "admin"
-        });
-        document.getElementById("vipLinkOutput").value = `${window.location.origin}${window.location.pathname}?vip=${token}`;
-      } catch (e) { alert("VIP Error: " + e.message); }
+      const hours = Number(document.getElementById("vipHours").value) || 24, maxDevices = Number(document.getElementById("vipMaxDevices").value) || 2;
+      const token = Math.random().toString(36).slice(2) + Date.now().toString(36), expiresAt = Date.now() + hours * 3600 * 1000;
+      try { await setDoc(doc(db, "funny_id_vip", token), { expiresAt, maxDevices, devices: [], createdBy: auth.currentUser?.email || "admin" }); document.getElementById("vipLinkOutput").value = `${window.location.origin}${window.location.pathname}?vip=${token}`; }
+      catch (e) { alert("VIP Error: " + e.message); }
     };
-    document.getElementById("copyVipBtn").onclick = () => {
-      const inp = document.getElementById("vipLinkOutput"); inp.select();
-      navigator.clipboard.writeText(inp.value); alert("VIP Link ကို Copy ကူးပြီးပါပြီ။");
-    };
+    document.getElementById("copyVipBtn").onclick = () => { const i = document.getElementById("vipLinkOutput"); i.select(); navigator.clipboard.writeText(i.value); alert("VIP Link ကို Copy ကူးပြီးပါပြီ။"); };
 
     loadSettings();
     checkVipStatus();
