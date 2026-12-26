@@ -3,156 +3,79 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
-  <title>Funny ID Template Maker - GBTK STUDIO</title>
+  <title>Funny ID Template Maker Pro - GBTK STUDIO</title>
   <style>
     * { box-sizing: border-box; font-family: 'Segoe UI', Tahoma, 'Myanmar Text', sans-serif; }
-    body {
-      margin: 0;
-      padding: 12px;
-      background: #fdf2f8;
-      color: #1f2937;
-    }
+    body { margin: 0; padding: 12px; background: #fdf2f8; color: #1f2937; }
     .container {
-      max-width: 960px;
-      margin: 0 auto;
-      background: #fff;
-      padding: 14px;
-      border-radius: 16px;
-      box-shadow: 0 10px 25px rgba(0,0,0,0.08);
+      max-width: 980px; margin: 0 auto; background: #fff; padding: 14px;
+      border-radius: 16px; box-shadow: 0 10px 25px rgba(0,0,0,0.08);
     }
     .topbar {
-      display: flex;
-      justify-content: space-between;
-      align-items: center;
-      flex-wrap: wrap;
-      gap: 8px;
-      margin-bottom: 10px;
+      display: flex; justify-content: space-between; align-items: center;
+      flex-wrap: wrap; gap: 8px; margin-bottom: 12px;
     }
     h1 { margin: 0; font-size: 1.25rem; color: #be185d; }
     .badge-vip {
-      background: linear-gradient(135deg, #f59e0b, #d97706);
-      color: #fff;
-      padding: 4px 10px;
-      border-radius: 999px;
-      font-size: 0.78rem;
-      font-weight: 700;
-      display: none;
+      background: linear-gradient(135deg, #f59e0b, #d97706); color: #fff;
+      padding: 4px 10px; border-radius: 999px; font-size: 0.78rem; font-weight: 700; display: none;
+    }
+    .nav-tabs {
+      display: flex; gap: 6px; flex-wrap: wrap; margin-bottom: 12px;
+      border-bottom: 2px solid #fce7f3; padding-bottom: 8px;
+    }
+    .tab-btn {
+      padding: 8px 14px; border-radius: 10px; border: 1px solid #f9a8d4;
+      background: #fff; color: #9d174d; font-weight: 700; cursor: pointer; font-size: 0.85rem;
+    }
+    .tab-btn.active { background: #db2777; color: #fff; border-color: #db2777; }
+    .btn-vip-feature {
+      background: linear-gradient(135deg, #7c3aed, #db2777); color: #fff; border: none;
     }
     .canvas-wrap {
-      text-align: center;
-      background: #f9fafb;
-      padding: 8px;
-      border-radius: 12px;
-      border: 2px dashed #f9a8d4;
-      margin-bottom: 12px;
-      touch-action: none;
+      text-align: center; background: #f9fafb; padding: 8px;
+      border-radius: 12px; border: 2px dashed #f9a8d4; margin-bottom: 12px; touch-action: none;
     }
     canvas {
-      max-width: 100%;
-      height: auto;
-      border-radius: 8px;
-      box-shadow: 0 4px 12px rgba(0,0,0,0.12);
-      cursor: grab;
+      max-width: 100%; height: auto; border-radius: 8px;
+      box-shadow: 0 4px 12px rgba(0,0,0,0.12); cursor: grab;
     }
     canvas:active { cursor: grabbing; }
-    .tip {
-      font-size: 0.78rem;
-      color: #6b7280;
-      text-align: center;
-      margin: 4px 0 10px;
-    }
+    .tip { font-size: 0.78rem; color: #6b7280; text-align: center; margin: 4px 0 6px; }
     .toolbar {
-      background: #fce7f3;
-      border: 1px solid #f9a8d4;
-      padding: 10px;
-      border-radius: 12px;
-      margin-bottom: 12px;
-      display: grid;
-      grid-template-columns: repeat(auto-fit, minmax(150px, 1fr));
-      gap: 8px;
-      align-items: end;
+      background: #fce7f3; border: 1px solid #f9a8d4; padding: 10px; border-radius: 12px;
+      margin-bottom: 12px; display: grid; grid-template-columns: repeat(auto-fit, minmax(150px, 1fr));
+      gap: 8px; align-items: end;
     }
-    .btn-group {
-      display: flex;
-      gap: 4px;
-      flex-wrap: wrap;
-      align-items: center;
-    }
-    button {
-      padding: 8px 12px;
-      border: none;
-      border-radius: 8px;
-      font-size: 0.85rem;
-      font-weight: 700;
-      cursor: pointer;
-    }
+    .btn-group { display: flex; gap: 4px; flex-wrap: wrap; align-items: center; }
+    button { padding: 8px 12px; border: none; border-radius: 8px; font-size: 0.85rem; font-weight: 700; cursor: pointer; }
     .btn-sm { padding: 6px 10px; background: #fff; border: 1px solid #d1d5db; color: #1f2937; }
-    .btn-sm:active { background: #e5e7eb; }
     .btn-primary { background: #db2777; color: #fff; }
     .btn-dark { background: #1f2937; color: #fff; }
     .btn-gold { background: #d97706; color: #fff; }
     .btn-danger { background: #dc2626; color: #fff; }
     .btn-gray { background: #e5e7eb; color: #1f2937; }
-    .grid {
-      display: grid;
-      grid-template-columns: repeat(auto-fit, minmax(210px, 1fr));
-      gap: 10px;
-    }
-    .field {
-      display: flex;
-      flex-direction: column;
-      gap: 4px;
-      padding: 6px;
-      border-radius: 8px;
-      border: 1px solid transparent;
-    }
-    .field.active {
-      background: #fdf2f8;
-      border-color: #db2777;
-    }
+    .grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(210px, 1fr)); gap: 10px; }
+    .field { display: flex; flex-direction: column; gap: 4px; padding: 6px; border-radius: 8px; border: 1px solid transparent; }
+    .field.active { background: #fdf2f8; border-color: #db2777; }
     label { font-size: 0.82rem; font-weight: 600; color: #374151; }
     input[type="text"], input[type="password"], input[type="number"], input[type="file"], select {
-      padding: 8px;
-      border: 1px solid #d1d5db;
-      border-radius: 8px;
-      font-size: 0.9rem;
-      width: 100%;
+      padding: 8px; border: 1px solid #d1d5db; border-radius: 8px; font-size: 0.9rem; width: 100%;
     }
     input[type="color"] { width: 42px; height: 34px; border: none; background: none; cursor: pointer; }
-    .actions {
-      display: flex;
-      flex-wrap: wrap;
-      gap: 8px;
-      margin-top: 14px;
-      justify-content: center;
-    }
+    .actions { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 14px; justify-content: center; }
+    .page-section { display: none; }
+    .page-section.active { display: block; }
     .modal-bg {
-      position: fixed;
-      inset: 0;
-      background: rgba(0,0,0,0.6);
-      display: none;
-      align-items: center;
-      justify-content: center;
-      padding: 12px;
-      z-index: 999;
+      position: fixed; inset: 0; background: rgba(0,0,0,0.6); display: none;
+      align-items: center; justify-content: center; padding: 12px; z-index: 999;
     }
     .modal {
-      background: #fff;
-      width: 100%;
-      max-width: 560px;
-      max-height: 90vh;
-      overflow-y: auto;
-      border-radius: 16px;
-      padding: 16px;
+      background: #fff; width: 100%; max-width: 560px; max-height: 90vh;
+      overflow-y: auto; border-radius: 16px; padding: 16px;
     }
     .modal h2 { margin-top: 0; font-size: 1.1rem; color: #be185d; }
-    .card-box {
-      background: #f9fafb;
-      border: 1px solid #e5e7eb;
-      border-radius: 10px;
-      padding: 10px;
-      margin-bottom: 10px;
-    }
+    .card-box { background: #f9fafb; border: 1px solid #e5e7eb; border-radius: 10px; padding: 10px; margin-bottom: 10px; }
     .row-flex { display: flex; gap: 6px; margin-bottom: 6px; align-items: center; flex-wrap: wrap; }
   </style>
 </head>
@@ -160,66 +83,181 @@
   <div class="container">
     <div class="topbar">
       <h1>Funny ID Template Maker</h1>
-      <div style="display:flex; gap:6px; align-items:center;">
+      <div style="display:flex; gap:6px; align-items:center; flex-wrap:wrap;">
         <span id="vipBadge" class="badge-vip">VIP UNLOCKED</span>
+        <button class="btn-vip-feature" id="newFeatureBtn">New Feature (VIP)</button>
         <button class="btn-dark" id="openAdminBtn">Admin</button>
       </div>
     </div>
 
-    <div class="canvas-wrap">
-      <canvas id="idCanvas" width="900" height="580"></canvas>
-      <p class="tip">Canvas ပေါ်က စာလုံးများကို လက်/မောက်စ်ဖြင့် ဆွဲရွှေ့နိုင်ပါသည်။</p>
+    <!-- Navigation Tabs -->
+    <div class="nav-tabs">
+      <button class="tab-btn active" data-tab="frontPage">1. Front ID Maker</button>
+      <button class="tab-btn" data-tab="backPage" id="tabBackBtn">2. Back ID Editor (VIP)</button>
+      <button class="tab-btn" data-tab="mockupPage" id="tabMockupBtn">3. Card Holder & BG (VIP)</button>
     </div>
 
-    <!-- Active Text Style & Position Toolbar -->
-    <div class="toolbar">
-      <div>
-        <label>ရွေးထားသော စာသား (Active Field)</label>
-        <select id="activeFieldSelect"></select>
+    <!-- ==================== PAGE 1: FRONT ID ==================== -->
+    <div id="frontPage" class="page-section active">
+      <div class="canvas-wrap">
+        <canvas id="idCanvas" width="900" height="580"></canvas>
+        <p class="tip">Canvas ပေါ်က စာလုံးများကို လက်/မောက်စ်ဖြင့် ဆွဲရွှေ့နိုင်ပါသည်။</p>
       </div>
-      <div>
-        <label>Font Style</label>
-        <select id="fontStyleSelect"></select>
-      </div>
-      <div>
-        <label>Size (+ / -) & Color</label>
-        <div class="btn-group">
-          <button class="btn-sm" id="sizeMinusBtn">-</button>
-          <span id="sizeDisplay" style="min-width:30px; text-align:center; font-weight:700;">26</span>
-          <button class="btn-sm" id="sizePlusBtn">+</button>
-          <input type="color" id="fontColorInput" value="#111111" />
+
+      <div class="toolbar">
+        <div>
+          <label>ရွေးထားသော စာသား</label>
+          <select id="activeFieldSelect"></select>
+        </div>
+        <div>
+          <label>Font Style</label>
+          <select id="fontStyleSelect"></select>
+        </div>
+        <div>
+          <label>Size (+ / -) & Color</label>
+          <div class="btn-group">
+            <button class="btn-sm" id="sizeMinusBtn">-</button>
+            <span id="sizeDisplay" style="min-width:28px; text-align:center; font-weight:700;">26</span>
+            <button class="btn-sm" id="sizePlusBtn">+</button>
+            <input type="color" id="fontColorInput" value="#111111" />
+          </div>
+        </div>
+        <div>
+          <label>နေရာချိန်ညှိ (Move)</label>
+          <div class="btn-group">
+            <button class="btn-sm" id="moveLeftBtn">◀</button>
+            <button class="btn-sm" id="moveUpBtn">▲</button>
+            <button class="btn-sm" id="moveDownBtn">▼</button>
+            <button class="btn-sm" id="moveRightBtn">▶</button>
+          </div>
         </div>
       </div>
-      <div>
-        <label>နေရာချိန်ညှိ (Move)</label>
-        <div class="btn-group">
-          <button class="btn-sm" id="moveLeftBtn">◀</button>
-          <button class="btn-sm" id="moveUpBtn">▲</button>
-          <button class="btn-sm" id="moveDownBtn">▼</button>
-          <button class="btn-sm" id="moveRightBtn">▶</button>
+
+      <div class="grid" style="margin-bottom:10px;">
+        <div class="field">
+          <label>Front နောက်ခံ Template ပုံ (မရွေးလဲရပါတယ်)</label>
+          <input type="file" id="bgUpload" accept="image/*" />
+        </div>
+        <div class="field">
+          <label>ထည့်မည့်ပုံ (ကြောင်/ခွေး/သူငယ်ချင်းပုံ)</label>
+          <input type="file" id="photoUpload" accept="image/*" />
         </div>
       </div>
-    </div>
 
-    <!-- Uploads -->
-    <div class="grid" style="margin-bottom:10px;">
-      <div class="field">
-        <label>နောက်ခံ Template ပုံ (မရွေးလဲရပါတယ်)</label>
-        <input type="file" id="bgUpload" accept="image/*" />
-      </div>
-      <div class="field">
-        <label>ထည့်မည့်ပုံ (ကြောင်/ခွေး/သူငယ်ချင်းပုံ)</label>
-        <input type="file" id="photoUpload" accept="image/*" />
+      <div id="fieldsContainer" class="grid"></div>
+
+      <div class="actions">
+        <button class="btn-primary" id="downloadBtn">Front ID PNG ဒေါင်းလုဒ်ဆွဲရန်</button>
+        <button class="btn-gold" id="openPayBtn">VIP Unlock (Watermark ဖြုတ်ရန်)</button>
+        <button class="btn-gray" id="resetBtn">အားလုံးရှင်းမည်</button>
       </div>
     </div>
 
-    <!-- Dynamic Text Fields Container -->
-    <div id="fieldsContainer" class="grid"></div>
+    <!-- ==================== PAGE 2: BACK ID EDITOR (VIP) ==================== -->
+    <div id="backPage" class="page-section">
+      <div class="canvas-wrap">
+        <canvas id="backCanvas" width="900" height="580"></canvas>
+        <p class="tip">Back ID ပေါ်က စာလုံးများကိုလည်း လက်/မောက်စ်ဖြင့် ဆွဲရွှေ့နိုင်ပါသည်။</p>
+      </div>
 
-    <div class="actions">
-      <button class="btn-primary" id="downloadBtn">PNG ဒေါင်းလုဒ်ဆွဲရန်</button>
-      <button class="btn-gold" id="openPayBtn">VIP Unlock (Watermark ဖြုတ်ရန်)</button>
-      <button class="btn-gray" id="resetBtn">အားလုံးရှင်းမည်</button>
+      <div class="toolbar">
+        <div>
+          <label>ရွေးထားသော စာသား (Back)</label>
+          <select id="backActiveSelect"></select>
+        </div>
+        <div>
+          <label>Font Style</label>
+          <select id="backFontSelect"></select>
+        </div>
+        <div>
+          <label>Size (+ / -) & Color</label>
+          <div class="btn-group">
+            <button class="btn-sm" id="backSizeMinus">-</button>
+            <span id="backSizeDisplay" style="min-width:28px; text-align:center; font-weight:700;">24</span>
+            <button class="btn-sm" id="backSizePlus">+</button>
+            <input type="color" id="backColorInput" value="#111111" />
+          </div>
+        </div>
+        <div>
+          <label>နေရာချိန်ညှိ (Move)</label>
+          <div class="btn-group">
+            <button class="btn-sm" id="backMoveLeft">◀</button>
+            <button class="btn-sm" id="backMoveUp">▲</button>
+            <button class="btn-sm" id="backMoveDown">▼</button>
+            <button class="btn-sm" id="backMoveRight">▶</button>
+          </div>
+        </div>
+      </div>
+
+      <div class="grid" style="margin-bottom:10px;">
+        <div class="field">
+          <label>Back ID နောက်ခံ Template ပုံ Upload</label>
+          <input type="file" id="backBgUpload" accept="image/*" />
+        </div>
+        <div class="field">
+          <label>လက်ဗွေ (Fingerprint) ပုံ Upload (Optional)</label>
+          <input type="file" id="fingerprintUpload" accept="image/*" />
+        </div>
+      </div>
+
+      <div id="backFieldsContainer" class="grid"></div>
+
+      <div class="actions">
+        <button class="btn-primary" id="downloadBackBtn">Back ID PNG ဒေါင်းလုဒ်ဆွဲရန်</button>
+        <button class="btn-vip-feature" id="sendToMockupBtn">Mockup Studio သို့ ပို့မည်</button>
+      </div>
+    </div>
+
+    <!-- ==================== PAGE 3: CARD HOLDER & BG MOCKUP (VIP) ==================== -->
+    <div id="mockupPage" class="page-section">
+      <div class="canvas-wrap">
+        <canvas id="mockupCanvas" width="1080" height="800"></canvas>
+        <p class="tip">Front & Back ID များကို Card Holder နှင့် Background အမျိုးမျိုးဖြင့် ဖန်တီးနိုင်ပါသည်။</p>
+      </div>
+
+      <div class="grid" style="margin-bottom:10px;">
+        <div class="field">
+          <label>Card Holder Design ရွေးပါ</label>
+          <select id="holderStyleSelect">
+            <option value="sideBySide">Side by Side (အရှေ့/အနောက် ယှဉ်ပြ)</option>
+            <option value="lanyard">Clear Vertical Lanyard (လည်ဆွဲကြိုးပါ)</option>
+            <option value="sleeve">Leather Wallet Sleeve (သားရေအိတ်ပုံစံ)</option>
+            <option value="tilted">Tilted Realistic Cards (စောင်းတင်ထားပုံ)</option>
+            <option value="frontOnly">Front ID Only (အရှေ့တစ်ဖက်တည်း)</option>
+          </select>
+        </div>
+        <div class="field">
+          <label>Background Design ရွေးပါ</label>
+          <select id="mockupBgSelect">
+            <option value="whitePaper">White Paper Sheet (စာရွက်ဖြူပေါ်တင်ထားပုံ)</option>
+            <option value="linedPaper">A4 Lined Notebook Paper (မျဉ်းကြောင်းပါစာရွက်)</option>
+            <option value="woodDesk">Warm Wooden Desk (သစ်သားစားပွဲ)</option>
+            <option value="pastelPink">Soft Pastel Pink Studio</option>
+            <option value="darkLuxury">Dark Luxury Desk</option>
+          </select>
+        </div>
+        <div class="field">
+          <label>Custom Background ပုံ Upload (Optional)</label>
+          <input type="file" id="mockupCustomBgUpload" accept="image/*" />
+        </div>
+        <div class="field">
+          <label>Front ID PNG ပြောင်းတင်ရန် (Optional)</label>
+          <input type="file" id="mockupFrontUpload" accept="image/*" />
+        </div>
+        <div class="field">
+          <label>Back ID PNG ပြောင်းတင်ရန် (Optional)</label>
+          <input type="file" id="mockupBackUpload" accept="image/*" />
+        </div>
+        <div class="field">
+          <label>Card Holder အရောင်</label>
+          <input type="color" id="holderColorInput" value="#1f2937" />
+        </div>
+      </div>
+
+      <div class="actions">
+        <button class="btn-primary" id="refreshMockupBtn">လက်ရှိ Front/Back ID များ ပြန်ယူမည်</button>
+        <button class="btn-gold" id="downloadMockupBtn">Mockup HD PNG ဒေါင်းလုဒ်ဆွဲရန်</button>
+      </div>
     </div>
   </div>
 
@@ -252,30 +290,27 @@
           <button class="btn-danger" id="logoutBtn" style="padding:5px 10px;">Logout</button>
         </div>
 
-        <!-- Custom Font Manager -->
         <div class="card-box">
           <h3 style="margin:0 0 8px; font-size:0.95rem;">1. Font အသစ်ထည့်ရန်</h3>
           <div class="row-flex">
-            <input type="text" id="newFontName" placeholder="Font နာမည် (ဥပမာ: Padauk)" style="flex:1;" />
-            <input type="text" id="newFontFamily" placeholder="CSS Family (ဥပမာ: 'Padauk', sans-serif)" style="flex:1;" />
+            <input type="text" id="newFontName" placeholder="Font နာမည်" style="flex:1;" />
+            <input type="text" id="newFontFamily" placeholder="CSS Family" style="flex:1;" />
           </div>
           <input type="text" id="newFontUrl" placeholder="Google Font CSS URL (optional)" style="margin-bottom:6px;" />
           <button class="btn-primary" id="addFontBtn">Font ထည့်မည်</button>
           <div id="fontListAdmin" style="margin-top:8px; font-size:0.8rem;"></div>
         </div>
 
-        <!-- Dynamic Fields Manager -->
         <div class="card-box">
-          <h3 style="margin:0 0 8px; font-size:0.95rem;">2. Text Field အရေအတွက် & နာမည် Edit</h3>
+          <h3 style="margin:0 0 8px; font-size:0.95rem;">2. Front Text Field Edit</h3>
           <div class="row-flex">
-            <input type="text" id="newFieldLabel" placeholder="Field အမည်သစ် (ဥပမာ: ဆုတောင်းစာ)" style="flex:2;" />
+            <input type="text" id="newFieldLabel" placeholder="Field အမည်သစ်" style="flex:2;" />
             <input type="text" id="newFieldDefault" placeholder="Default စာသား" style="flex:2;" />
             <button class="btn-primary" id="addFieldBtn">+ ထည့်</button>
           </div>
           <div id="fieldListAdmin" style="margin-top:8px; font-size:0.82rem;"></div>
         </div>
 
-        <!-- VIP Link Generator -->
         <div class="card-box">
           <h3 style="margin:0 0 8px; font-size:0.95rem;">3. VIP Unlock Link ထုတ်ရန်</h3>
           <div class="row-flex">
@@ -283,11 +318,10 @@
             <input type="number" id="vipHours" value="24" style="width:90px;" />
             <button class="btn-gold" id="genVipBtn">Generate VIP Link</button>
           </div>
-          <input type="text" id="vipLinkOutput" readonly placeholder="VIP Link ဒီနေရာမှာ ပေါ်ပါမယ်..." style="margin-top:6px;" />
+          <input type="text" id="vipLinkOutput" readonly placeholder="VIP Link..." style="margin-top:6px;" />
           <button class="btn-sm" id="copyVipBtn" style="margin-top:6px;">Copy Link</button>
         </div>
 
-        <!-- Save Settings -->
         <button class="btn-dark" id="saveCloudBtn" style="width:100%;">Firebase သို့ Settings သိမ်းမည်</button>
       </div>
     </div>
@@ -297,16 +331,16 @@
   <div class="modal-bg" id="payModal">
     <div class="modal">
       <div style="display:flex; justify-content:space-between; align-items:center;">
-        <h2>VIP Unlock (Watermark ဖြုတ်ရန်)</h2>
+        <h2>VIP Unlock</h2>
         <button class="btn-gray" id="closePayBtn">X</button>
       </div>
       <div class="card-box">
         <p style="font-size:0.88rem; margin-top:0;">
-          VIP Unlock လုပ်ပြီးပါက Watermark မပါဘဲ HD PNG အဖြစ် အကန့်အသတ်မရှိ ဒေါင်းလုဒ်ဆွဲနိုင်ပါမည်။
+          VIP Unlock လုပ်ပြီးပါက Watermark မပါဘဲ Front/Back ID နှင့် Card Holder & Background Mockup Studio (New Feature) အားလုံးကို အသုံးပြုနိုင်ပါမည်။
         </p>
         <p style="font-size:0.85rem;"><b>KBZ Pay / Wave Money:</b> ငွေလွှဲပြီး Admin ဆီ Screenshot ပို့၍ VIP Link ရယူနိုင်ပါသည်။</p>
         <p style="font-size:0.85rem;"><b>Crypto (USDT BEP20 / BNB):</b> Admin ထံမှ တိုက်ရိုက် ဝယ်ယူနိုင်ပါသည်။</p>
-        <button class="btn-primary" id="downloadFreeBtn" style="width:100%; margin-top:6px;">Watermark ဖြင့် အခမဲ့ ဒေါင်းလုဒ်ဆွဲမည်</button>
+        <button class="btn-primary" id="downloadFreeBtn" style="width:100%; margin-top:6px;">Watermark ဖြင့် Front ID အခမဲ့ ဒေါင်းလုဒ်ဆွဲမည်</button>
       </div>
     </div>
   </div>
@@ -331,7 +365,9 @@
     const auth = getAuth(app);
     const db = getFirestore(app);
 
-    // Default Fonts
+    let isVip = false;
+    let isAdmin = false;
+
     let fonts = [
       { name: "Myanmar Text", family: "'Myanmar Text', 'Segoe UI', sans-serif", url: "" },
       { name: "Bold Serif", family: "Georgia, serif", url: "" },
@@ -339,7 +375,6 @@
       { name: "Monospace", family: "'Courier New', monospace", url: "" }
     ];
 
-    // Default Fields (Editable by Admin)
     let fields = [
       { id: "idNo", label: "အမှတ်", value: "၁၂/မဘသ(နိုင်)၁၁၁၁၁၁", x: 525, y: 120, size: 26, color: "#111111", font: fonts[0].family },
       { id: "issueDate", label: "ရက်စွဲ", value: "၅.၅.၂၀၂၅", x: 525, y: 170, size: 26, color: "#111111", font: fonts[0].family },
@@ -355,16 +390,97 @@
       { id: "issuerTitle", label: "ရာထူး", value: "လဝကမှူး", x: 140, y: 520, size: 20, color: "#111111", font: fonts[0].family }
     ];
 
+    let backFields = [
+      { id: "serialNo", label: "အမှတ်စဉ်", value: "T 528642", x: 200, y: 78, size: 30, color: "#111111", font: fonts[3].family },
+      { id: "witnessNo", label: "သက်သေခံကတ်ပြားအမှတ်", value: "၁၂/မဘသ(နိုင်)၀၀၀၉၉၉", x: 425, y: 125, size: 23, color: "#111111", font: fonts[0].family },
+      { id: "job", label: "အလုပ်အကိုင်", value: "အိပ်စားသူဌေး", x: 465, y: 178, size: 24, color: "#111111", font: fonts[0].family },
+      { id: "address1", label: "နေရပ်လိပ်စာ (၁)", value: "အမှတ်(၁)၊ ကြောင်လမ်း၊ ရန်ကုန်။", x: 465, y: 226, size: 22, color: "#111111", font: fonts[0].family },
+      { id: "address2", label: "နေရပ်လိပ်စာ (၂)", value: "မီးဖိုချောင်ဘေး။", x: 465, y: 268, size: 22, color: "#111111", font: fonts[0].family },
+      { id: "backSign", label: "ထိုးမြဲလက်မှတ်", value: "Meow~", x: 470, y: 318, size: 28, color: "#111111", font: fonts[2].family },
+      { id: "renewAge", label: "အသက်( )နှစ်", value: "၁၈", x: 235, y: 476, size: 21, color: "#111111", font: fonts[0].family }
+    ];
+
     let activeFieldId = fields[0].id;
-    let bgImage = null;
-    let userPhoto = null;
-    let isVip = false;
-    let isDragging = false;
-    let dragOffsetX = 0, dragOffsetY = 0;
+    let backActiveId = backFields[0].id;
+
+    let bgImage = null, userPhoto = null;
+    let backBgImage = null, fingerprintImg = null;
+    let mockupCustomBg = null, mockupFrontOverride = null, mockupBackOverride = null;
 
     const canvas = document.getElementById("idCanvas");
     const ctx = canvas.getContext("2d");
+    const backCanvas = document.getElementById("backCanvas");
+    const bctx = backCanvas.getContext("2d");
+    const mockupCanvas = document.getElementById("mockupCanvas");
+    const mctx = mockupCanvas.getContext("2d");
 
+    // --- Tab / VIP Navigation ---
+    function switchTab(tabId) {
+      if ((tabId === "backPage" || tabId === "mockupPage") && !isVip && !isAdmin) {
+        document.getElementById("payModal").style.display = "flex";
+        return;
+      }
+      document.querySelectorAll(".page-section").forEach(el => el.classList.remove("active"));
+      document.querySelectorAll(".tab-btn").forEach(el => el.classList.remove("active"));
+      document.getElementById(tabId).classList.add("active");
+      document.querySelector(`.tab-btn[data-tab="${tabId}"]`).classList.add("active");
+      if (tabId === "backPage") drawBackCard();
+      if (tabId === "mockupPage") drawMockup();
+    }
+
+    document.querySelectorAll(".tab-btn").forEach(btn => {
+      btn.addEventListener("click", () => switchTab(btn.dataset.tab));
+    });
+    document.getElementById("newFeatureBtn").addEventListener("click", () => switchTab("backPage"));
+    document.getElementById("sendToMockupBtn").addEventListener("click", () => switchTab("mockupPage"));
+
+    // --- Shared Helpers ---
+    const loadImage = (file, cb) => {
+      if (!file) return;
+      const r = new FileReader();
+      r.onload = ev => { const img = new Image(); img.onload = () => cb(img); img.src = ev.target.result; };
+      r.readAsDataURL(file);
+    };
+
+    function drawDot(c, x1, y1, x2, y2) {
+      c.save(); c.setLineDash([4, 4]); c.strokeStyle = "#1f1f1f"; c.lineWidth = 2;
+      c.beginPath(); c.moveTo(x1, y1); c.lineTo(x2, y2); c.stroke(); c.restore();
+    }
+
+    function drawPinkPattern(c, w, h) {
+      const grad = c.createLinearGradient(0, 0, w, h);
+      grad.addColorStop(0, "#f4b6d8");
+      grad.addColorStop(0.5, "#e89ec7");
+      grad.addColorStop(1, "#efb1d4");
+      c.fillStyle = grad; c.fillRect(0, 0, w, h);
+      c.strokeStyle = "rgba(180, 60, 120, 0.14)";
+      c.lineWidth = 1.5;
+      for (let y = 0; y < h + 40; y += 22) {
+        c.beginPath();
+        for (let x = 0; x <= w; x += 20) {
+          const offset = Math.sin((x + y) * 0.03) * 10;
+          if (x === 0) c.moveTo(x, y + offset); else c.lineTo(x, y + offset);
+        }
+        c.stroke();
+      }
+    }
+
+    function drawPhotoCover(c, img, x, y, w, h) {
+      const ir = img.width / img.height, br = w / h;
+      let sx, sy, sw, sh;
+      if (ir > br) { sh = img.height; sw = sh * br; sx = (img.width - sw) / 2; sy = 0; }
+      else { sw = img.width; sh = sw / br; sx = 0; sy = (img.height - sh) / 2; }
+      c.drawImage(img, sx, sy, sw, sh, x, y, w, h);
+    }
+
+    function injectFontUrl(url) {
+      if (!url || document.querySelector(`link[href="${url}"]`)) return;
+      const link = document.createElement("link");
+      link.rel = "stylesheet"; link.href = url;
+      document.head.appendChild(link);
+    }
+
+    // --- Cloud Settings & VIP ---
     async function loadSettings() {
       try {
         const snap = await getDoc(doc(db, "funny_id_settings", "config"));
@@ -379,62 +495,32 @@
             activeFieldId = fields[0].id;
           }
         }
-      } catch (e) { console.log("Using local defaults:", e.message); }
-      renderUI();
-      drawCard();
-    }
-
-    function injectFontUrl(url) {
-      if (!url) return;
-      if (document.querySelector(`link[href="${url}"]`)) return;
-      const link = document.createElement("link");
-      link.rel = "stylesheet";
-      link.href = url;
-      document.head.appendChild(link);
+      } catch (e) { console.log("Defaults loaded:", e.message); }
+      renderUI(); renderBackUI(); drawCard(); drawBackCard(); drawMockup();
     }
 
     async function checkVipStatus() {
-      const params = new URLSearchParams(window.location.search);
-      const token = params.get("vip");
+      const token = new URLSearchParams(window.location.search).get("vip");
       if (!token) return;
       try {
         const snap = await getDoc(doc(db, "funny_id_vip", token));
-        if (snap.exists()) {
-          const data = snap.data();
-          if (Date.now() < data.expiresAt) {
-            isVip = true;
-            document.getElementById("vipBadge").style.display = "inline-block";
-            document.getElementById("openPayBtn").style.display = "none";
-            drawCard();
-          }
+        if (snap.exists() && Date.now() < snap.data().expiresAt) {
+          isVip = true;
+          document.getElementById("vipBadge").style.display = "inline-block";
+          document.getElementById("openPayBtn").style.display = "none";
+          drawCard(); drawBackCard(); drawMockup();
         }
-      } catch (e) { console.log("VIP check error:", e.message); }
+      } catch (e) { console.log("VIP check:", e.message); }
     }
 
-    function getActiveField() {
-      return fields.find(f => f.id === activeFieldId) || fields[0];
-    }
+    // --- FRONT ID ---
+    const getActiveField = () => fields.find(f => f.id === activeFieldId) || fields[0];
 
     function renderUI() {
       const sel = document.getElementById("activeFieldSelect");
-      sel.innerHTML = "";
-      fields.forEach(f => {
-        const opt = document.createElement("option");
-        opt.value = f.id;
-        opt.textContent = f.label;
-        if (f.id === activeFieldId) opt.selected = true;
-        sel.appendChild(opt);
-      });
-
+      sel.innerHTML = fields.map(f => `<option value="${f.id}" ${f.id === activeFieldId ? "selected" : ""}>${f.label}</option>`).join("");
       const fsel = document.getElementById("fontStyleSelect");
-      fsel.innerHTML = "";
-      fonts.forEach(fn => {
-        const opt = document.createElement("option");
-        opt.value = fn.family;
-        opt.textContent = fn.name;
-        if (getActiveField()?.font === fn.family) opt.selected = true;
-        fsel.appendChild(opt);
-      });
+      fsel.innerHTML = fonts.map(fn => `<option value="${fn.family}" ${getActiveField()?.font === fn.family ? "selected" : ""}>${fn.name}</option>`).join("");
 
       const active = getActiveField();
       if (active) {
@@ -447,187 +533,51 @@
       fields.forEach(f => {
         const div = document.createElement("div");
         div.className = "field" + (f.id === activeFieldId ? " active" : "");
-        const lbl = document.createElement("label");
-        lbl.textContent = f.label;
-        const inp = document.createElement("input");
-        inp.type = "text";
-        inp.value = f.value;
+        const lbl = document.createElement("label"); lbl.textContent = f.label;
+        const inp = document.createElement("input"); inp.type = "text"; inp.value = f.value;
         inp.addEventListener("focus", () => { activeFieldId = f.id; syncToolbar(); });
         inp.addEventListener("input", (e) => { f.value = e.target.value; drawCard(); });
-        div.appendChild(lbl);
-        div.appendChild(inp);
+        div.append(lbl, inp);
         container.appendChild(div);
       });
-
       renderAdminLists();
     }
 
     function syncToolbar() {
-      const f = getActiveField();
-      if (!f) return;
+      const f = getActiveField(); if (!f) return;
       document.getElementById("activeFieldSelect").value = f.id;
       document.getElementById("fontStyleSelect").value = f.font;
       document.getElementById("sizeDisplay").textContent = f.size;
       document.getElementById("fontColorInput").value = f.color;
-      document.querySelectorAll("#fieldsContainer .field").forEach((el, idx) => {
-        el.classList.toggle("active", fields[idx]?.id === activeFieldId);
-      });
-    }
-
-    document.getElementById("activeFieldSelect").addEventListener("change", (e) => {
-      activeFieldId = e.target.value;
-      syncToolbar();
-    });
-    document.getElementById("fontStyleSelect").addEventListener("change", (e) => {
-      const f = getActiveField();
-      if (f) { f.font = e.target.value; drawCard(); }
-    });
-    document.getElementById("fontColorInput").addEventListener("input", (e) => {
-      const f = getActiveField();
-      if (f) { f.color = e.target.value; drawCard(); }
-    });
-    document.getElementById("sizePlusBtn").addEventListener("click", () => {
-      const f = getActiveField();
-      if (f) { f.size += 2; syncToolbar(); drawCard(); }
-    });
-    document.getElementById("sizeMinusBtn").addEventListener("click", () => {
-      const f = getActiveField();
-      if (f && f.size > 8) { f.size -= 2; syncToolbar(); drawCard(); }
-    });
-    const nudge = (dx, dy) => {
-      const f = getActiveField();
-      if (f) { f.x += dx; f.y += dy; drawCard(); }
-    };
-    document.getElementById("moveLeftBtn").addEventListener("click", () => nudge(-5, 0));
-    document.getElementById("moveRightBtn").addEventListener("click", () => nudge(5, 0));
-    document.getElementById("moveUpBtn").addEventListener("click", () => nudge(0, -5));
-    document.getElementById("moveDownBtn").addEventListener("click", () => nudge(0, 5));
-
-    function getCanvasPos(e) {
-      const rect = canvas.getBoundingClientRect();
-      const clientX = e.touches ? e.touches[0].clientX : e.clientX;
-      const clientY = e.touches ? e.touches[0].clientY : e.clientY;
-      return {
-        x: (clientX - rect.left) * (canvas.width / rect.width),
-        y: (clientY - rect.top) * (canvas.height / rect.height)
-      };
-    }
-
-    function onDragStart(e) {
-      const pos = getCanvasPos(e);
-      for (let i = fields.length - 1; i >= 0; i--) {
-        const f = fields[i];
-        ctx.font = `bold ${f.size}px ${f.font}`;
-        const w = Math.max(ctx.measureText(f.value || "Text").width, 40);
-        if (pos.x >= f.x - 10 && pos.x <= f.x + w + 10 && pos.y >= f.y - f.size - 8 && pos.y <= f.y + 10) {
-          activeFieldId = f.id;
-          isDragging = true;
-          dragOffsetX = pos.x - f.x;
-          dragOffsetY = pos.y - f.y;
-          syncToolbar();
-          if (e.cancelable) e.preventDefault();
-          break;
-        }
-      }
-    }
-
-    function onDragMove(e) {
-      if (!isDragging) return;
-      const f = getActiveField();
-      if (!f) return;
-      const pos = getCanvasPos(e);
-      f.x = Math.round(pos.x - dragOffsetX);
-      f.y = Math.round(pos.y - dragOffsetY);
-      drawCard();
-      if (e.cancelable) e.preventDefault();
-    }
-
-    function onDragEnd() { isDragging = false; }
-
-    canvas.addEventListener("mousedown", onDragStart);
-    window.addEventListener("mousemove", onDragMove);
-    window.addEventListener("mouseup", onDragEnd);
-    canvas.addEventListener("touchstart", onDragStart, { passive: false });
-    window.addEventListener("touchmove", onDragMove, { passive: false });
-    window.addEventListener("touchend", onDragEnd);
-
-    const loadImage = (file, cb) => {
-      if (!file) return;
-      const r = new FileReader();
-      r.onload = ev => { const img = new Image(); img.onload = () => cb(img); img.src = ev.target.result; };
-      r.readAsDataURL(file);
-    };
-    document.getElementById("bgUpload").addEventListener("change", e => loadImage(e.target.files[0], img => { bgImage = img; drawCard(); }));
-    document.getElementById("photoUpload").addEventListener("change", e => loadImage(e.target.files[0], img => { userPhoto = img; drawCard(); }));
-
-    function drawDefaultBackground() {
-      const grad = ctx.createLinearGradient(0, 0, canvas.width, canvas.height);
-      grad.addColorStop(0, "#f4b6d8");
-      grad.addColorStop(0.5, "#e89ec7");
-      grad.addColorStop(1, "#efb1d4");
-      ctx.fillStyle = grad;
-      ctx.fillRect(0, 0, canvas.width, canvas.height);
-
-      ctx.strokeStyle = "rgba(180, 60, 120, 0.14)";
-      ctx.lineWidth = 1.5;
-      for (let y = 0; y < canvas.height + 40; y += 22) {
-        ctx.beginPath();
-        for (let x = 0; x <= canvas.width; x += 20) {
-          const offset = Math.sin((x + y) * 0.03) * 10;
-          if (x === 0) ctx.moveTo(x, y + offset);
-          else ctx.lineTo(x, y + offset);
-        }
-        ctx.stroke();
-      }
-
-      ctx.fillStyle = "#1f1f1f";
-      ctx.textAlign = "center";
-      ctx.font = 'bold 34px "Myanmar Text", sans-serif';
-      ctx.fillText("နိုင်ငံသားစိစစ်ရေးကတ်ပြား", canvas.width / 2, 62);
-
-      ctx.fillStyle = "#ffffff";
-      ctx.fillRect(68, 88, 218, 224);
-      ctx.strokeStyle = "#9ca3af";
-      ctx.strokeRect(68, 88, 218, 224);
-
-      ctx.fillStyle = "#1f1f1f";
-      ctx.textAlign = "left";
-      ctx.font = 'bold 23px "Myanmar Text", sans-serif';
-      const rows = [
-        { l: "အမှတ်", y: 125 }, { l: "ရက်စွဲ", y: 175 }, { l: "အမည်", y: 225 },
-        { l: "ဖခင်အမည်", y: 275 }, { l: "မွေးသက္ကရာဇ်", y: 325 }, { l: "လူမျိုး/ဘာသာ", y: 375 }
-      ];
-      rows.forEach(r => { ctx.fillText(r.l, 345, r.y); drawDot(520, r.y + 4, 855, r.y + 4); });
-      ctx.fillText("အရပ်", 345, 428); drawDot(420, 432, 635, 432);
-      ctx.fillText("သွေးအုပ်စု", 645, 428); drawDot(765, 432, 855, 432);
-      ctx.fillText("ထင်ရှားသည့်အမှတ်အသား", 345, 480); drawDot(625, 484, 855, 484);
-
-      drawDot(50, 392, 290, 392);
-      ctx.font = 'bold 21px "Myanmar Text", sans-serif';
-      ctx.fillText("ထုတ်ပေးသူလက်မှတ်", 55, 428);
-      ctx.fillText("အမည်", 55, 476); drawDot(135, 480, 290, 480);
-      ctx.fillText("ရာထူး", 55, 524); drawDot(135, 528, 290, 528);
-    }
-
-    function drawDot(x1, y1, x2, y2) {
-      ctx.save(); ctx.setLineDash([5, 5]); ctx.strokeStyle = "#1f1f1f"; ctx.lineWidth = 2;
-      ctx.beginPath(); ctx.moveTo(x1, y1); ctx.lineTo(x2, y2); ctx.stroke(); ctx.restore();
-    }
-
-    function drawPhotoCover(img, x, y, w, h) {
-      const ir = img.width / img.height, br = w / h;
-      let sx, sy, sw, sh;
-      if (ir > br) { sh = img.height; sw = sh * br; sx = (img.width - sw) / 2; sy = 0; }
-      else { sw = img.width; sh = sw / br; sx = 0; sy = (img.height - sh) / 2; }
-      ctx.drawImage(img, sx, sy, sw, sh, x, y, w, h);
+      document.querySelectorAll("#fieldsContainer .field").forEach((el, idx) => el.classList.toggle("active", fields[idx]?.id === activeFieldId));
     }
 
     function drawCard(includeWatermark = true) {
       ctx.clearRect(0, 0, canvas.width, canvas.height);
       if (bgImage) ctx.drawImage(bgImage, 0, 0, canvas.width, canvas.height);
-      else drawDefaultBackground();
+      else {
+        drawPinkPattern(ctx, canvas.width, canvas.height);
+        ctx.fillStyle = "#1f1f1f"; ctx.textAlign = "center";
+        ctx.font = 'bold 34px "Myanmar Text", sans-serif';
+        ctx.fillText("နိုင်ငံသားစိစစ်ရေးကတ်ပြား", canvas.width / 2, 62);
+        ctx.fillStyle = "#ffffff"; ctx.fillRect(68, 88, 218, 224);
+        ctx.strokeStyle = "#9ca3af"; ctx.strokeRect(68, 88, 218, 224);
+        ctx.fillStyle = "#1f1f1f"; ctx.textAlign = "left";
+        ctx.font = 'bold 23px "Myanmar Text", sans-serif';
+        [{ l: "အမှတ်", y: 125 }, { l: "ရက်စွဲ", y: 175 }, { l: "အမည်", y: 225 },
+         { l: "ဖခင်အမည်", y: 275 }, { l: "မွေးသက္ကရာဇ်", y: 325 }, { l: "လူမျိုး/ဘာသာ", y: 375 }]
+          .forEach(r => { ctx.fillText(r.l, 345, r.y); drawDot(ctx, 520, r.y + 4, 855, r.y + 4); });
+        ctx.fillText("အရပ်", 345, 428); drawDot(ctx, 420, 432, 635, 432);
+        ctx.fillText("သွေးအုပ်စု", 645, 428); drawDot(ctx, 765, 432, 855, 432);
+        ctx.fillText("ထင်ရှားသည့်အမှတ်အသား", 345, 480); drawDot(ctx, 625, 484, 855, 484);
+        drawDot(ctx, 50, 392, 290, 392);
+        ctx.font = 'bold 21px "Myanmar Text", sans-serif';
+        ctx.fillText("ထုတ်ပေးသူလက်မှတ်", 55, 428);
+        ctx.fillText("အမည်", 55, 476); drawDot(ctx, 135, 480, 290, 480);
+        ctx.fillText("ရာထူး", 55, 524); drawDot(ctx, 135, 528, 290, 528);
+      }
 
-      if (userPhoto) drawPhotoCover(userPhoto, 68, 88, 218, 224);
+      if (userPhoto) drawPhotoCover(ctx, userPhoto, 68, 88, 218, 224);
       else if (!bgImage) {
         ctx.fillStyle = "#9ca3af"; ctx.textAlign = "center"; ctx.font = "18px sans-serif";
         ctx.fillText("ပုံထည့်ရန်", 177, 200);
@@ -640,93 +590,323 @@
         ctx.fillText(f.value || "", f.x, f.y);
       });
 
-      if (includeWatermark && !isVip) {
-        ctx.save();
-        ctx.translate(canvas.width / 2, canvas.height / 2);
-        ctx.rotate(-0.35);
-        ctx.fillStyle = "rgba(0,0,0,0.16)";
-        ctx.textAlign = "center";
-        ctx.font = "bold 48px sans-serif";
-        ctx.fillText("PREVIEW - GBTK STUDIO", 0, 0);
-        ctx.restore();
+      if (includeWatermark && !isVip && !isAdmin) {
+        ctx.save(); ctx.translate(canvas.width / 2, canvas.height / 2); ctx.rotate(-0.35);
+        ctx.fillStyle = "rgba(0,0,0,0.16)"; ctx.textAlign = "center"; ctx.font = "bold 48px sans-serif";
+        ctx.fillText("PREVIEW - GBTK STUDIO", 0, 0); ctx.restore();
       }
     }
 
-    function downloadImage() {
-      drawCard(!isVip);
-      const link = document.createElement("a");
-      link.download = isVip ? "funny-id-vip.png" : "funny-id-preview.png";
-      link.href = canvas.toDataURL("image/png");
-      link.click();
+    // --- BACK ID EDITOR ---
+    const getBackActive = () => backFields.find(f => f.id === backActiveId) || backFields[0];
+
+    function renderBackUI() {
+      const sel = document.getElementById("backActiveSelect");
+      sel.innerHTML = backFields.map(f => `<option value="${f.id}" ${f.id === backActiveId ? "selected" : ""}>${f.label}</option>`).join("");
+      const fsel = document.getElementById("backFontSelect");
+      fsel.innerHTML = fonts.map(fn => `<option value="${fn.family}" ${getBackActive()?.font === fn.family ? "selected" : ""}>${fn.name}</option>`).join("");
+      const active = getBackActive();
+      if (active) {
+        document.getElementById("backSizeDisplay").textContent = active.size;
+        document.getElementById("backColorInput").value = active.color;
+      }
+
+      const container = document.getElementById("backFieldsContainer");
+      container.innerHTML = "";
+      backFields.forEach(f => {
+        const div = document.createElement("div");
+        div.className = "field" + (f.id === backActiveId ? " active" : "");
+        const lbl = document.createElement("label"); lbl.textContent = f.label;
+        const inp = document.createElement("input"); inp.type = "text"; inp.value = f.value;
+        inp.addEventListener("focus", () => { backActiveId = f.id; syncBackToolbar(); });
+        inp.addEventListener("input", (e) => { f.value = e.target.value; drawBackCard(); });
+        div.append(lbl, inp);
+        container.appendChild(div);
+      });
     }
 
-    document.getElementById("downloadBtn").addEventListener("click", () => {
-      if (isVip) downloadImage();
+    function syncBackToolbar() {
+      const f = getBackActive(); if (!f) return;
+      document.getElementById("backActiveSelect").value = f.id;
+      document.getElementById("backFontSelect").value = f.font;
+      document.getElementById("backSizeDisplay").textContent = f.size;
+      document.getElementById("backColorInput").value = f.color;
+      document.querySelectorAll("#backFieldsContainer .field").forEach((el, idx) => el.classList.toggle("active", backFields[idx]?.id === backActiveId));
+    }
+
+    function drawBackCard() {
+      bctx.clearRect(0, 0, backCanvas.width, backCanvas.height);
+      if (backBgImage) bctx.drawImage(backBgImage, 0, 0, backCanvas.width, backCanvas.height);
+      else {
+        drawPinkPattern(bctx, backCanvas.width, backCanvas.height);
+        bctx.fillStyle = "#1f1f1f"; bctx.textAlign = "left";
+        bctx.font = 'bold 24px "Myanmar Text", sans-serif';
+        bctx.fillText("အမှတ်စဉ်", 42, 80); drawDot(bctx, 165, 84, 490, 84);
+        bctx.fillText("သက်သေခံကတ်ပြားအမှတ်", 42, 130); drawDot(bctx, 415, 134, 860, 134);
+
+        // Fingerprint box
+        bctx.strokeStyle = "#374151"; bctx.lineWidth = 2;
+        bctx.strokeRect(42, 152, 232, 210);
+        bctx.fillStyle = "#374151"; bctx.textAlign = "center";
+        bctx.font = 'bold 20px "Myanmar Text", sans-serif';
+        bctx.fillText("လက်ဗွေပုံစံ", 158, 260);
+
+        // Right labels
+        bctx.textAlign = "left"; bctx.fillStyle = "#1f1f1f";
+        bctx.font = 'bold 23px "Myanmar Text", sans-serif';
+        bctx.fillText("အလုပ်အကိုင်", 300, 182); drawDot(bctx, 460, 186, 860, 186);
+        bctx.fillText("နေရပ်လိပ်စာ", 300, 230); drawDot(bctx, 460, 234, 860, 234);
+        drawDot(bctx, 460, 274, 860, 274);
+        bctx.fillText("ထိုးမြဲလက်မှတ်", 300, 322); drawDot(bctx, 460, 326, 860, 326);
+
+        // Rules 1, 2, 3
+        bctx.font = 'bold 20px "Myanmar Text", sans-serif';
+        bctx.fillText("၁။  ဤကတ်ပြားကို အမြဲဆောင်ထားရမည်။", 42, 400);
+        bctx.fillText("၂။  ပျောက်ဆုံး၊ ပျက်စီးသည့်အခါ သက်ဆိုင်ရာ ရဲစခန်း၊ မြို့နယ်လဝကရုံးသို့ သတင်းပို့ရမည်။", 42, 438);
+        bctx.fillText("၃။  ဤလက်မှတ်ကို အသက် (       ) နှစ်ပြည့်လျှင် လဲလှယ်ရမည်။ ပျက်ကွက်ပါက အရေးယူခံရမည်။", 42, 476);
+      }
+
+      if (fingerprintImg) drawPhotoCover(bctx, fingerprintImg, 42, 152, 232, 210);
+
+      bctx.textAlign = "left";
+      backFields.forEach(f => {
+        bctx.fillStyle = f.color || "#111111";
+        bctx.font = `bold ${f.size || 24}px ${f.font || "'Myanmar Text', sans-serif"}`;
+        bctx.fillText(f.value || "", f.x, f.y);
+      });
+    }
+
+    // --- Generic Drag Helper for both Canvases ---
+    function attachDrag(cnv, getList, getActiveIdFn, setActiveIdFn, syncFn, drawFn) {
+      let dragging = false, offX = 0, offY = 0;
+      const getPos = (e) => {
+        const rect = cnv.getBoundingClientRect();
+        const cx = e.touches ? e.touches[0].clientX : e.clientX;
+        const cy = e.touches ? e.touches[0].clientY : e.clientY;
+        return { x: (cx - rect.left) * (cnv.width / rect.width), y: (cy - rect.top) * (cnv.height / rect.height) };
+      };
+      const start = (e) => {
+        const pos = getPos(e);
+        const list = getList();
+        const tmp = cnv.getContext("2d");
+        for (let i = list.length - 1; i >= 0; i--) {
+          const f = list[i];
+          tmp.font = `bold ${f.size}px ${f.font}`;
+          const w = Math.max(tmp.measureText(f.value || "Text").width, 40);
+          if (pos.x >= f.x - 10 && pos.x <= f.x + w + 10 && pos.y >= f.y - f.size - 8 && pos.y <= f.y + 10) {
+            setActiveIdFn(f.id); dragging = true; offX = pos.x - f.x; offY = pos.y - f.y;
+            syncFn(); if (e.cancelable) e.preventDefault(); break;
+          }
+        }
+      };
+      const move = (e) => {
+        if (!dragging) return;
+        const f = getList().find(x => x.id === getActiveIdFn());
+        if (!f) return;
+        const pos = getPos(e);
+        f.x = Math.round(pos.x - offX); f.y = Math.round(pos.y - offY);
+        drawFn(); if (e.cancelable) e.preventDefault();
+      };
+      const end = () => { dragging = false; };
+      cnv.addEventListener("mousedown", start); window.addEventListener("mousemove", move); window.addEventListener("mouseup", end);
+      cnv.addEventListener("touchstart", start, { passive: false }); window.addEventListener("touchmove", move, { passive: false }); window.addEventListener("touchend", end);
+    }
+
+    attachDrag(canvas, () => fields, () => activeFieldId, id => activeFieldId = id, syncToolbar, () => drawCard());
+    attachDrag(backCanvas, () => backFields, () => backActiveId, id => backActiveId = id, syncBackToolbar, () => drawBackCard());
+
+    // --- Toolbar Events (Front) ---
+    document.getElementById("activeFieldSelect").onchange = e => { activeFieldId = e.target.value; syncToolbar(); };
+    document.getElementById("fontStyleSelect").onchange = e => { const f = getActiveField(); if (f) { f.font = e.target.value; drawCard(); } };
+    document.getElementById("fontColorInput").oninput = e => { const f = getActiveField(); if (f) { f.color = e.target.value; drawCard(); } };
+    document.getElementById("sizePlusBtn").onclick = () => { const f = getActiveField(); if (f) { f.size += 2; syncToolbar(); drawCard(); } };
+    document.getElementById("sizeMinusBtn").onclick = () => { const f = getActiveField(); if (f && f.size > 8) { f.size -= 2; syncToolbar(); drawCard(); } };
+    document.getElementById("moveLeftBtn").onclick = () => { const f = getActiveField(); if (f) { f.x -= 5; drawCard(); } };
+    document.getElementById("moveRightBtn").onclick = () => { const f = getActiveField(); if (f) { f.x += 5; drawCard(); } };
+    document.getElementById("moveUpBtn").onclick = () => { const f = getActiveField(); if (f) { f.y -= 5; drawCard(); } };
+    document.getElementById("moveDownBtn").onclick = () => { const f = getActiveField(); if (f) { f.y += 5; drawCard(); } };
+
+    // --- Toolbar Events (Back) ---
+    document.getElementById("backActiveSelect").onchange = e => { backActiveId = e.target.value; syncBackToolbar(); };
+    document.getElementById("backFontSelect").onchange = e => { const f = getBackActive(); if (f) { f.font = e.target.value; drawBackCard(); } };
+    document.getElementById("backColorInput").oninput = e => { const f = getBackActive(); if (f) { f.color = e.target.value; drawBackCard(); } };
+    document.getElementById("backSizePlus").onclick = () => { const f = getBackActive(); if (f) { f.size += 2; syncBackToolbar(); drawBackCard(); } };
+    document.getElementById("backSizeMinus").onclick = () => { const f = getBackActive(); if (f && f.size > 8) { f.size -= 2; syncBackToolbar(); drawBackCard(); } };
+    document.getElementById("backMoveLeft").onclick = () => { const f = getBackActive(); if (f) { f.x -= 5; drawBackCard(); } };
+    document.getElementById("backMoveRight").onclick = () => { const f = getBackActive(); if (f) { f.x += 5; drawBackCard(); } };
+    document.getElementById("backMoveUp").onclick = () => { const f = getBackActive(); if (f) { f.y -= 5; drawBackCard(); } };
+    document.getElementById("backMoveDown").onclick = () => { const f = getBackActive(); if (f) { f.y += 5; drawBackCard(); } };
+
+    // --- Uploads ---
+    document.getElementById("bgUpload").onchange = e => loadImage(e.target.files[0], img => { bgImage = img; drawCard(); });
+    document.getElementById("photoUpload").onchange = e => loadImage(e.target.files[0], img => { userPhoto = img; drawCard(); });
+    document.getElementById("backBgUpload").onchange = e => loadImage(e.target.files[0], img => { backBgImage = img; drawBackCard(); });
+    document.getElementById("fingerprintUpload").onchange = e => loadImage(e.target.files[0], img => { fingerprintImg = img; drawBackCard(); });
+    document.getElementById("mockupCustomBgUpload").onchange = e => loadImage(e.target.files[0], img => { mockupCustomBg = img; drawMockup(); });
+    document.getElementById("mockupFrontUpload").onchange = e => loadImage(e.target.files[0], img => { mockupFrontOverride = img; drawMockup(); });
+    document.getElementById("mockupBackUpload").onchange = e => loadImage(e.target.files[0], img => { mockupBackOverride = img; drawMockup(); });
+
+    // --- PAGE 3: MOCKUP STUDIO ---
+    function drawRoundRect(c, x, y, w, h, r) {
+      c.beginPath(); c.moveTo(x + r, y); c.arcTo(x + w, y, x + w, y + h, r);
+      c.arcTo(x + w, y + h, x, y + h, r); c.arcTo(x, y + h, x, y, r);
+      c.arcTo(x, y, x + w, y, r); c.closePath();
+    }
+
+    function drawMockupBg(style) {
+      const w = mockupCanvas.width, h = mockupCanvas.height;
+      if (mockupCustomBg) { drawPhotoCover(mctx, mockupCustomBg, 0, 0, w, h); return; }
+      if (style === "whitePaper") {
+        mctx.fillStyle = "#e5e7eb"; mctx.fillRect(0, 0, w, h);
+        mctx.save(); mctx.shadowColor = "rgba(0,0,0,0.18)"; mctx.shadowBlur = 24; mctx.shadowOffsetY = 10;
+        mctx.fillStyle = "#ffffff"; mctx.fillRect(90, 60, w - 180, h - 120); mctx.restore();
+      } else if (style === "linedPaper") {
+        mctx.fillStyle = "#fdfbf7"; mctx.fillRect(0, 0, w, h);
+        mctx.strokeStyle = "#bfdbfe"; mctx.lineWidth = 2;
+        for (let y = 70; y < h; y += 38) { mctx.beginPath(); mctx.moveTo(0, y); mctx.lineTo(w, y); mctx.stroke(); }
+        mctx.strokeStyle = "#fca5a5"; mctx.beginPath(); mctx.moveTo(110, 0); mctx.lineTo(110, h); mctx.stroke();
+      } else if (style === "woodDesk") {
+        const g = mctx.createLinearGradient(0, 0, 0, h); g.addColorStop(0, "#b07d56"); g.addColorStop(1, "#8c5b37");
+        mctx.fillStyle = g; mctx.fillRect(0, 0, w, h);
+        mctx.strokeStyle = "rgba(60,30,10,0.15)"; mctx.lineWidth = 3;
+        for (let y = 0; y < h; y += 32) { mctx.beginPath(); mctx.moveTo(0, y); mctx.lineTo(w, y); mctx.stroke(); }
+      } else if (style === "pastelPink") {
+        const g = mctx.createLinearGradient(0, 0, w, h); g.addColorStop(0, "#fce7f3"); g.addColorStop(1, "#f9a8d4");
+        mctx.fillStyle = g; mctx.fillRect(0, 0, w, h);
+      } else {
+        const g = mctx.createLinearGradient(0, 0, w, h); g.addColorStop(0, "#1f2937"); g.addColorStop(1, "#111827");
+        mctx.fillStyle = g; mctx.fillRect(0, 0, w, h);
+      }
+    }
+
+    function drawCardWithShadow(src, x, y, w, h) {
+      mctx.save();
+      mctx.shadowColor = "rgba(0,0,0,0.28)"; mctx.shadowBlur = 22; mctx.shadowOffsetY = 10;
+      drawRoundRect(mctx, x, y, w, h, 14); mctx.fillStyle = "#fff"; mctx.fill();
+      mctx.restore();
+      mctx.save();
+      drawRoundRect(mctx, x, y, w, h, 14); mctx.clip();
+      mctx.drawImage(src, x, y, w, h);
+      mctx.restore();
+    }
+
+    function drawMockup() {
+      const style = document.getElementById("holderStyleSelect").value;
+      const bgStyle = document.getElementById("mockupBgSelect").value;
+      const holderColor = document.getElementById("holderColorInput").value;
+      drawMockupBg(bgStyle);
+
+      // Refresh clean sources (no watermark for VIP)
+      drawCard(false);
+      drawBackCard();
+      const fSrc = mockupFrontOverride || canvas;
+      const bSrc = mockupBackOverride || backCanvas;
+
+      if (style === "sideBySide") {
+        drawCardWithShadow(fSrc, 70, 235, 450, 290);
+        drawCardWithShadow(bSrc, 560, 235, 450, 290);
+      } else if (style === "frontOnly") {
+        drawCardWithShadow(fSrc, 200, 180, 680, 440);
+      } else if (style === "lanyard") {
+        // Strap
+        mctx.fillStyle = holderColor;
+        mctx.fillRect(510, 0, 60, 130);
+        // Clip
+        mctx.fillStyle = "#9ca3af";
+        drawRoundRect(mctx, 495, 115, 90, 34, 8); mctx.fill();
+        // Outer Clear Case
+        mctx.save(); mctx.shadowColor = "rgba(0,0,0,0.3)"; mctx.shadowBlur = 24;
+        drawRoundRect(mctx, 270, 145, 540, 560, 22);
+        mctx.fillStyle = holderColor; mctx.fill(); mctx.restore();
+        // Inner Clear Plastic
+        drawRoundRect(mctx, 292, 175, 496, 505, 16);
+        mctx.fillStyle = "rgba(255,255,255,0.22)"; mctx.fill();
+        drawCardWithShadow(fSrc, 310, 195, 460, 296);
+        drawCardWithShadow(bSrc, 310, 506, 460, 160);
+      } else if (style === "sleeve") {
+        mctx.save(); mctx.shadowColor = "rgba(0,0,0,0.35)"; mctx.shadowBlur = 28;
+        drawRoundRect(mctx, 180, 110, 720, 580, 28);
+        mctx.fillStyle = holderColor; mctx.fill(); mctx.restore();
+        // Stitching
+        mctx.save(); mctx.setLineDash([8, 6]); mctx.strokeStyle = "rgba(255,255,255,0.45)"; mctx.lineWidth = 2;
+        drawRoundRect(mctx, 196, 126, 688, 548, 22); mctx.stroke(); mctx.restore();
+        drawCardWithShadow(fSrc, 250, 155, 580, 370);
+        // Pocket flap at bottom
+        drawRoundRect(mctx, 210, 440, 660, 220, 16);
+        mctx.fillStyle = holderColor; mctx.fill();
+        mctx.fillStyle = "rgba(255,255,255,0.7)"; mctx.textAlign = "center"; mctx.font = "bold 24px sans-serif";
+        mctx.fillText("GBTK STUDIO • ID HOLDER", 540, 565);
+      } else if (style === "tilted") {
+        mctx.save(); mctx.translate(380, 420); mctx.rotate(-0.14);
+        drawCardWithShadow(bSrc, -240, -155, 480, 310); mctx.restore();
+        mctx.save(); mctx.translate(640, 390); mctx.rotate(0.11);
+        drawCardWithShadow(fSrc, -240, -155, 480, 310); mctx.restore();
+      }
+      drawCard(true);
+    }
+
+    document.getElementById("holderStyleSelect").onchange = drawMockup;
+    document.getElementById("mockupBgSelect").onchange = drawMockup;
+    document.getElementById("holderColorInput").oninput = drawMockup;
+    document.getElementById("refreshMockupBtn").onclick = () => { mockupFrontOverride = null; mockupBackOverride = null; drawMockup(); };
+
+    // --- Downloads ---
+    function downloadCanvas(cnv, filename) {
+      const link = document.createElement("a");
+      link.download = filename; link.href = cnv.toDataURL("image/png"); link.click();
+    }
+    document.getElementById("downloadBtn").onclick = () => {
+      if (isVip || isAdmin) { drawCard(false); downloadCanvas(canvas, "funny-id-front-vip.png"); drawCard(true); }
       else document.getElementById("payModal").style.display = "flex";
-    });
-    document.getElementById("downloadFreeBtn").addEventListener("click", () => {
+    };
+    document.getElementById("downloadFreeBtn").onclick = () => {
       document.getElementById("payModal").style.display = "none";
-      downloadImage();
-    });
-    document.getElementById("openPayBtn").addEventListener("click", () => document.getElementById("payModal").style.display = "flex");
-    document.getElementById("closePayBtn").addEventListener("click", () => document.getElementById("payModal").style.display = "none");
+      drawCard(true); downloadCanvas(canvas, "funny-id-preview.png");
+    };
+    document.getElementById("downloadBackBtn").onclick = () => downloadCanvas(backCanvas, "funny-id-back-vip.png");
+    document.getElementById("downloadMockupBtn").onclick = () => downloadCanvas(mockupCanvas, "funny-id-mockup-vip.png");
 
-    document.getElementById("resetBtn").addEventListener("click", () => {
-      fields.forEach(f => f.value = "");
-      userPhoto = null;
-      document.getElementById("photoUpload").value = "";
-      renderUI(); drawCard();
-    });
+    document.getElementById("openPayBtn").onclick = () => document.getElementById("payModal").style.display = "flex";
+    document.getElementById("closePayBtn").onclick = () => document.getElementById("payModal").style.display = "none";
+    document.getElementById("resetBtn").onclick = () => { fields.forEach(f => f.value = ""); userPhoto = null; document.getElementById("photoUpload").value = ""; renderUI(); drawCard(); };
 
-    // Admin Modal & Firebase Email/Password Login
-    document.getElementById("openAdminBtn").addEventListener("click", () => document.getElementById("adminModal").style.display = "flex");
-    document.getElementById("closeAdminBtn").addEventListener("click", () => document.getElementById("adminModal").style.display = "none");
+    // --- Admin Panel ---
+    document.getElementById("openAdminBtn").onclick = () => document.getElementById("adminModal").style.display = "flex";
+    document.getElementById("closeAdminBtn").onclick = () => document.getElementById("adminModal").style.display = "none";
 
     onAuthStateChanged(auth, (user) => {
       if (user) {
+        isAdmin = true;
         document.getElementById("adminLoginView").style.display = "none";
         document.getElementById("adminDashboardView").style.display = "block";
         document.getElementById("adminUserEmail").textContent = user.email;
-        renderAdminLists();
+        document.getElementById("vipBadge").style.display = "inline-block";
+        renderAdminLists(); drawCard();
       } else {
+        isAdmin = false;
         document.getElementById("adminLoginView").style.display = "block";
         document.getElementById("adminDashboardView").style.display = "none";
       }
     });
 
-    document.getElementById("emailLoginBtn").addEventListener("click", async () => {
+    document.getElementById("emailLoginBtn").onclick = async () => {
       const email = document.getElementById("adminEmailInput").value.trim();
       const pass = document.getElementById("adminPasswordInput").value;
       if (!email || !pass) return alert("Gmail နှင့် Password နှစ်ခုလုံး ထည့်ပါ။");
-      try {
-        await signInWithEmailAndPassword(auth, email, pass);
-      } catch (e) {
-        alert("Login Error: " + e.message);
-      }
-    });
-    document.getElementById("logoutBtn").addEventListener("click", () => signOut(auth));
+      try { await signInWithEmailAndPassword(auth, email, pass); }
+      catch (e) { alert("Login Error: " + e.message); }
+    };
+    document.getElementById("logoutBtn").onclick = () => signOut(auth);
 
     function renderAdminLists() {
       const fList = document.getElementById("fontListAdmin");
-      fList.innerHTML = fonts.map((fn, idx) =>
-        `<div class="row-flex"><span>${fn.name}</span><button class="btn-danger" style="padding:2px 6px;" data-delfont="${idx}">x</button></div>`
-      ).join("");
+      fList.innerHTML = fonts.map((fn, idx) => `<div class="row-flex"><span>${fn.name}</span><button class="btn-danger" style="padding:2px 6px;" data-delfont="${idx}">x</button></div>`).join("");
       fList.querySelectorAll("[data-delfont]").forEach(btn => {
-        btn.onclick = () => {
-          if (fonts.length > 1) { fonts.splice(Number(btn.dataset.delfont), 1); renderUI(); }
-        };
+        btn.onclick = () => { if (fonts.length > 1) { fonts.splice(Number(btn.dataset.delfont), 1); renderUI(); renderBackUI(); } };
       });
-
       const fdList = document.getElementById("fieldListAdmin");
-      fdList.innerHTML = fields.map((f, idx) =>
-        `<div class="row-flex">
-          <input type="text" value="${f.label}" data-editlabel="${idx}" style="flex:1; padding:4px;" />
-          <button class="btn-danger" style="padding:4px 8px;" data-delfield="${idx}">ဖျက်</button>
-        </div>`
-      ).join("");
-      fdList.querySelectorAll("[data-editlabel]").forEach(inp => {
-        inp.oninput = (e) => { fields[Number(inp.dataset.editlabel)].label = e.target.value; };
-      });
+      fdList.innerHTML = fields.map((f, idx) => `<div class="row-flex"><input type="text" value="${f.label}" data-editlabel="${idx}" style="flex:1; padding:4px;" /><button class="btn-danger" style="padding:4px 8px;" data-delfield="${idx}">ဖျက်</button></div>`).join("");
+      fdList.querySelectorAll("[data-editlabel]").forEach(inp => { inp.oninput = (e) => { fields[Number(inp.dataset.editlabel)].label = e.target.value; }; });
       fdList.querySelectorAll("[data-delfield]").forEach(btn => {
         btn.onclick = () => {
           fields.splice(Number(btn.dataset.delfield), 1);
@@ -736,54 +916,40 @@
       });
     }
 
-    document.getElementById("addFontBtn").addEventListener("click", () => {
+    document.getElementById("addFontBtn").onclick = () => {
       const name = document.getElementById("newFontName").value.trim();
       const family = document.getElementById("newFontFamily").value.trim() || `'${name}', sans-serif`;
       const url = document.getElementById("newFontUrl").value.trim();
       if (!name) return alert("Font နာမည်ထည့်ပါ");
-      injectFontUrl(url);
-      fonts.push({ name, family, url });
-      document.getElementById("newFontName").value = "";
-      document.getElementById("newFontFamily").value = "";
-      document.getElementById("newFontUrl").value = "";
-      renderUI();
-    });
-
-    document.getElementById("addFieldBtn").addEventListener("click", () => {
+      injectFontUrl(url); fonts.push({ name, family, url });
+      document.getElementById("newFontName").value = ""; document.getElementById("newFontFamily").value = ""; document.getElementById("newFontUrl").value = "";
+      renderUI(); renderBackUI();
+    };
+    document.getElementById("addFieldBtn").onclick = () => {
       const label = document.getElementById("newFieldLabel").value.trim();
       const val = document.getElementById("newFieldDefault").value.trim();
       if (!label) return alert("Field အမည်ထည့်ပါ");
       fields.push({ id: "f_" + Date.now(), label, value: val, x: 400, y: 200, size: 24, color: "#111111", font: fonts[0].family });
-      document.getElementById("newFieldLabel").value = "";
-      document.getElementById("newFieldDefault").value = "";
+      document.getElementById("newFieldLabel").value = ""; document.getElementById("newFieldDefault").value = "";
       renderUI(); drawCard();
-    });
-
-    document.getElementById("saveCloudBtn").addEventListener("click", async () => {
-      try {
-        await setDoc(doc(db, "funny_id_settings", "config"), { fonts, fields, updatedAt: Date.now() });
-        alert("Firebase သို့ အောင်မြင်စွာ သိမ်းဆည်းပြီးပါပြီ။");
-        renderUI(); drawCard();
-      } catch (e) { alert("Save Error: " + e.message); }
-    });
-
-    document.getElementById("genVipBtn").addEventListener("click", async () => {
+    };
+    document.getElementById("saveCloudBtn").onclick = async () => {
+      try { await setDoc(doc(db, "funny_id_settings", "config"), { fonts, fields, updatedAt: Date.now() }); alert("Firebase သို့ အောင်မြင်စွာ သိမ်းဆည်းပြီးပါပြီ။"); renderUI(); renderBackUI(); drawCard(); }
+      catch (e) { alert("Save Error: " + e.message); }
+    };
+    document.getElementById("genVipBtn").onclick = async () => {
       const hours = Number(document.getElementById("vipHours").value) || 24;
       const token = Math.random().toString(36).slice(2) + Date.now().toString(36);
       const expiresAt = Date.now() + hours * 3600 * 1000;
       try {
         await setDoc(doc(db, "funny_id_vip", token), { expiresAt, createdBy: auth.currentUser?.email || "admin" });
-        const link = `${window.location.origin}${window.location.pathname}?vip=${token}`;
-        document.getElementById("vipLinkOutput").value = link;
+        document.getElementById("vipLinkOutput").value = `${window.location.origin}${window.location.pathname}?vip=${token}`;
       } catch (e) { alert("VIP Error: " + e.message); }
-    });
-
-    document.getElementById("copyVipBtn").addEventListener("click", () => {
-      const inp = document.getElementById("vipLinkOutput");
-      inp.select();
-      navigator.clipboard.writeText(inp.value);
-      alert("VIP Link ကို Copy ကူးပြီးပါပြီ။");
-    });
+    };
+    document.getElementById("copyVipBtn").onclick = () => {
+      const inp = document.getElementById("vipLinkOutput"); inp.select();
+      navigator.clipboard.writeText(inp.value); alert("VIP Link ကို Copy ကူးပြီးပါပြီ။");
+    };
 
     loadSettings();
     checkVipStatus();
