@@ -264,7 +264,7 @@
       </div>
     </div>
 
-    <!-- PAGE 4: FUNNY DV LICENCE (FRONT + BACK + TEXT BLUR + SEAL BLUR + QR/BARCODE) -->
+    <!-- PAGE 4: FUNNY DV LICENCE -->
     <div id="dvPage" class="page-section">
       <div class="btn-group" style="justify-content:center; margin-bottom:10px;">
         <button type="button" class="btn-primary" id="dvShowFrontBtn">DV Front</button>
@@ -274,11 +274,15 @@
       <div id="dvFrontWrap">
         <div class="canvas-wrap">
           <canvas id="dvFrontCanvas" width="900" height="560"></canvas>
-          <p class="tip">DV Front ပေါ်က စာလုံးများကို လက်/မောက်စ်ဖြင့် ဆွဲရွှေ့နိုင်ပါသည်။</p>
+          <p class="tip">Canvas ပေါ်က စာလုံး၊ <b>Seal (တံဆိပ်တုံး)</b> နဲ့ <b>ဓာတ်ပုံ</b> ကို လက်/မောက်စ်ဖြင့် တိုက်ရိုက် ဆွဲရွှေ့နိုင်ပါသည်။</p>
         </div>
         <div class="readymade-bar">
           <label>Readymade DV Front Templates</label>
           <div id="dvFrontReadymadeList" class="readymade-list"></div>
+        </div>
+        <div class="readymade-bar">
+          <label>Readymade Seal (တံဆိပ်တုံး) Templates</label>
+          <div id="dvSealReadymadeList" class="readymade-list"></div>
         </div>
         <div class="toolbar">
           <div><label>ရွေးထားသော စာသား (DV Front)</label><select id="dvfActiveSelect"></select></div>
@@ -303,10 +307,16 @@
           </div>
         </div>
         <div class="toolbar" style="background:#f3f4f6; border-color:#d1d5db;">
-          <div><label>Text Blur (စာလုံးမှုန်ဝါးမှု): <span id="dvfBlurVal">0</span>px</label><input type="range" id="dvfBlurRange" min="0" max="10" step="0.5" value="0" style="width:100%;" /></div>
-          <div><label>Seal Blur (တံဆိပ်တုံးမှုန်ဝါးမှု): <span id="dvSealBlurVal">0</span>px</label><input type="range" id="dvSealBlurRange" min="0" max="12" step="0.5" value="0" style="width:100%;" /></div>
+          <div><label>Text Blur: <span id="dvfBlurVal">0</span>px</label><input type="range" id="dvfBlurRange" min="0" max="10" step="0.5" value="0" style="width:100%;" /></div>
+          <div><label>Seal Blur: <span id="dvSealBlurVal">0</span>px</label><input type="range" id="dvSealBlurRange" min="0" max="12" step="0.5" value="0" style="width:100%;" /></div>
           <div><label>Seal Opacity: <span id="dvSealOpVal">0.75</span></label><input type="range" id="dvSealOpRange" min="0" max="100" value="75" style="width:100%;" /></div>
-          <div><label>Seal Size: <span id="dvSealSizeVal">120</span>px</label><input type="range" id="dvSealSizeRange" min="50" max="220" value="120" style="width:100%;" /></div>
+          <div><label>Seal Size: <span id="dvSealSizeVal">120</span>px</label><input type="range" id="dvSealSizeRange" min="50" max="240" value="120" style="width:100%;" /></div>
+        </div>
+        <div class="toolbar" style="background:#eef2ff; border-color:#c7d2fe;">
+          <div><label>Photo X: <span id="dvPhXVal">625</span></label><input type="range" id="dvPhXRange" min="0" max="800" value="625" style="width:100%;" /></div>
+          <div><label>Photo Y: <span id="dvPhYVal">165</span></label><input type="range" id="dvPhYRange" min="0" max="450" value="165" style="width:100%;" /></div>
+          <div><label>Photo Width: <span id="dvPhWVal">225</span></label><input type="range" id="dvPhWRange" min="80" max="400" value="225" style="width:100%;" /></div>
+          <div><label>Photo Height: <span id="dvPhHVal">260</span></label><input type="range" id="dvPhHRange" min="80" max="420" value="260" style="width:100%;" /></div>
         </div>
         <div class="grid" style="margin-bottom:10px;">
           <div class="field"><label>DV Front Background ပုံ Upload (Optional)</label><input type="file" id="dvFrontBgUpload" accept="image/*" /></div>
@@ -351,7 +361,7 @@
           </div>
         </div>
         <div class="toolbar" style="background:#f3f4f6; border-color:#d1d5db;">
-          <div><label>Text Blur (စာလုံးမှုန်ဝါးမှု): <span id="dvbBlurVal">0</span>px</label><input type="range" id="dvbBlurRange" min="0" max="10" step="0.5" value="0" style="width:100%;" /></div>
+          <div><label>Text Blur: <span id="dvbBlurVal">0</span>px</label><input type="range" id="dvbBlurRange" min="0" max="10" step="0.5" value="0" style="width:100%;" /></div>
           <div><label>QR Code စာသား (Edit)</label><input type="text" id="dvQrTextInput" value="TOM|B/00299/24|14/PPN(N)3496210" /></div>
           <div><label>Barcode ဂဏန်း/စာသား (Edit)</label><input type="text" id="dvBarTextInput" value="Q1-048713-B0029924" /></div>
         </div>
@@ -395,15 +405,16 @@
           <div id="fontListAdmin" style="margin-top:8px; font-size:0.8rem;"></div>
         </div>
         <div class="card-box">
-          <h3 style="margin:0 0 8px; font-size:0.95rem;">2. Readymade Template အသစ်ထည့်ရန် (Auto-Save) <span id="saveStatus2" class="save-status"></span></h3>
+          <h3 style="margin:0 0 8px; font-size:0.95rem;">2. Readymade Template & Seal အသစ်ထည့်ရန် (Auto-Save) <span id="saveStatus2" class="save-status"></span></h3>
           <div class="row-flex">
             <select id="newRmType" style="width:120px;">
               <option value="front">Front ID</option>
               <option value="back">Back ID</option>
               <option value="dvFront">DV Front</option>
               <option value="dvBack">DV Back</option>
+              <option value="dvSeal">DV Seal</option>
             </select>
-            <input type="text" id="newRmName" placeholder="နာမည် (ဥပမာ: DV FRONT (1))" style="flex:1;" />
+            <input type="text" id="newRmName" placeholder="နာမည် (ဥပမာ: SEAL (1))" style="flex:1;" />
           </div>
           <input type="text" id="newRmUrl" placeholder="Image URL (https://...)" style="margin-bottom:6px;" />
           <button class="btn-primary" id="addRmBtn">Readymade ထည့်မည် (Auto Save)</button>
@@ -448,7 +459,7 @@
     </div>
   </div>
 
-  <!-- Payment / VIP Auto Verify Modal -->
+  <!-- Payment Modal -->
   <div class="modal-bg" id="payModal">
     <div class="modal">
       <div style="display:flex; justify-content:space-between; align-items:center;">
@@ -575,7 +586,8 @@
       { id: "dvDobEn", label: "Date of Birth (EN)", value: "10-1-1989", x: 295, y: 440, size: 22, color: "#111111", font: fonts[0].family, blur: 0 },
       { id: "dvBloodMm", label: "သွေးအုပ်စု (မြန်မာ)", value: "ဘီ", x: 295, y: 478, size: 22, color: "#111111", font: fonts[0].family, blur: 0 },
       { id: "dvBloodEn", label: "Blood Type (EN)", value: "B", x: 295, y: 512, size: 22, color: "#111111", font: fonts[0].family, blur: 0 },
-      { id: "dvExpMm", label: "ကုန်ဆုံးရက် (မြန်မာ)", value: "၁၂-၉-၂၀၂၉", x: 295, y: 546, size: 20, color: "#111111", font: fonts[0].family, blur: 0 },
+      { id: "dvExpMm", label: "ကုန်ဆုံးရက် (မြန်မာ)", value: "၁၂-၉-၂၀၂၉", x: 295, y: 540, size: 20, color: "#111111", font: fonts[0].family, blur: 0 },
+      { id: "dvExpEn", label: "Valid up to (EN)", value: "12-9-2029", x: 295, y: 560, size: 19, color: "#111111", font: fonts[0].family, blur: 0 },
       { id: "dvSign", label: "လက်မှတ်", value: "Meow~", x: 675, y: 468, size: 32, color: "#1f2937", font: fonts[2].family, blur: 0 }
     ];
 
@@ -596,6 +608,8 @@
     let bgImage = null, userPhoto = null, backBgImage = null, fingerprintImg = null;
     let mockupCustomBg = null, mockupFrontOverride = null, mockupBackOverride = null;
     let dvFrontBg = null, dvBackBg = null, dvUserPhoto = null, dvSealImg = null;
+    let dvSealPos = { x: 695, y: 215 };
+    let dvPhotoBox = { x: 625, y: 165, w: 225, h: 260 };
 
     const canvas = document.getElementById("idCanvas"), ctx = canvas.getContext("2d");
     const backCanvas = document.getElementById("backCanvas"), bctx = backCanvas.getContext("2d");
@@ -610,10 +624,7 @@
       });
       selectedPlanUsd = Number(vipPrices[selectedPlanId] ?? selectedPlanUsd);
       const priceTxt = document.getElementById("selectedPlanPriceText"); if (priceTxt) priceTxt.textContent = "$" + selectedPlanUsd;
-      ["3Day", "7Day", "1Month", "3Month"].forEach(k => {
-        const el = document.getElementById("price" + k);
-        if (el) el.value = vipPrices[k.toUpperCase()];
-      });
+      ["3Day", "7Day", "1Month", "3Month"].forEach(k => { const el = document.getElementById("price" + k); if (el) el.value = vipPrices[k.toUpperCase()]; });
     }
 
     async function saveSettingsToFirebase(statusElId = "", showAlert = false) {
@@ -621,9 +632,7 @@
       const sEl = statusElId ? document.getElementById(statusElId) : null;
       if (sEl) sEl.textContent = "Saving...";
       try {
-        await setDoc(doc(db, "funny_id_settings", "config"), {
-          fonts, fields, readymadeTemplates, telegramUrl, vipPrices, updatedAt: Date.now()
-        });
+        await setDoc(doc(db, "funny_id_settings", "config"), { fonts, fields, readymadeTemplates, telegramUrl, vipPrices, updatedAt: Date.now() });
         applyTelegramLink(); applyVipPricesUI();
         if (sEl) { sEl.textContent = "✓ Saved!"; setTimeout(() => { if (sEl.textContent === "✓ Saved!") sEl.textContent = ""; }, 2500); }
         if (showAlert) alert("Firebase သို့ အောင်မြင်စွာ သိမ်းဆည်းပြီးပါပြီ။");
@@ -637,10 +646,8 @@
 
     function loadImageUrl(url, cb) {
       const img = new Image(); img.crossOrigin = "anonymous";
-      img.onload = () => cb(img); img.onerror = () => alert("ပုံဖွင့်မရပါ: " + url);
-      img.src = url;
+      img.onload = () => cb(img); img.onerror = () => alert("ပုံဖွင့်မရပါ: " + url); img.src = url;
     }
-
     const loadImage = (file, cb) => {
       if (!file) return;
       const r = new FileReader();
@@ -662,12 +669,11 @@
       bindRmBar("backReadymadeList", "back", img => { backBgImage = img; drawBackCard(); });
       bindRmBar("dvFrontReadymadeList", "dvFront", img => { dvFrontBg = img; drawDvFront(); });
       bindRmBar("dvBackReadymadeList", "dvBack", img => { dvBackBg = img; drawDvBack(); });
+      bindRmBar("dvSealReadymadeList", "dvSeal", img => { dvSealImg = img; drawDvFront(); });
     }
 
     function switchTab(tabId) {
-      if ((tabId === "backPage" || tabId === "mockupPage" || tabId === "dvPage") && !isVip && !isAdmin) {
-        document.getElementById("payModal").style.display = "flex"; return;
-      }
+      if ((tabId === "backPage" || tabId === "mockupPage" || tabId === "dvPage") && !isVip && !isAdmin) { document.getElementById("payModal").style.display = "flex"; return; }
       document.querySelectorAll(".page-section").forEach(el => el.classList.remove("active"));
       document.querySelectorAll(".tab-btn").forEach(el => el.classList.remove("active"));
       document.getElementById(tabId).classList.add("active");
@@ -691,10 +697,7 @@
       if (ir > br) { sh = img.height; sw = sh * br; sx = (img.width - sw) / 2; sy = 0; } else { sw = img.width; sh = sw / br; sx = 0; sy = (img.height - sh) / 2; }
       c.drawImage(img, sx, sy, sw, sh, x, y, w, h);
     }
-    function injectFontUrl(url) {
-      if (!url || document.querySelector(`link[href="${url}"]`)) return;
-      const link = document.createElement("link"); link.rel = "stylesheet"; link.href = url; document.head.appendChild(link);
-    }
+    function injectFontUrl(url) { if (!url || document.querySelector(`link[href="${url}"]`)) return; const l = document.createElement("link"); l.rel = "stylesheet"; l.href = url; document.head.appendChild(l); }
 
     async function loadSettings() {
       try {
@@ -729,7 +732,6 @@
       } catch (e) { console.log("VIP check:", e.message); }
     }
 
-    // --- FRONT ID ---
     const getActiveField = () => fields.find(f => f.id === activeFieldId) || fields[0];
     function renderUI() {
       document.getElementById("activeFieldSelect").innerHTML = fields.map(f => `<option value="${f.id}" ${f.id === activeFieldId ? "selected" : ""}>${f.label}</option>`).join("");
@@ -775,7 +777,6 @@
       }
     }
 
-    // --- BACK ID ---
     const getBackActive = () => backFields.find(f => f.id === backActiveId) || backFields[0];
     function renderBackUI() {
       document.getElementById("backActiveSelect").innerHTML = backFields.map(f => `<option value="${f.id}" ${f.id === backActiveId ? "selected" : ""}>${f.label}</option>`).join("");
@@ -816,7 +817,6 @@
       bctx.textAlign = "left";
       backFields.forEach(f => { bctx.fillStyle = f.color || "#111111"; bctx.font = `bold ${f.size || 24}px ${f.font || "'Myanmar Text', sans-serif"}`; bctx.fillText(f.value || "", f.x, f.y); });
     }
-
     function attachDrag(cnv, getList, getActiveIdFn, setActiveIdFn, syncFn, drawFn) {
       let dragging = false, offX = 0, offY = 0;
       const getPos = e => { const r = cnv.getBoundingClientRect(), cx = e.touches ? e.touches[0].clientX : e.clientX, cy = e.touches ? e.touches[0].clientY : e.clientY; return { x: (cx - r.left) * (cnv.width / r.width), y: (cy - r.top) * (cnv.height / r.height) }; };
@@ -833,8 +833,50 @@
     }
     attachDrag(canvas, () => fields, () => activeFieldId, id => activeFieldId = id, syncToolbar, () => drawCard());
     attachDrag(backCanvas, () => backFields, () => backActiveId, id => backActiveId = id, syncBackToolbar, () => drawBackCard());
-    attachDrag(dvFrontCanvas, () => dvFrontFields, () => dvfActiveId, id => dvfActiveId = id, syncDvfToolbar, () => drawDvFront());
     attachDrag(dvBackCanvas, () => dvBackFields, () => dvbActiveId, id => dvbActiveId = id, syncDvbToolbar, () => drawDvBack());
+
+    // Special Drag for DV Front (Text + Seal + Photo Box)
+    let dvfDragMode = null, dvfOffX = 0, dvfOffY = 0;
+    const getDvfPos = e => { const r = dvFrontCanvas.getBoundingClientRect(), cx = e.touches ? e.touches[0].clientX : e.clientX, cy = e.touches ? e.touches[0].clientY : e.clientY; return { x: (cx - r.left) * (dvFrontCanvas.width / r.width), y: (cy - r.top) * (dvFrontCanvas.height / r.height) }; };
+    const dvfStart = e => {
+      const p = getDvfPos(e);
+      const sealSize = Number(document.getElementById("dvSealSizeRange").value) || 120;
+      // 1. Check Seal Hit
+      if (Math.hypot(p.x - dvSealPos.x, p.y - dvSealPos.y) <= sealSize / 2) {
+        dvfDragMode = "seal"; dvfOffX = p.x - dvSealPos.x; dvfOffY = p.y - dvSealPos.y;
+        if (e.cancelable) e.preventDefault(); return;
+      }
+      // 2. Check Text Hit
+      for (let i = dvFrontFields.length - 1; i >= 0; i--) {
+        const f = dvFrontFields[i];
+        dvfctx.font = `bold ${f.size}px ${f.font}`;
+        const w = Math.max(dvfctx.measureText(f.value || "Text").width, 40);
+        if (p.x >= f.x - 10 && p.x <= f.x + w + 10 && p.y >= f.y - f.size - 8 && p.y <= f.y + 10) {
+          dvfActiveId = f.id; dvfDragMode = "text"; dvfOffX = p.x - f.x; dvfOffY = p.y - f.y;
+          syncDvfToolbar(); if (e.cancelable) e.preventDefault(); return;
+        }
+      }
+      // 3. Check Photo Box Hit
+      if (p.x >= dvPhotoBox.x && p.x <= dvPhotoBox.x + dvPhotoBox.w && p.y >= dvPhotoBox.y && p.y <= dvPhotoBox.y + dvPhotoBox.h) {
+        dvfDragMode = "photo"; dvfOffX = p.x - dvPhotoBox.x; dvfOffY = p.y - dvPhotoBox.y;
+        if (e.cancelable) e.preventDefault();
+      }
+    };
+    const dvfMove = e => {
+      if (!dvfDragMode) return;
+      const p = getDvfPos(e);
+      if (dvfDragMode === "seal") { dvSealPos.x = Math.round(p.x - dvfOffX); dvSealPos.y = Math.round(p.y - dvfOffY); }
+      else if (dvfDragMode === "photo") {
+        dvPhotoBox.x = Math.round(p.x - dvfOffX); dvPhotoBox.y = Math.round(p.y - dvfOffY);
+        document.getElementById("dvPhXRange").value = dvPhotoBox.x; document.getElementById("dvPhXVal").textContent = dvPhotoBox.x;
+        document.getElementById("dvPhYRange").value = dvPhotoBox.y; document.getElementById("dvPhYVal").textContent = dvPhotoBox.y;
+      } else if (dvfDragMode === "text") {
+        const f = getDvfActive(); if (f) { f.x = Math.round(p.x - dvfOffX); f.y = Math.round(p.y - dvfOffY); }
+      }
+      drawDvFront(); if (e.cancelable) e.preventDefault();
+    };
+    dvFrontCanvas.addEventListener("mousedown", dvfStart); window.addEventListener("mousemove", dvfMove); window.addEventListener("mouseup", () => dvfDragMode = null);
+    dvFrontCanvas.addEventListener("touchstart", dvfStart, { passive: false }); window.addEventListener("touchmove", dvfMove, { passive: false }); window.addEventListener("touchend", () => dvfDragMode = null);
 
     document.getElementById("activeFieldSelect").onchange = e => { activeFieldId = e.target.value; syncToolbar(); };
     document.getElementById("fontStyleSelect").onchange = e => { const f = getActiveField(); if (f) { f.font = e.target.value; drawCard(); } };
@@ -864,7 +906,6 @@
     document.getElementById("mockupFrontUpload").onchange = e => loadImage(e.target.files[0], img => { mockupFrontOverride = img; drawMockup(); });
     document.getElementById("mockupBackUpload").onchange = e => loadImage(e.target.files[0], img => { mockupBackOverride = img; drawMockup(); });
 
-    // --- PAGE 3: MOCKUP STUDIO ---
     let mkState = { front: { x: 295, y: 400, w: 450, h: 290, rot: 0 }, back: { x: 785, y: 400, w: 450, h: 290, rot: 0 } };
     function applyMockupPreset() {
       const style = document.getElementById("holderStyleSelect").value, mode = document.getElementById("cardModeSelect").value;
@@ -961,7 +1002,6 @@
       };
     });
 
-    // --- PAGE 4: FUNNY DV LICENCE (BLUR + SEAL + FONT + POSITION) ---
     const getDvfActive = () => dvFrontFields.find(f => f.id === dvfActiveId) || dvFrontFields[0];
     const getDvbActive = () => dvBackFields.find(f => f.id === dvbActiveId) || dvBackFields[0];
 
@@ -971,7 +1011,6 @@
       document.getElementById("dvbActiveSelect").innerHTML = dvBackFields.map(f => `<option value="${f.id}" ${f.id === dvbActiveId ? "selected" : ""}>${f.label}</option>`).join("");
       document.getElementById("dvbFontSelect").innerHTML = fonts.map(fn => `<option value="${fn.family}" ${getDvbActive()?.font === fn.family ? "selected" : ""}>${fn.name}</option>`).join("");
       syncDvfToolbar(); syncDvbToolbar();
-
       const fBox = document.getElementById("dvFrontFieldsBox"); fBox.innerHTML = "";
       dvFrontFields.forEach(f => {
         const d = document.createElement("div"); d.className = "field" + (f.id === dvfActiveId ? " active" : "");
@@ -1008,21 +1047,14 @@
     }
 
     function drawDefaultSeal(c, cx, cy, size, blur, opacity) {
-      c.save();
-      c.globalAlpha = opacity;
-      c.filter = blur > 0 ? `blur(${blur}px)` : "none";
-      if (dvSealImg) {
-        c.drawImage(dvSealImg, cx - size / 2, cy - size / 2, size, size);
-      } else {
-        const r = size / 2;
-        c.strokeStyle = "#1e3a8a"; c.lineWidth = Math.max(2, size * 0.035);
+      c.save(); c.globalAlpha = opacity; c.filter = blur > 0 ? `blur(${blur}px)` : "none";
+      if (dvSealImg) c.drawImage(dvSealImg, cx - size / 2, cy - size / 2, size, size);
+      else {
+        const r = size / 2; c.strokeStyle = "#1e3a8a"; c.lineWidth = Math.max(2, size * 0.035);
         c.beginPath(); c.arc(cx, cy, r, 0, Math.PI * 2); c.stroke();
-        c.lineWidth = Math.max(1, size * 0.015);
-        c.beginPath(); c.arc(cx, cy, r * 0.72, 0, Math.PI * 2); c.stroke();
-        c.fillStyle = "#1e3a8a"; c.textAlign = "center";
-        c.font = `bold ${Math.max(10, Math.round(size * 0.12))}px sans-serif`;
-        c.fillText("ROAD TRANSPORT", cx, cy - r * 0.25);
-        c.fillText("OFFICIAL SEAL", cx, cy + r * 0.35);
+        c.lineWidth = Math.max(1, size * 0.015); c.beginPath(); c.arc(cx, cy, r * 0.72, 0, Math.PI * 2); c.stroke();
+        c.fillStyle = "#1e3a8a"; c.textAlign = "center"; c.font = `bold ${Math.max(10, Math.round(size * 0.12))}px sans-serif`;
+        c.fillText("ROAD TRANSPORT", cx, cy - r * 0.25); c.fillText("OFFICIAL SEAL", cx, cy + r * 0.35);
       }
       c.restore();
     }
@@ -1038,29 +1070,25 @@
         dvfctx.fillText("ကုန်းလမ်းပို့ဆောင်ရေးညွှန်ကြားမှုဦးစီးဌာန", 480, 68);
         dvfctx.font = 'bold 28px Arial, sans-serif'; dvfctx.fillText("MYANMAR DRIVING LICENCE", 480, 110);
         dvfctx.fillStyle = "#111111"; dvfctx.textAlign = "left"; dvfctx.font = 'bold 22px "Myanmar Text", sans-serif';
-        [["အမှတ်", 185], ["No.", 220], ["အမည်", 258], ["Name", 293], ["မှတ်ပုံတင်အမှတ်", 332], ["N.R.C No.", 367], ["မွေးသက္ကရာဇ်", 405], ["Date of Birth", 440], ["သွေးအုပ်စု", 478], ["Blood Type", 512], ["ကုန်ဆုံးရက်", 546]]
+        [["အမှတ်", 185], ["No.", 220], ["အမည်", 258], ["Name", 293], ["မှတ်ပုံတင်အမှတ်", 332], ["N.R.C No.", 367], ["မွေးသက္ကရာဇ်", 405], ["Date of Birth", 440], ["သွေးအုပ်စု", 478], ["Blood Type", 512], ["ကုန်ဆုံးရက်", 540], ["Valid up to", 560]]
           .forEach(([txt, y]) => dvfctx.fillText(txt + "  -", 40, y));
-        dvfctx.fillStyle = "#ffffff"; dvfctx.fillRect(625, 165, 225, 260);
-        dvfctx.strokeStyle = "#065f46"; dvfctx.lineWidth = 2; dvfctx.strokeRect(625, 165, 225, 260);
+        dvfctx.fillStyle = "#ffffff"; dvfctx.fillRect(dvPhotoBox.x, dvPhotoBox.y, dvPhotoBox.w, dvPhotoBox.h);
+        dvfctx.strokeStyle = "#065f46"; dvfctx.lineWidth = 2; dvfctx.strokeRect(dvPhotoBox.x, dvPhotoBox.y, dvPhotoBox.w, dvPhotoBox.h);
         dvfctx.fillStyle = "#111111"; dvfctx.textAlign = "center"; dvfctx.font = 'bold 20px "Myanmar Text", sans-serif';
         dvfctx.fillText("ညွှန်ကြားရေးမှူး(ယာဉ်စစ်)", 738, 520);
       }
-      if (dvUserPhoto) drawPhotoCover(dvfctx, dvUserPhoto, 625, 165, 225, 260);
+      if (dvUserPhoto) drawPhotoCover(dvfctx, dvUserPhoto, dvPhotoBox.x, dvPhotoBox.y, dvPhotoBox.w, dvPhotoBox.h);
 
-      // Draw Seal over photo corner with Blur, Opacity & Size
       const sealBlur = Number(document.getElementById("dvSealBlurRange").value) || 0;
       const sealOp = (Number(document.getElementById("dvSealOpRange").value) || 75) / 100;
       const sealSize = Number(document.getElementById("dvSealSizeRange").value) || 120;
-      drawDefaultSeal(dvfctx, 695, 215, sealSize, sealBlur, sealOp);
+      drawDefaultSeal(dvfctx, dvSealPos.x, dvSealPos.y, sealSize, sealBlur, sealOp);
 
       dvfctx.textAlign = "left";
       dvFrontFields.forEach(f => {
-        dvfctx.save();
-        dvfctx.filter = f.blur > 0 ? `blur(${f.blur}px)` : "none";
-        dvfctx.fillStyle = f.color || "#111111";
-        dvfctx.font = `bold ${f.size || 22}px ${f.font || "'Myanmar Text', Arial, sans-serif"}`;
-        dvfctx.fillText(f.value || "", f.x, f.y);
-        dvfctx.restore();
+        dvfctx.save(); dvfctx.filter = f.blur > 0 ? `blur(${f.blur}px)` : "none";
+        dvfctx.fillStyle = f.color || "#111111"; dvfctx.font = `bold ${f.size || 22}px ${f.font || "'Myanmar Text', Arial, sans-serif"}`;
+        dvfctx.fillText(f.value || "", f.x, f.y); dvfctx.restore();
       });
     }
 
@@ -1077,7 +1105,6 @@
       c.fillStyle = "#ffffff"; c.fillRect(x - 4, y - 4, size + 8, size + 8); c.fillStyle = "#111111";
       for (let r = 0; r < count; r++) for (let col = 0; col < count; col++) if (qr.isDark(r, col)) c.fillRect(x + col * cell, y + r * cell, cell + 0.4, cell + 0.4);
     }
-
     function drawDvBack() {
       dvbctx.clearRect(0, 0, dvBackCanvas.width, dvBackCanvas.height);
       if (dvBackBg) dvbctx.drawImage(dvBackBg, 0, 0, dvBackCanvas.width, dvBackCanvas.height);
@@ -1096,23 +1123,27 @@
         dvbctx.textAlign = "left"; dvbctx.fillText("လိပ်စာ -", 28, 376); dvbctx.fillText("Address -", 28, 408);
       }
       dvBackFields.forEach(f => {
-        dvbctx.save();
-        dvbctx.filter = f.blur > 0 ? `blur(${f.blur}px)` : "none";
-        if (f.id === "dvSerial") {
-          dvbctx.translate(f.x, f.y); dvbctx.rotate(-Math.PI / 2);
-          dvbctx.fillStyle = f.color || "#111111"; dvbctx.textAlign = "center";
-          dvbctx.font = `bold ${f.size || 28}px ${f.font || "Arial, sans-serif"}`; dvbctx.fillText(f.value || "", 0, 0);
-        } else {
-          dvbctx.fillStyle = f.color || "#111111"; dvbctx.textAlign = "left";
-          dvbctx.font = `bold ${f.size || 22}px ${f.font || "'Myanmar Text', Arial, sans-serif"}`; dvbctx.fillText(f.value || "", f.x, f.y);
-        }
+        dvbctx.save(); dvbctx.filter = f.blur > 0 ? `blur(${f.blur}px)` : "none";
+        if (f.id === "dvSerial") { dvbctx.translate(f.x, f.y); dvbctx.rotate(-Math.PI / 2); dvbctx.fillStyle = f.color || "#111111"; dvbctx.textAlign = "center"; dvbctx.font = `bold ${f.size || 28}px ${f.font || "Arial, sans-serif"}`; dvbctx.fillText(f.value || "", 0, 0); }
+        else { dvbctx.fillStyle = f.color || "#111111"; dvbctx.textAlign = "left"; dvbctx.font = `bold ${f.size || 22}px ${f.font || "'Myanmar Text', Arial, sans-serif"}`; dvbctx.fillText(f.value || "", f.x, f.y); }
         dvbctx.restore();
       });
       drawBarcodeOnCanvas(dvbctx, document.getElementById("dvBarTextInput").value, 40, 442, 690, 88);
       drawQrOnCanvas(dvbctx, document.getElementById("dvQrTextInput").value, 755, 422, 118);
     }
 
-    // DV Front Toolbar Listeners
+    // DV Photo Box Sliders
+    ["dvPhXRange", "dvPhYRange", "dvPhWRange", "dvPhHRange"].forEach(id => {
+      document.getElementById(id).oninput = e => {
+        const val = Number(e.target.value);
+        if (id === "dvPhXRange") { dvPhotoBox.x = val; document.getElementById("dvPhXVal").textContent = val; }
+        if (id === "dvPhYRange") { dvPhotoBox.y = val; document.getElementById("dvPhYVal").textContent = val; }
+        if (id === "dvPhWRange") { dvPhotoBox.w = val; document.getElementById("dvPhWVal").textContent = val; }
+        if (id === "dvPhHRange") { dvPhotoBox.h = val; document.getElementById("dvPhHVal").textContent = val; }
+        drawDvFront();
+      };
+    });
+
     document.getElementById("dvfActiveSelect").onchange = e => { dvfActiveId = e.target.value; syncDvfToolbar(); };
     document.getElementById("dvfFontSelect").onchange = e => { const f = getDvfActive(); if (f) { f.font = e.target.value; drawDvFront(); } };
     document.getElementById("dvfColorInput").oninput = e => { const f = getDvfActive(); if (f) { f.color = e.target.value; drawDvFront(); } };
@@ -1127,7 +1158,6 @@
     document.getElementById("dvSealOpRange").oninput = e => { document.getElementById("dvSealOpVal").textContent = (Number(e.target.value) / 100).toFixed(2); drawDvFront(); };
     document.getElementById("dvSealSizeRange").oninput = e => { document.getElementById("dvSealSizeVal").textContent = e.target.value; drawDvFront(); };
 
-    // DV Back Toolbar Listeners
     document.getElementById("dvbActiveSelect").onchange = e => { dvbActiveId = e.target.value; syncDvbToolbar(); };
     document.getElementById("dvbFontSelect").onchange = e => { const f = getDvbActive(); if (f) { f.font = e.target.value; drawDvBack(); } };
     document.getElementById("dvbColorInput").oninput = e => { const f = getDvbActive(); if (f) { f.color = e.target.value; drawDvBack(); } };
@@ -1150,7 +1180,6 @@
     document.getElementById("downloadDvFrontBtn").onclick = () => downloadCanvas(dvFrontCanvas, "funny-dv-front.png");
     document.getElementById("downloadDvBackBtn").onclick = () => downloadCanvas(dvBackCanvas, "funny-dv-back.png");
 
-    // --- Downloads ---
     function downloadCanvas(cnv, filename) { const a = document.createElement("a"); a.download = filename; a.href = cnv.toDataURL("image/png"); a.click(); }
     document.getElementById("downloadBtn").onclick = () => { if (isVip || isAdmin) { drawCard(false); downloadCanvas(canvas, "funny-id-front-vip.png"); drawCard(true); } else document.getElementById("payModal").style.display = "flex"; };
     document.getElementById("downloadFreeBtn").onclick = () => { document.getElementById("payModal").style.display = "none"; drawCard(true); downloadCanvas(canvas, "funny-id-preview.png"); };
@@ -1160,7 +1189,6 @@
     document.getElementById("closePayBtn").onclick = () => document.getElementById("payModal").style.display = "none";
     document.getElementById("resetBtn").onclick = () => { fields.forEach(f => f.value = ""); userPhoto = null; document.getElementById("photoUpload").value = ""; renderUI(); drawCard(); };
 
-    // Auto Payment Plans, Wallet Copy, Order History & Verify TxID
     document.querySelectorAll("#vipPlansGrid [data-plan]").forEach(btn => {
       btn.onclick = () => {
         document.querySelectorAll("#vipPlansGrid [data-plan]").forEach(b => b.classList.remove("active"));
@@ -1193,7 +1221,6 @@
       } catch (e) { resBox.innerHTML = `<span style="color:#dc2626;">Error: ${e.message}</span>`; }
     };
 
-    // Admin Panel
     document.getElementById("openAdminBtn").onclick = () => document.getElementById("adminModal").style.display = "flex";
     document.getElementById("closeAdminBtn").onclick = () => document.getElementById("adminModal").style.display = "none";
     onAuthStateChanged(auth, user => {
