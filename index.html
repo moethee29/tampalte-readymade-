@@ -192,7 +192,6 @@
         <button class="btn-vip-feature" id="sendToMockupBtn">Mockup Studio သို့ ပို့မည်</button>
       </div>
     </div>
-
     <!-- PAGE 3: CARD HOLDER & BG MOCKUP (VIP) -->
     <div id="mockupPage" class="page-section">
       <div class="canvas-wrap">
@@ -265,7 +264,7 @@
       </div>
     </div>
 
-    <!-- PAGE 4: FUNNY DV LICENCE (FRONT + BACK + QR/BARCODE) -->
+    <!-- PAGE 4: FUNNY DV LICENCE (FRONT + BACK + TEXT BLUR + SEAL BLUR + QR/BARCODE) -->
     <div id="dvPage" class="page-section">
       <div class="btn-group" style="justify-content:center; margin-bottom:10px;">
         <button type="button" class="btn-primary" id="dvShowFrontBtn">DV Front</button>
@@ -275,11 +274,44 @@
       <div id="dvFrontWrap">
         <div class="canvas-wrap">
           <canvas id="dvFrontCanvas" width="900" height="560"></canvas>
-          <p class="tip">DV Front ပေါ်က စာလုံးများကို အောက်ပါအကွက်များတွင် ပြင်ဆင်နိုင်ပါသည်။</p>
+          <p class="tip">DV Front ပေါ်က စာလုံးများကို လက်/မောက်စ်ဖြင့် ဆွဲရွှေ့နိုင်ပါသည်။</p>
+        </div>
+        <div class="readymade-bar">
+          <label>Readymade DV Front Templates</label>
+          <div id="dvFrontReadymadeList" class="readymade-list"></div>
+        </div>
+        <div class="toolbar">
+          <div><label>ရွေးထားသော စာသား (DV Front)</label><select id="dvfActiveSelect"></select></div>
+          <div><label>Font Style</label><select id="dvfFontSelect"></select></div>
+          <div>
+            <label>Size (+ / -) & Color</label>
+            <div class="btn-group">
+              <button class="btn-sm" id="dvfSizeMinus">-</button>
+              <span id="dvfSizeDisplay" style="min-width:28px; text-align:center; font-weight:700;">24</span>
+              <button class="btn-sm" id="dvfSizePlus">+</button>
+              <input type="color" id="dvfColorInput" value="#111111" />
+            </div>
+          </div>
+          <div>
+            <label>နေရာချိန်ညှိ (Move)</label>
+            <div class="btn-group">
+              <button class="btn-sm" id="dvfMoveLeft">◀</button>
+              <button class="btn-sm" id="dvfMoveUp">▲</button>
+              <button class="btn-sm" id="dvfMoveDown">▼</button>
+              <button class="btn-sm" id="dvfMoveRight">▶</button>
+            </div>
+          </div>
+        </div>
+        <div class="toolbar" style="background:#f3f4f6; border-color:#d1d5db;">
+          <div><label>Text Blur (စာလုံးမှုန်ဝါးမှု): <span id="dvfBlurVal">0</span>px</label><input type="range" id="dvfBlurRange" min="0" max="10" step="0.5" value="0" style="width:100%;" /></div>
+          <div><label>Seal Blur (တံဆိပ်တုံးမှုန်ဝါးမှု): <span id="dvSealBlurVal">0</span>px</label><input type="range" id="dvSealBlurRange" min="0" max="12" step="0.5" value="0" style="width:100%;" /></div>
+          <div><label>Seal Opacity: <span id="dvSealOpVal">0.75</span></label><input type="range" id="dvSealOpRange" min="0" max="100" value="75" style="width:100%;" /></div>
+          <div><label>Seal Size: <span id="dvSealSizeVal">120</span>px</label><input type="range" id="dvSealSizeRange" min="50" max="220" value="120" style="width:100%;" /></div>
         </div>
         <div class="grid" style="margin-bottom:10px;">
           <div class="field"><label>DV Front Background ပုံ Upload (Optional)</label><input type="file" id="dvFrontBgUpload" accept="image/*" /></div>
           <div class="field"><label>ဓာတ်ပုံ Upload (ကြောင်/ခွေး/သူငယ်ချင်းပုံ)</label><input type="file" id="dvPhotoUpload" accept="image/*" /></div>
+          <div class="field"><label>Seal (တံဆိပ်တုံး) PNG Upload (Optional)</label><input type="file" id="dvSealUpload" accept="image/*" /></div>
         </div>
         <div id="dvFrontFieldsBox" class="grid"></div>
         <div class="actions">
@@ -290,12 +322,41 @@
       <div id="dvBackWrap" style="display:none;">
         <div class="canvas-wrap">
           <canvas id="dvBackCanvas" width="900" height="560"></canvas>
-          <p class="tip">QR Code နှင့် Barcode စာသားများကို အောက်တွင် ပြင်ဆင်နိုင်ပါသည်။</p>
+          <p class="tip">DV Back ပေါ်က စာလုံးများကို ဆွဲရွှေ့နိုင်သလို QR & Barcode ကိုပါ ပြင်နိုင်ပါသည်။</p>
+        </div>
+        <div class="readymade-bar">
+          <label>Readymade DV Back Templates</label>
+          <div id="dvBackReadymadeList" class="readymade-list"></div>
+        </div>
+        <div class="toolbar">
+          <div><label>ရွေးထားသော စာသား (DV Back)</label><select id="dvbActiveSelect"></select></div>
+          <div><label>Font Style</label><select id="dvbFontSelect"></select></div>
+          <div>
+            <label>Size (+ / -) & Color</label>
+            <div class="btn-group">
+              <button class="btn-sm" id="dvbSizeMinus">-</button>
+              <span id="dvbSizeDisplay" style="min-width:28px; text-align:center; font-weight:700;">22</span>
+              <button class="btn-sm" id="dvbSizePlus">+</button>
+              <input type="color" id="dvbColorInput" value="#111111" />
+            </div>
+          </div>
+          <div>
+            <label>နေရာချိန်ညှိ (Move)</label>
+            <div class="btn-group">
+              <button class="btn-sm" id="dvbMoveLeft">◀</button>
+              <button class="btn-sm" id="dvbMoveUp">▲</button>
+              <button class="btn-sm" id="dvbMoveDown">▼</button>
+              <button class="btn-sm" id="dvbMoveRight">▶</button>
+            </div>
+          </div>
+        </div>
+        <div class="toolbar" style="background:#f3f4f6; border-color:#d1d5db;">
+          <div><label>Text Blur (စာလုံးမှုန်ဝါးမှု): <span id="dvbBlurVal">0</span>px</label><input type="range" id="dvbBlurRange" min="0" max="10" step="0.5" value="0" style="width:100%;" /></div>
+          <div><label>QR Code စာသား (Edit)</label><input type="text" id="dvQrTextInput" value="TOM|B/00299/24|14/PPN(N)3496210" /></div>
+          <div><label>Barcode ဂဏန်း/စာသား (Edit)</label><input type="text" id="dvBarTextInput" value="Q1-048713-B0029924" /></div>
         </div>
         <div class="grid" style="margin-bottom:10px;">
           <div class="field"><label>DV Back Background ပုံ Upload (Optional)</label><input type="file" id="dvBackBgUpload" accept="image/*" /></div>
-          <div class="field"><label>QR Code စာသား (Edit)</label><input type="text" id="dvQrTextInput" value="TOM|B/00299/24|14/PPN(N)3496210" /></div>
-          <div class="field"><label>Barcode ဂဏန်း/စာသား (Edit)</label><input type="text" id="dvBarTextInput" value="Q1-048713-B0029924" /></div>
         </div>
         <div id="dvBackFieldsBox" class="grid"></div>
         <div class="actions">
@@ -336,8 +397,13 @@
         <div class="card-box">
           <h3 style="margin:0 0 8px; font-size:0.95rem;">2. Readymade Template အသစ်ထည့်ရန် (Auto-Save) <span id="saveStatus2" class="save-status"></span></h3>
           <div class="row-flex">
-            <select id="newRmType" style="width:110px;"><option value="front">Front ID</option><option value="back">Back ID</option></select>
-            <input type="text" id="newRmName" placeholder="နာမည် (ဥပမာ: FRONT ID (3))" style="flex:1;" />
+            <select id="newRmType" style="width:120px;">
+              <option value="front">Front ID</option>
+              <option value="back">Back ID</option>
+              <option value="dvFront">DV Front</option>
+              <option value="dvBack">DV Back</option>
+            </select>
+            <input type="text" id="newRmName" placeholder="နာမည် (ဥပမာ: DV FRONT (1))" style="flex:1;" />
           </div>
           <input type="text" id="newRmUrl" placeholder="Image URL (https://...)" style="margin-bottom:6px;" />
           <button class="btn-primary" id="addRmBtn">Readymade ထည့်မည် (Auto Save)</button>
@@ -498,28 +564,56 @@
       { id: "renewAge", label: "အသက်( )နှစ်", value: "၁၈", x: 235, y: 476, size: 21, color: "#111111", font: fonts[0].family }
     ];
 
+    let dvFrontFields = [
+      { id: "dvNoMm", label: "အမှတ် (မြန်မာ)", value: "ခ/၀၀၅၉၉/၂၄", x: 295, y: 185, size: 24, color: "#111111", font: fonts[0].family, blur: 0 },
+      { id: "dvNoEn", label: "No. (EN)", value: "B/00299/24", x: 295, y: 220, size: 24, color: "#111111", font: fonts[0].family, blur: 0 },
+      { id: "dvNameMm", label: "အမည် (မြန်မာ)", value: "TOM", x: 295, y: 258, size: 24, color: "#111111", font: fonts[0].family, blur: 0 },
+      { id: "dvNameEn", label: "Name (EN)", value: "TOM", x: 295, y: 293, size: 24, color: "#111111", font: fonts[0].family, blur: 0 },
+      { id: "dvNrcMm", label: "မှတ်ပုံတင်အမှတ် (မြန်မာ)", value: "၁၄/ပပန(နိုင်)၃၄၉၆၂၁၀", x: 295, y: 332, size: 22, color: "#111111", font: fonts[0].family, blur: 0 },
+      { id: "dvNrcEn", label: "N.R.C No. (EN)", value: "14/PPN(N)3496210", x: 295, y: 367, size: 22, color: "#111111", font: fonts[0].family, blur: 0 },
+      { id: "dvDobMm", label: "မွေးသက္ကရာဇ် (မြန်မာ)", value: "၁၀-၁-၁၉၈၉", x: 295, y: 405, size: 22, color: "#111111", font: fonts[0].family, blur: 0 },
+      { id: "dvDobEn", label: "Date of Birth (EN)", value: "10-1-1989", x: 295, y: 440, size: 22, color: "#111111", font: fonts[0].family, blur: 0 },
+      { id: "dvBloodMm", label: "သွေးအုပ်စု (မြန်မာ)", value: "ဘီ", x: 295, y: 478, size: 22, color: "#111111", font: fonts[0].family, blur: 0 },
+      { id: "dvBloodEn", label: "Blood Type (EN)", value: "B", x: 295, y: 512, size: 22, color: "#111111", font: fonts[0].family, blur: 0 },
+      { id: "dvExpMm", label: "ကုန်ဆုံးရက် (မြန်မာ)", value: "၁၂-၉-၂၀၂၉", x: 295, y: 546, size: 20, color: "#111111", font: fonts[0].family, blur: 0 },
+      { id: "dvSign", label: "လက်မှတ်", value: "Meow~", x: 675, y: 468, size: 32, color: "#1f2937", font: fonts[2].family, blur: 0 }
+    ];
+
+    let dvBackFields = [
+      { id: "dvIssuedMm", label: "စတင်ထုတ်ပေးသည့်နှစ် (MM)", value: "၂၀၀၄", x: 270, y: 52, size: 24, color: "#111111", font: fonts[0].family, blur: 0 },
+      { id: "dvIssuedEn", label: "Issued Year (EN)", value: "2004", x: 805, y: 52, size: 24, color: "#111111", font: fonts[0].family, blur: 0 },
+      { id: "dvClassMm", label: "ခွင့်ပြုလိုင်စင် (MM)", value: "ခ", x: 105, y: 245, size: 26, color: "#111111", font: fonts[0].family, blur: 0 },
+      { id: "dvClassEn", label: "Licence Class (EN)", value: "B", x: 105, y: 315, size: 26, color: "#111111", font: fonts[0].family, blur: 0 },
+      { id: "dvVehMm", label: "မောင်းနှင်ခွင့်ရှိသည့်ယာဉ် (MM)", value: "(၃)တန်အထိ ကိုယ်ပိုင်မော်တော်ယာဉ်များ", x: 225, y: 245, size: 21, color: "#111111", font: fonts[0].family, blur: 0 },
+      { id: "dvVehEn", label: "Vehicle Class (EN)", value: "Up to 3 tons (Except Commercial Vehicles)", x: 225, y: 315, size: 21, color: "#111111", font: fonts[0].family, blur: 0 },
+      { id: "dvAddrMm", label: "လိပ်စာ (MM)", value: "၁၂၃၄၊ ပေါင်းလောင်းရပ်ကွက်၊ နေပြည်တော်", x: 135, y: 376, size: 20, color: "#111111", font: fonts[0].family, blur: 0 },
+      { id: "dvAddrEn", label: "Address (EN)", value: "1234, PAUNG LAUNG QTR, NAY PYI TAW", x: 135, y: 408, size: 19, color: "#111111", font: fonts[0].family, blur: 0 },
+      { id: "dvSerial", label: "ညာဘက်ထောင်လိုက် အမှတ်", value: "Q1-048713", x: 865, y: 265, size: 28, color: "#111111", font: fonts[0].family, blur: 0 }
+    ];
+
     let activeFieldId = fields[0].id, backActiveId = backFields[0].id;
+    let dvfActiveId = dvFrontFields[0].id, dvbActiveId = dvBackFields[0].id;
     let bgImage = null, userPhoto = null, backBgImage = null, fingerprintImg = null;
     let mockupCustomBg = null, mockupFrontOverride = null, mockupBackOverride = null;
+    let dvFrontBg = null, dvBackBg = null, dvUserPhoto = null, dvSealImg = null;
 
     const canvas = document.getElementById("idCanvas"), ctx = canvas.getContext("2d");
     const backCanvas = document.getElementById("backCanvas"), bctx = backCanvas.getContext("2d");
     const mockupCanvas = document.getElementById("mockupCanvas"), mctx = mockupCanvas.getContext("2d");
+    const dvFrontCanvas = document.getElementById("dvFrontCanvas"), dvfctx = dvFrontCanvas.getContext("2d");
+    const dvBackCanvas = document.getElementById("dvBackCanvas"), dvbctx = dvBackCanvas.getContext("2d");
 
     function applyVipPricesUI() {
       document.querySelectorAll("#vipPlansGrid [data-plan]").forEach(btn => {
-        const pid = btn.dataset.plan;
-        const price = Number(vipPrices[pid] ?? btn.dataset.usd);
-        btn.dataset.usd = price;
-        btn.textContent = `${pid.replace("DAY", " DAY").replace("MONTH", " MONTH")} — $${price}`;
+        const pid = btn.dataset.plan, price = Number(vipPrices[pid] ?? btn.dataset.usd);
+        btn.dataset.usd = price; btn.textContent = `${pid.replace("DAY", " DAY").replace("MONTH", " MONTH")} — $${price}`;
       });
       selectedPlanUsd = Number(vipPrices[selectedPlanId] ?? selectedPlanUsd);
-      const priceTxt = document.getElementById("selectedPlanPriceText");
-      if (priceTxt) priceTxt.textContent = "$" + selectedPlanUsd;
-      if (document.getElementById("price3Day"))   document.getElementById("price3Day").value   = vipPrices["3DAY"];
-      if (document.getElementById("price7Day"))   document.getElementById("price7Day").value   = vipPrices["7DAY"];
-      if (document.getElementById("price1Month")) document.getElementById("price1Month").value = vipPrices["1MONTH"];
-      if (document.getElementById("price3Month")) document.getElementById("price3Month").value = vipPrices["3MONTH"];
+      const priceTxt = document.getElementById("selectedPlanPriceText"); if (priceTxt) priceTxt.textContent = "$" + selectedPlanUsd;
+      ["3Day", "7Day", "1Month", "3Month"].forEach(k => {
+        const el = document.getElementById("price" + k);
+        if (el) el.value = vipPrices[k.toUpperCase()];
+      });
     }
 
     async function saveSettingsToFirebase(statusElId = "", showAlert = false) {
@@ -531,15 +625,9 @@
           fonts, fields, readymadeTemplates, telegramUrl, vipPrices, updatedAt: Date.now()
         });
         applyTelegramLink(); applyVipPricesUI();
-        if (sEl) {
-          sEl.textContent = "✓ Saved!";
-          setTimeout(() => { if (sEl.textContent === "✓ Saved!") sEl.textContent = ""; }, 2500);
-        }
+        if (sEl) { sEl.textContent = "✓ Saved!"; setTimeout(() => { if (sEl.textContent === "✓ Saved!") sEl.textContent = ""; }, 2500); }
         if (showAlert) alert("Firebase သို့ အောင်မြင်စွာ သိမ်းဆည်းပြီးပါပြီ။");
-      } catch (e) {
-        if (sEl) sEl.textContent = "Save Error!";
-        alert("Save Error: " + e.message);
-      }
+      } catch (e) { if (sEl) sEl.textContent = "Save Error!"; alert("Save Error: " + e.message); }
     }
 
     function applyTelegramLink() {
@@ -560,16 +648,20 @@
       r.readAsDataURL(file);
     };
 
+    function bindRmBar(boxId, type, cb) {
+      const box = document.getElementById(boxId); if (!box) return;
+      const items = readymadeTemplates.filter(t => t.type === type);
+      box.innerHTML = items.length ? items.map(t => `<button type="button" class="btn-rm" data-url="${t.url}">${t.name}</button>`).join("") : `<span style="font-size:0.78rem; color:#6b7280;">Admin Panel မှ ထပ်ထည့်နိုင်ပါသည်။</span>`;
+      box.querySelectorAll(".btn-rm").forEach(btn => {
+        btn.onclick = () => { box.querySelectorAll(".btn-rm").forEach(b => b.classList.remove("active")); btn.classList.add("active"); loadImageUrl(btn.dataset.url, cb); };
+      });
+    }
+
     function renderReadymadeButtons() {
-      const fBox = document.getElementById("frontReadymadeList"), bBox = document.getElementById("backReadymadeList");
-      fBox.innerHTML = readymadeTemplates.filter(t => t.type === "front").map(t => `<button type="button" class="btn-rm" data-url="${t.url}">${t.name}</button>`).join("");
-      bBox.innerHTML = readymadeTemplates.filter(t => t.type === "back").map(t => `<button type="button" class="btn-rm" data-url="${t.url}">${t.name}</button>`).join("");
-      fBox.querySelectorAll(".btn-rm").forEach(btn => {
-        btn.onclick = () => { fBox.querySelectorAll(".btn-rm").forEach(b => b.classList.remove("active")); btn.classList.add("active"); loadImageUrl(btn.dataset.url, img => { bgImage = img; drawCard(); }); };
-      });
-      bBox.querySelectorAll(".btn-rm").forEach(btn => {
-        btn.onclick = () => { bBox.querySelectorAll(".btn-rm").forEach(b => b.classList.remove("active")); btn.classList.add("active"); loadImageUrl(btn.dataset.url, img => { backBgImage = img; drawBackCard(); }); };
-      });
+      bindRmBar("frontReadymadeList", "front", img => { bgImage = img; drawCard(); });
+      bindRmBar("backReadymadeList", "back", img => { backBgImage = img; drawBackCard(); });
+      bindRmBar("dvFrontReadymadeList", "dvFront", img => { dvFrontBg = img; drawDvFront(); });
+      bindRmBar("dvBackReadymadeList", "dvBack", img => { dvBackBg = img; drawDvBack(); });
     }
 
     function switchTab(tabId) {
@@ -616,8 +708,8 @@
           if (data.vipPrices) vipPrices = { ...vipPrices, ...data.vipPrices };
         }
       } catch (e) { console.log("Defaults:", e.message); }
-      applyTelegramLink(); applyVipPricesUI(); renderUI(); renderBackUI(); renderReadymadeButtons(); renderOrderHistory();
-      drawCard(); drawBackCard(); drawMockup(); renderDvInputs(); drawDvFront(); drawDvBack();
+      applyTelegramLink(); applyVipPricesUI(); renderUI(); renderBackUI(); renderDvUI(); renderReadymadeButtons(); renderOrderHistory();
+      drawCard(); drawBackCard(); drawMockup(); drawDvFront(); drawDvBack();
     }
 
     async function checkVipStatus() {
@@ -637,6 +729,7 @@
       } catch (e) { console.log("VIP check:", e.message); }
     }
 
+    // --- FRONT ID ---
     const getActiveField = () => fields.find(f => f.id === activeFieldId) || fields[0];
     function renderUI() {
       document.getElementById("activeFieldSelect").innerHTML = fields.map(f => `<option value="${f.id}" ${f.id === activeFieldId ? "selected" : ""}>${f.label}</option>`).join("");
@@ -659,7 +752,6 @@
       document.getElementById("sizeDisplay").textContent = f.size; document.getElementById("fontColorInput").value = f.color;
       document.querySelectorAll("#fieldsContainer .field").forEach((el, idx) => el.classList.toggle("active", fields[idx]?.id === activeFieldId));
     }
-
     function drawCard(includeWatermark = true) {
       ctx.clearRect(0, 0, canvas.width, canvas.height);
       if (bgImage) ctx.drawImage(bgImage, 0, 0, canvas.width, canvas.height);
@@ -683,6 +775,7 @@
       }
     }
 
+    // --- BACK ID ---
     const getBackActive = () => backFields.find(f => f.id === backActiveId) || backFields[0];
     function renderBackUI() {
       document.getElementById("backActiveSelect").innerHTML = backFields.map(f => `<option value="${f.id}" ${f.id === backActiveId ? "selected" : ""}>${f.label}</option>`).join("");
@@ -740,6 +833,8 @@
     }
     attachDrag(canvas, () => fields, () => activeFieldId, id => activeFieldId = id, syncToolbar, () => drawCard());
     attachDrag(backCanvas, () => backFields, () => backActiveId, id => backActiveId = id, syncBackToolbar, () => drawBackCard());
+    attachDrag(dvFrontCanvas, () => dvFrontFields, () => dvfActiveId, id => dvfActiveId = id, syncDvfToolbar, () => drawDvFront());
+    attachDrag(dvBackCanvas, () => dvBackFields, () => dvbActiveId, id => dvbActiveId = id, syncDvbToolbar, () => drawDvBack());
 
     document.getElementById("activeFieldSelect").onchange = e => { activeFieldId = e.target.value; syncToolbar(); };
     document.getElementById("fontStyleSelect").onchange = e => { const f = getActiveField(); if (f) { f.font = e.target.value; drawCard(); } };
@@ -769,6 +864,7 @@
     document.getElementById("mockupFrontUpload").onchange = e => loadImage(e.target.files[0], img => { mockupFrontOverride = img; drawMockup(); });
     document.getElementById("mockupBackUpload").onchange = e => loadImage(e.target.files[0], img => { mockupBackOverride = img; drawMockup(); });
 
+    // --- PAGE 3: MOCKUP STUDIO ---
     let mkState = { front: { x: 295, y: 400, w: 450, h: 290, rot: 0 }, back: { x: 785, y: 400, w: 450, h: 290, rot: 0 } };
     function applyMockupPreset() {
       const style = document.getElementById("holderStyleSelect").value, mode = document.getElementById("cardModeSelect").value;
@@ -817,10 +913,7 @@
         mctx.fillStyle = g; mctx.fillRect(-st.w / 2, -st.h / 2, st.w, st.h);
       }
       mctx.restore();
-      if (isPlastic) {
-        mctx.save(); mctx.strokeStyle = "rgba(255,255,255,0.7)"; mctx.lineWidth = 2;
-        mctx.beginPath(); mctx.moveTo(-st.w / 2 - 14, -st.h / 2 - 8); mctx.lineTo(st.w / 2 + 14, -st.h / 2 - 8); mctx.stroke(); mctx.restore();
-      }
+      if (isPlastic) { mctx.save(); mctx.strokeStyle = "rgba(255,255,255,0.7)"; mctx.lineWidth = 2; mctx.beginPath(); mctx.moveTo(-st.w / 2 - 14, -st.h / 2 - 8); mctx.lineTo(st.w / 2 + 14, -st.h / 2 - 8); mctx.stroke(); mctx.restore(); }
       mctx.restore();
     }
     function drawMockup() {
@@ -868,55 +961,70 @@
       };
     });
 
-    // --- PAGE 4: FUNNY DV LICENCE ---
-    const dvFrontCanvas = document.getElementById("dvFrontCanvas"), dvfctx = dvFrontCanvas.getContext("2d");
-    const dvBackCanvas = document.getElementById("dvBackCanvas"), dvbctx = dvBackCanvas.getContext("2d");
-    let dvFrontBg = null, dvBackBg = null, dvUserPhoto = null;
+    // --- PAGE 4: FUNNY DV LICENCE (BLUR + SEAL + FONT + POSITION) ---
+    const getDvfActive = () => dvFrontFields.find(f => f.id === dvfActiveId) || dvFrontFields[0];
+    const getDvbActive = () => dvBackFields.find(f => f.id === dvbActiveId) || dvBackFields[0];
 
-    let dvFrontFields = [
-      { id: "dvNoMm", label: "အမှတ် (မြန်မာ)", value: "ခ/၀၀၅၉၉/၂၄", x: 295, y: 185, size: 25, color: "#111111" },
-      { id: "dvNoEn", label: "No. (EN)", value: "B/00299/24", x: 295, y: 222, size: 25, color: "#111111" },
-      { id: "dvNameMm", label: "အမည် (မြန်မာ)", value: "TOM", x: 295, y: 262, size: 25, color: "#111111" },
-      { id: "dvNameEn", label: "Name (EN)", value: "TOM", x: 295, y: 299, size: 25, color: "#111111" },
-      { id: "dvNrcMm", label: "မှတ်ပုံတင်အမှတ် (မြန်မာ)", value: "၁၄/ပပန(နိုင်)၃၄၉၆၂၁၀", x: 295, y: 338, size: 23, color: "#111111" },
-      { id: "dvNrcEn", label: "N.R.C No. (EN)", value: "14/PPN(N)3496210", x: 295, y: 374, size: 23, color: "#111111" },
-      { id: "dvDobMm", label: "မွေးသက္ကရာဇ် (မြန်မာ)", value: "၁၀-၁-၁၉၈၉", x: 295, y: 412, size: 23, color: "#111111" },
-      { id: "dvDobEn", label: "Date of Birth (EN)", value: "10-1-1989", x: 295, y: 446, size: 23, color: "#111111" },
-      { id: "dvBloodMm", label: "သွေးအုပ်စု (မြန်မာ)", value: "ဘီ", x: 295, y: 484, size: 23, color: "#111111" },
-      { id: "dvBloodEn", label: "Blood Type (EN)", value: "B", x: 295, y: 518, size: 23, color: "#111111" },
-      { id: "dvExpMm", label: "ကုန်ဆုံးရက် (မြန်မာ)", value: "၁၂-၉-၂၀၂၉", x: 295, y: 548, size: 20, color: "#111111" },
-      { id: "dvSign", label: "လက်မှတ်", value: "Meow~", x: 675, y: 468, size: 32, color: "#1f2937" }
-    ];
+    function renderDvUI() {
+      document.getElementById("dvfActiveSelect").innerHTML = dvFrontFields.map(f => `<option value="${f.id}" ${f.id === dvfActiveId ? "selected" : ""}>${f.label}</option>`).join("");
+      document.getElementById("dvfFontSelect").innerHTML = fonts.map(fn => `<option value="${fn.family}" ${getDvfActive()?.font === fn.family ? "selected" : ""}>${fn.name}</option>`).join("");
+      document.getElementById("dvbActiveSelect").innerHTML = dvBackFields.map(f => `<option value="${f.id}" ${f.id === dvbActiveId ? "selected" : ""}>${f.label}</option>`).join("");
+      document.getElementById("dvbFontSelect").innerHTML = fonts.map(fn => `<option value="${fn.family}" ${getDvbActive()?.font === fn.family ? "selected" : ""}>${fn.name}</option>`).join("");
+      syncDvfToolbar(); syncDvbToolbar();
 
-    let dvBackFields = [
-      { id: "dvIssuedMm", label: "စတင်ထုတ်ပေးသည့်နှစ် (MM)", value: "၂၀၀၄", x: 270, y: 52, size: 25, color: "#111111" },
-      { id: "dvIssuedEn", label: "Issued Year (EN)", value: "2004", x: 805, y: 52, size: 25, color: "#111111" },
-      { id: "dvClassMm", label: "ခွင့်ပြုလိုင်စင် (MM)", value: "ခ", x: 105, y: 245, size: 26, color: "#111111" },
-      { id: "dvClassEn", label: "Licence Class (EN)", value: "B", x: 105, y: 315, size: 26, color: "#111111" },
-      { id: "dvVehMm", label: "မောင်းနှင်ခွင့်ရှိသည့်ယာဉ် (MM)", value: "(၃)တန်အထိ ကိုယ်ပိုင်မော်တော်ယာဉ်များ", x: 225, y: 245, size: 21, color: "#111111" },
-      { id: "dvVehEn", label: "Vehicle Class (EN)", value: "Up to 3 tons (Except Commercial Vehicles)", x: 225, y: 315, size: 21, color: "#111111" },
-      { id: "dvAddrMm", label: "လိပ်စာ (MM)", value: "၁၂၃၄၊ ပေါင်းလောင်းရပ်ကွက်၊ နေပြည်တော်", x: 135, y: 376, size: 20, color: "#111111" },
-      { id: "dvAddrEn", label: "Address (EN)", value: "1234, PAUNG LAUNG QTR, NAY PYI TAW", x: 135, y: 408, size: 19, color: "#111111" },
-      { id: "dvSerial", label: "ညာဘက်ထောင်လိုက် အမှတ်", value: "Q1-048713", x: 865, y: 265, size: 28, color: "#111111" }
-    ];
-
-    function renderDvInputs() {
       const fBox = document.getElementById("dvFrontFieldsBox"); fBox.innerHTML = "";
       dvFrontFields.forEach(f => {
-        const d = document.createElement("div"); d.className = "field";
+        const d = document.createElement("div"); d.className = "field" + (f.id === dvfActiveId ? " active" : "");
         const l = document.createElement("label"); l.textContent = f.label;
         const i = document.createElement("input"); i.type = "text"; i.value = f.value;
-        i.oninput = e => { f.value = e.target.value; drawDvFront(); };
+        i.addEventListener("focus", () => { dvfActiveId = f.id; syncDvfToolbar(); });
+        i.addEventListener("input", e => { f.value = e.target.value; drawDvFront(); });
         d.append(l, i); fBox.appendChild(d);
       });
       const bBox = document.getElementById("dvBackFieldsBox"); bBox.innerHTML = "";
       dvBackFields.forEach(f => {
-        const d = document.createElement("div"); d.className = "field";
+        const d = document.createElement("div"); d.className = "field" + (f.id === dvbActiveId ? " active" : "");
         const l = document.createElement("label"); l.textContent = f.label;
         const i = document.createElement("input"); i.type = "text"; i.value = f.value;
-        i.oninput = e => { f.value = e.target.value; drawDvBack(); };
+        i.addEventListener("focus", () => { dvbActiveId = f.id; syncDvbToolbar(); });
+        i.addEventListener("input", e => { f.value = e.target.value; drawDvBack(); });
         d.append(l, i); bBox.appendChild(d);
       });
+    }
+
+    function syncDvfToolbar() {
+      const f = getDvfActive(); if (!f) return;
+      document.getElementById("dvfActiveSelect").value = f.id; document.getElementById("dvfFontSelect").value = f.font || fonts[0].family;
+      document.getElementById("dvfSizeDisplay").textContent = f.size; document.getElementById("dvfColorInput").value = f.color;
+      document.getElementById("dvfBlurRange").value = f.blur || 0; document.getElementById("dvfBlurVal").textContent = f.blur || 0;
+      document.querySelectorAll("#dvFrontFieldsBox .field").forEach((el, idx) => el.classList.toggle("active", dvFrontFields[idx]?.id === dvfActiveId));
+    }
+    function syncDvbToolbar() {
+      const f = getDvbActive(); if (!f) return;
+      document.getElementById("dvbActiveSelect").value = f.id; document.getElementById("dvbFontSelect").value = f.font || fonts[0].family;
+      document.getElementById("dvbSizeDisplay").textContent = f.size; document.getElementById("dvbColorInput").value = f.color;
+      document.getElementById("dvbBlurRange").value = f.blur || 0; document.getElementById("dvbBlurVal").textContent = f.blur || 0;
+      document.querySelectorAll("#dvBackFieldsBox .field").forEach((el, idx) => el.classList.toggle("active", dvBackFields[idx]?.id === dvbActiveId));
+    }
+
+    function drawDefaultSeal(c, cx, cy, size, blur, opacity) {
+      c.save();
+      c.globalAlpha = opacity;
+      c.filter = blur > 0 ? `blur(${blur}px)` : "none";
+      if (dvSealImg) {
+        c.drawImage(dvSealImg, cx - size / 2, cy - size / 2, size, size);
+      } else {
+        const r = size / 2;
+        c.strokeStyle = "#1e3a8a"; c.lineWidth = Math.max(2, size * 0.035);
+        c.beginPath(); c.arc(cx, cy, r, 0, Math.PI * 2); c.stroke();
+        c.lineWidth = Math.max(1, size * 0.015);
+        c.beginPath(); c.arc(cx, cy, r * 0.72, 0, Math.PI * 2); c.stroke();
+        c.fillStyle = "#1e3a8a"; c.textAlign = "center";
+        c.font = `bold ${Math.max(10, Math.round(size * 0.12))}px sans-serif`;
+        c.fillText("ROAD TRANSPORT", cx, cy - r * 0.25);
+        c.fillText("OFFICIAL SEAL", cx, cy + r * 0.35);
+      }
+      c.restore();
     }
 
     function drawDvFront() {
@@ -930,7 +1038,7 @@
         dvfctx.fillText("ကုန်းလမ်းပို့ဆောင်ရေးညွှန်ကြားမှုဦးစီးဌာန", 480, 68);
         dvfctx.font = 'bold 28px Arial, sans-serif'; dvfctx.fillText("MYANMAR DRIVING LICENCE", 480, 110);
         dvfctx.fillStyle = "#111111"; dvfctx.textAlign = "left"; dvfctx.font = 'bold 22px "Myanmar Text", sans-serif';
-        [["အမှတ်", 185], ["No.", 222], ["အမည်", 262], ["Name", 299], ["မှတ်ပုံတင်အမှတ်", 338], ["N.R.C No.", 374], ["မွေးသက္ကရာဇ်", 412], ["Date of Birth", 446], ["သွေးအုပ်စု", 484], ["Blood Type", 518], ["ကုန်ဆုံးရက်", 548]]
+        [["အမှတ်", 185], ["No.", 220], ["အမည်", 258], ["Name", 293], ["မှတ်ပုံတင်အမှတ်", 332], ["N.R.C No.", 367], ["မွေးသက္ကရာဇ်", 405], ["Date of Birth", 440], ["သွေးအုပ်စု", 478], ["Blood Type", 512], ["ကုန်ဆုံးရက်", 546]]
           .forEach(([txt, y]) => dvfctx.fillText(txt + "  -", 40, y));
         dvfctx.fillStyle = "#ffffff"; dvfctx.fillRect(625, 165, 225, 260);
         dvfctx.strokeStyle = "#065f46"; dvfctx.lineWidth = 2; dvfctx.strokeRect(625, 165, 225, 260);
@@ -938,19 +1046,30 @@
         dvfctx.fillText("ညွှန်ကြားရေးမှူး(ယာဉ်စစ်)", 738, 520);
       }
       if (dvUserPhoto) drawPhotoCover(dvfctx, dvUserPhoto, 625, 165, 225, 260);
+
+      // Draw Seal over photo corner with Blur, Opacity & Size
+      const sealBlur = Number(document.getElementById("dvSealBlurRange").value) || 0;
+      const sealOp = (Number(document.getElementById("dvSealOpRange").value) || 75) / 100;
+      const sealSize = Number(document.getElementById("dvSealSizeRange").value) || 120;
+      drawDefaultSeal(dvfctx, 695, 215, sealSize, sealBlur, sealOp);
+
       dvfctx.textAlign = "left";
-      dvFrontFields.forEach(f => { dvfctx.fillStyle = f.color || "#111111"; dvfctx.font = `bold ${f.size || 22}px "Myanmar Text", Arial, sans-serif`; dvfctx.fillText(f.value || "", f.x, f.y); });
+      dvFrontFields.forEach(f => {
+        dvfctx.save();
+        dvfctx.filter = f.blur > 0 ? `blur(${f.blur}px)` : "none";
+        dvfctx.fillStyle = f.color || "#111111";
+        dvfctx.font = `bold ${f.size || 22}px ${f.font || "'Myanmar Text', Arial, sans-serif"}`;
+        dvfctx.fillText(f.value || "", f.x, f.y);
+        dvfctx.restore();
+      });
     }
 
     function drawBarcodeOnCanvas(c, text, x, y, w, h) {
       const str = String(text || "000000"); c.fillStyle = "#ffffff"; c.fillRect(x, y, w, h); c.fillStyle = "#111111";
       let seed = 0; for (let i = 0; i < str.length; i++) seed += str.charCodeAt(i) * (i + 1);
       const bars = Math.max(48, str.length * 4), step = w / bars;
-      for (let i = 0; i < bars; i++) {
-        if (((seed * (i + 3) + i * 17) % 11) > 4 || i < 2 || i > bars - 3) c.fillRect(x + i * step, y, Math.max(1, step * 0.72), h);
-      }
+      for (let i = 0; i < bars; i++) if (((seed * (i + 3) + i * 17) % 11) > 4 || i < 2 || i > bars - 3) c.fillRect(x + i * step, y, Math.max(1, step * 0.72), h);
     }
-
     function drawQrOnCanvas(c, text, x, y, size) {
       if (typeof qrcode === "undefined") { c.fillStyle = "#111"; c.fillRect(x, y, size, size); return; }
       const qr = qrcode(0, "M"); qr.addData(String(text || "DV-LICENCE")); qr.make();
@@ -977,30 +1096,55 @@
         dvbctx.textAlign = "left"; dvbctx.fillText("လိပ်စာ -", 28, 376); dvbctx.fillText("Address -", 28, 408);
       }
       dvBackFields.forEach(f => {
+        dvbctx.save();
+        dvbctx.filter = f.blur > 0 ? `blur(${f.blur}px)` : "none";
         if (f.id === "dvSerial") {
-          dvbctx.save(); dvbctx.translate(f.x, f.y); dvbctx.rotate(-Math.PI / 2);
-          dvbctx.fillStyle = f.color || "#111111"; dvbctx.textAlign = "center"; dvbctx.font = `bold ${f.size || 28}px Arial, sans-serif`;
-          dvbctx.fillText(f.value || "", 0, 0); dvbctx.restore();
+          dvbctx.translate(f.x, f.y); dvbctx.rotate(-Math.PI / 2);
+          dvbctx.fillStyle = f.color || "#111111"; dvbctx.textAlign = "center";
+          dvbctx.font = `bold ${f.size || 28}px ${f.font || "Arial, sans-serif"}`; dvbctx.fillText(f.value || "", 0, 0);
         } else {
-          dvbctx.fillStyle = f.color || "#111111"; dvbctx.textAlign = "left"; dvbctx.font = `bold ${f.size || 22}px "Myanmar Text", Arial, sans-serif`;
-          dvbctx.fillText(f.value || "", f.x, f.y);
+          dvbctx.fillStyle = f.color || "#111111"; dvbctx.textAlign = "left";
+          dvbctx.font = `bold ${f.size || 22}px ${f.font || "'Myanmar Text', Arial, sans-serif"}`; dvbctx.fillText(f.value || "", f.x, f.y);
         }
+        dvbctx.restore();
       });
       drawBarcodeOnCanvas(dvbctx, document.getElementById("dvBarTextInput").value, 40, 442, 690, 88);
       drawQrOnCanvas(dvbctx, document.getElementById("dvQrTextInput").value, 755, 422, 118);
     }
 
-    document.getElementById("dvShowFrontBtn").onclick = () => {
-      document.getElementById("dvFrontWrap").style.display = "block"; document.getElementById("dvBackWrap").style.display = "none";
-      document.getElementById("dvShowFrontBtn").className = "btn-primary"; document.getElementById("dvShowBackBtn").className = "btn-gray"; drawDvFront();
-    };
-    document.getElementById("dvShowBackBtn").onclick = () => {
-      document.getElementById("dvFrontWrap").style.display = "none"; document.getElementById("dvBackWrap").style.display = "block";
-      document.getElementById("dvShowBackBtn").className = "btn-primary"; document.getElementById("dvShowFrontBtn").className = "btn-gray"; drawDvBack();
-    };
+    // DV Front Toolbar Listeners
+    document.getElementById("dvfActiveSelect").onchange = e => { dvfActiveId = e.target.value; syncDvfToolbar(); };
+    document.getElementById("dvfFontSelect").onchange = e => { const f = getDvfActive(); if (f) { f.font = e.target.value; drawDvFront(); } };
+    document.getElementById("dvfColorInput").oninput = e => { const f = getDvfActive(); if (f) { f.color = e.target.value; drawDvFront(); } };
+    document.getElementById("dvfSizePlus").onclick = () => { const f = getDvfActive(); if (f) { f.size += 2; syncDvfToolbar(); drawDvFront(); } };
+    document.getElementById("dvfSizeMinus").onclick = () => { const f = getDvfActive(); if (f && f.size > 8) { f.size -= 2; syncDvfToolbar(); drawDvFront(); } };
+    document.getElementById("dvfMoveLeft").onclick = () => { const f = getDvfActive(); if (f) { f.x -= 5; drawDvFront(); } };
+    document.getElementById("dvfMoveRight").onclick = () => { const f = getDvfActive(); if (f) { f.x += 5; drawDvFront(); } };
+    document.getElementById("dvfMoveUp").onclick = () => { const f = getDvfActive(); if (f) { f.y -= 5; drawDvFront(); } };
+    document.getElementById("dvfMoveDown").onclick = () => { const f = getDvfActive(); if (f) { f.y += 5; drawDvFront(); } };
+    document.getElementById("dvfBlurRange").oninput = e => { const f = getDvfActive(); if (f) { f.blur = Number(e.target.value); document.getElementById("dvfBlurVal").textContent = f.blur; drawDvFront(); } };
+    document.getElementById("dvSealBlurRange").oninput = e => { document.getElementById("dvSealBlurVal").textContent = e.target.value; drawDvFront(); };
+    document.getElementById("dvSealOpRange").oninput = e => { document.getElementById("dvSealOpVal").textContent = (Number(e.target.value) / 100).toFixed(2); drawDvFront(); };
+    document.getElementById("dvSealSizeRange").oninput = e => { document.getElementById("dvSealSizeVal").textContent = e.target.value; drawDvFront(); };
+
+    // DV Back Toolbar Listeners
+    document.getElementById("dvbActiveSelect").onchange = e => { dvbActiveId = e.target.value; syncDvbToolbar(); };
+    document.getElementById("dvbFontSelect").onchange = e => { const f = getDvbActive(); if (f) { f.font = e.target.value; drawDvBack(); } };
+    document.getElementById("dvbColorInput").oninput = e => { const f = getDvbActive(); if (f) { f.color = e.target.value; drawDvBack(); } };
+    document.getElementById("dvbSizePlus").onclick = () => { const f = getDvbActive(); if (f) { f.size += 2; syncDvbToolbar(); drawDvBack(); } };
+    document.getElementById("dvbSizeMinus").onclick = () => { const f = getDvbActive(); if (f && f.size > 8) { f.size -= 2; syncDvbToolbar(); drawDvBack(); } };
+    document.getElementById("dvbMoveLeft").onclick = () => { const f = getDvbActive(); if (f) { f.x -= 5; drawDvBack(); } };
+    document.getElementById("dvbMoveRight").onclick = () => { const f = getDvbActive(); if (f) { f.x += 5; drawDvBack(); } };
+    document.getElementById("dvbMoveUp").onclick = () => { const f = getDvbActive(); if (f) { f.y -= 5; drawDvBack(); } };
+    document.getElementById("dvbMoveDown").onclick = () => { const f = getDvbActive(); if (f) { f.y += 5; drawDvBack(); } };
+    document.getElementById("dvbBlurRange").oninput = e => { const f = getDvbActive(); if (f) { f.blur = Number(e.target.value); document.getElementById("dvbBlurVal").textContent = f.blur; drawDvBack(); } };
+
+    document.getElementById("dvShowFrontBtn").onclick = () => { document.getElementById("dvFrontWrap").style.display = "block"; document.getElementById("dvBackWrap").style.display = "none"; document.getElementById("dvShowFrontBtn").className = "btn-primary"; document.getElementById("dvShowBackBtn").className = "btn-gray"; drawDvFront(); };
+    document.getElementById("dvShowBackBtn").onclick = () => { document.getElementById("dvFrontWrap").style.display = "none"; document.getElementById("dvBackWrap").style.display = "block"; document.getElementById("dvShowBackBtn").className = "btn-primary"; document.getElementById("dvShowFrontBtn").className = "btn-gray"; drawDvBack(); };
     document.getElementById("dvFrontBgUpload").onchange = e => loadImage(e.target.files[0], img => { dvFrontBg = img; drawDvFront(); });
     document.getElementById("dvBackBgUpload").onchange = e => loadImage(e.target.files[0], img => { dvBackBg = img; drawDvBack(); });
     document.getElementById("dvPhotoUpload").onchange = e => loadImage(e.target.files[0], img => { dvUserPhoto = img; drawDvFront(); });
+    document.getElementById("dvSealUpload").onchange = e => loadImage(e.target.files[0], img => { dvSealImg = img; drawDvFront(); });
     document.getElementById("dvQrTextInput").oninput = drawDvBack;
     document.getElementById("dvBarTextInput").oninput = drawDvBack;
     document.getElementById("downloadDvFrontBtn").onclick = () => downloadCanvas(dvFrontCanvas, "funny-dv-front.png");
@@ -1067,15 +1211,13 @@
       const fList = document.getElementById("fontListAdmin");
       fList.innerHTML = fonts.map((fn, idx) => `<div class="row-flex"><span>${fn.name}</span><button class="btn-danger" style="padding:2px 6px;" data-delfont="${idx}">x</button></div>`).join("");
       fList.querySelectorAll("[data-delfont]").forEach(btn => btn.onclick = async () => {
-        if (fonts.length > 1) { fonts.splice(Number(btn.dataset.delfont), 1); renderUI(); renderBackUI(); await saveSettingsToFirebase("saveStatus1"); }
+        if (fonts.length > 1) { fonts.splice(Number(btn.dataset.delfont), 1); renderUI(); renderBackUI(); renderDvUI(); await saveSettingsToFirebase("saveStatus1"); }
       });
-
       const rmList = document.getElementById("rmListAdmin");
       rmList.innerHTML = readymadeTemplates.map((t, idx) => `<div class="row-flex"><span>[${t.type.toUpperCase()}] ${t.name}</span><button class="btn-danger" style="padding:2px 6px;" data-delrm="${idx}">x</button></div>`).join("");
       rmList.querySelectorAll("[data-delrm]").forEach(btn => btn.onclick = async () => {
         readymadeTemplates.splice(Number(btn.dataset.delrm), 1); renderReadymadeButtons(); renderAdminLists(); await saveSettingsToFirebase("saveStatus2");
       });
-
       const fdList = document.getElementById("fieldListAdmin");
       fdList.innerHTML = fields.map((f, idx) => `<div class="row-flex"><input type="text" value="${f.label}" data-editlabel="${idx}" style="flex:1; padding:4px;" /><button class="btn-danger" style="padding:4px 8px;" data-delfield="${idx}">ဖျက်</button></div>`).join("");
       fdList.querySelectorAll("[data-editlabel]").forEach(inp => inp.oninput = e => fields[Number(inp.dataset.editlabel)].label = e.target.value);
@@ -1091,34 +1233,25 @@
       if (!n) return alert("Font နာမည်ထည့်ပါ");
       injectFontUrl(u); fonts.push({ name: n, family: fam, url: u });
       document.getElementById("newFontName").value = ""; document.getElementById("newFontFamily").value = ""; document.getElementById("newFontUrl").value = "";
-      renderUI(); renderBackUI();
-      await saveSettingsToFirebase("saveStatus1");
+      renderUI(); renderBackUI(); renderDvUI(); await saveSettingsToFirebase("saveStatus1");
     };
     document.getElementById("addRmBtn").onclick = async () => {
       const t = document.getElementById("newRmType").value, n = document.getElementById("newRmName").value.trim(), u = document.getElementById("newRmUrl").value.trim();
       if (!n || !u) return alert("Readymade နာမည်နှင့် URL ထည့်ပါ");
       readymadeTemplates.push({ type: t, name: n, url: u });
       document.getElementById("newRmName").value = ""; document.getElementById("newRmUrl").value = "";
-      renderReadymadeButtons(); renderAdminLists();
-      await saveSettingsToFirebase("saveStatus2");
+      renderReadymadeButtons(); renderAdminLists(); await saveSettingsToFirebase("saveStatus2");
     };
     document.getElementById("addFieldBtn").onclick = async () => {
       const l = document.getElementById("newFieldLabel").value.trim(), v = document.getElementById("newFieldDefault").value.trim();
       if (!l) return alert("Field အမည်ထည့်ပါ");
       fields.push({ id: "f_" + Date.now(), label: l, value: v, x: 400, y: 200, size: 24, color: "#111111", font: fonts[0].family });
       document.getElementById("newFieldLabel").value = ""; document.getElementById("newFieldDefault").value = "";
-      renderUI(); drawCard();
-      await saveSettingsToFirebase("saveStatus3");
+      renderUI(); drawCard(); await saveSettingsToFirebase("saveStatus3");
     };
     document.getElementById("saveVipPricesBtn").onclick = async () => {
-      vipPrices = {
-        "3DAY":   Number(document.getElementById("price3Day").value)   || 2,
-        "7DAY":   Number(document.getElementById("price7Day").value)   || 5,
-        "1MONTH": Number(document.getElementById("price1Month").value) || 8,
-        "3MONTH": Number(document.getElementById("price3Month").value) || 16
-      };
-      applyVipPricesUI();
-      await saveSettingsToFirebase("saveStatusPrice", true);
+      vipPrices = { "3DAY": Number(document.getElementById("price3Day").value) || 2, "7DAY": Number(document.getElementById("price7Day").value) || 5, "1MONTH": Number(document.getElementById("price1Month").value) || 8, "3MONTH": Number(document.getElementById("price3Month").value) || 16 };
+      applyVipPricesUI(); await saveSettingsToFirebase("saveStatusPrice", true);
     };
     document.getElementById("saveFieldsBtn").onclick = () => saveSettingsToFirebase("saveStatus3", true);
     document.getElementById("saveCloudBtn").onclick = () => saveSettingsToFirebase("", true);
