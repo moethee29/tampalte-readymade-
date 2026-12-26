@@ -1,226 +1,792 @@
 <!DOCTYPE html>
-<html lang="en">
+<html lang="my">
 <head>
   <meta charset="UTF-8" />
-  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <meta name="p:domain_verify" content="" />
-  <title>MY DIGITAL STORE — Freebies, Notion Systems & Digital Printables</title>
-  <script src="https://cdn.tailwindcss.com"></script>
-  <link rel="preconnect" href="https://fonts.googleapis.com" />
-  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=JetBrains+Mono:wght@500;600&family=Plus+Jakarta+Sans:wght@600;700;800&display=swap" rel="stylesheet" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
+  <title>Funny ID Template Maker - GBTK STUDIO</title>
   <style>
-    :root { --brand: #FF500A; }
-    body { font-family: 'DM Sans', system-ui, sans-serif; }
-    h1, h2, h3, .font-display { font-family: 'Plus Jakarta Sans', system-ui, sans-serif; }
-    .font-mono { font-family: 'JetBrains Mono', monospace; }
-    .brand-bg { background-color: var(--brand); }
-    .brand-text { color: var(--brand); }
-    .brand-border { border-color: var(--brand); }
+    * { box-sizing: border-box; font-family: 'Segoe UI', Tahoma, 'Myanmar Text', sans-serif; }
+    body {
+      margin: 0;
+      padding: 12px;
+      background: #fdf2f8;
+      color: #1f2937;
+    }
+    .container {
+      max-width: 960px;
+      margin: 0 auto;
+      background: #fff;
+      padding: 14px;
+      border-radius: 16px;
+      box-shadow: 0 10px 25px rgba(0,0,0,0.08);
+    }
+    .topbar {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 8px;
+      margin-bottom: 10px;
+    }
+    h1 { margin: 0; font-size: 1.25rem; color: #be185d; }
+    .badge-vip {
+      background: linear-gradient(135deg, #f59e0b, #d97706);
+      color: #fff;
+      padding: 4px 10px;
+      border-radius: 999px;
+      font-size: 0.78rem;
+      font-weight: 700;
+      display: none;
+    }
+    .canvas-wrap {
+      text-align: center;
+      background: #f9fafb;
+      padding: 8px;
+      border-radius: 12px;
+      border: 2px dashed #f9a8d4;
+      margin-bottom: 12px;
+      touch-action: none;
+    }
+    canvas {
+      max-width: 100%;
+      height: auto;
+      border-radius: 8px;
+      box-shadow: 0 4px 12px rgba(0,0,0,0.12);
+      cursor: grab;
+    }
+    canvas:active { cursor: grabbing; }
+    .tip {
+      font-size: 0.78rem;
+      color: #6b7280;
+      text-align: center;
+      margin: 4px 0 10px;
+    }
+    .toolbar {
+      background: #fce7f3;
+      border: 1px solid #f9a8d4;
+      padding: 10px;
+      border-radius: 12px;
+      margin-bottom: 12px;
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(150px, 1fr));
+      gap: 8px;
+      align-items: end;
+    }
+    .btn-group {
+      display: flex;
+      gap: 4px;
+      flex-wrap: wrap;
+      align-items: center;
+    }
+    button {
+      padding: 8px 12px;
+      border: none;
+      border-radius: 8px;
+      font-size: 0.85rem;
+      font-weight: 700;
+      cursor: pointer;
+    }
+    .btn-sm { padding: 6px 10px; background: #fff; border: 1px solid #d1d5db; color: #1f2937; }
+    .btn-sm:active { background: #e5e7eb; }
+    .btn-primary { background: #db2777; color: #fff; }
+    .btn-dark { background: #1f2937; color: #fff; }
+    .btn-gold { background: #d97706; color: #fff; }
+    .btn-danger { background: #dc2626; color: #fff; }
+    .btn-gray { background: #e5e7eb; color: #1f2937; }
+    .grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(210px, 1fr));
+      gap: 10px;
+    }
+    .field {
+      display: flex;
+      flex-direction: column;
+      gap: 4px;
+      padding: 6px;
+      border-radius: 8px;
+      border: 1px solid transparent;
+    }
+    .field.active {
+      background: #fdf2f8;
+      border-color: #db2777;
+    }
+    label { font-size: 0.82rem; font-weight: 600; color: #374151; }
+    input[type="text"], input[type="password"], input[type="number"], input[type="file"], select {
+      padding: 8px;
+      border: 1px solid #d1d5db;
+      border-radius: 8px;
+      font-size: 0.9rem;
+      width: 100%;
+    }
+    input[type="color"] { width: 42px; height: 34px; border: none; background: none; cursor: pointer; }
+    .actions {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+      margin-top: 14px;
+      justify-content: center;
+    }
+    .modal-bg {
+      position: fixed;
+      inset: 0;
+      background: rgba(0,0,0,0.6);
+      display: none;
+      align-items: center;
+      justify-content: center;
+      padding: 12px;
+      z-index: 999;
+    }
+    .modal {
+      background: #fff;
+      width: 100%;
+      max-width: 560px;
+      max-height: 90vh;
+      overflow-y: auto;
+      border-radius: 16px;
+      padding: 16px;
+    }
+    .modal h2 { margin-top: 0; font-size: 1.1rem; color: #be185d; }
+    .card-box {
+      background: #f9fafb;
+      border: 1px solid #e5e7eb;
+      border-radius: 10px;
+      padding: 10px;
+      margin-bottom: 10px;
+    }
+    .row-flex { display: flex; gap: 6px; margin-bottom: 6px; align-items: center; flex-wrap: wrap; }
   </style>
 </head>
-<body class="bg-slate-50 text-slate-900 min-h-screen flex flex-col">
-  <header class="bg-white border-b border-slate-200 sticky top-0 z-30">
-    <div class="max-w-6xl mx-auto px-4 sm:px-6 h-16 flex items-center justify-between gap-4">
-      <a href="#" class="flex items-center gap-3 min-w-0">
-        <img id="store-logo" src="https://ik.imagekit.io/wypbjws3i/1797474650778.jpg?updatedAt=1797474812280" alt="MY DIGITAL STORE" onerror="this.style.display='none';document.getElementById('logo-fallback').style.display='flex';" class="w-9 h-9 rounded-lg object-cover border border-slate-200 shrink-0" />
-        <div id="logo-fallback" class="hidden w-9 h-9 rounded-lg brand-bg text-white items-center justify-center font-display font-bold text-sm shrink-0">S</div>
-        <span class="font-display font-bold text-base sm:text-lg tracking-tight truncate">MY DIGITAL STORE</span>
-      </a>
-      <div class="flex items-center gap-3 shrink-0">
-        <button onclick="toggleCurrency()" id="currency-btn" class="px-3 py-1.5 rounded-lg border border-slate-200 text-xs font-semibold text-slate-700 hover:bg-slate-50 transition">
-          USD / MMK
-        </button>
-        <a href="https://t.me/mydigitalstore" target="_blank" rel="noopener noreferrer" class="brand-bg text-white px-4 py-2 rounded-lg text-xs font-semibold hover:opacity-90 transition whitespace-nowrap">
-          Telegram Support
-        </a>
+<body>
+  <div class="container">
+    <div class="topbar">
+      <h1>Funny ID Template Maker</h1>
+      <div style="display:flex; gap:6px; align-items:center;">
+        <span id="vipBadge" class="badge-vip">VIP UNLOCKED</span>
+        <button class="btn-dark" id="openAdminBtn">Admin</button>
       </div>
     </div>
-  </header>
 
-  <main class="max-w-6xl mx-auto w-full px-4 sm:px-6 py-8 sm:py-12 flex-1 space-y-10">
-    <section class="bg-white border border-slate-200 rounded-2xl p-6 sm:p-10 flex flex-col md:flex-row items-start md:items-center justify-between gap-6">
-      <div class="space-y-2 max-w-xl">
-        <p class="text-xs font-medium text-slate-500">1 USD = 5,000 MMK · Instant Digital Delivery</p>
-        <h1 class="font-display text-2xl sm:text-4xl font-extrabold tracking-tight text-slate-900">MY DIGITAL STORE</h1>
-        <p class="text-sm sm:text-base text-slate-600 leading-relaxed">Freebies, Notion Systems & Digital Printables</p>
-      </div>
-      <div class="flex flex-wrap gap-2 text-xs text-slate-600">
-        <span class="px-3 py-1.5 bg-slate-100 rounded-lg font-medium">USDT BEP20</span>
-        <span class="px-3 py-1.5 bg-slate-100 rounded-lg font-medium">BNB</span>
-        <span class="px-3 py-1.5 bg-slate-100 rounded-lg font-medium">KBZ Pay</span>
-        <span class="px-3 py-1.5 bg-slate-100 rounded-lg font-medium">Wave Money</span>
-      </div>
-    </section>
-
-    <section class="space-y-4">
-      <div class="flex items-center justify-between">
-        <h2 class="font-display text-lg font-bold text-slate-900">Featured Digital Products</h2>
-        <span class="text-xs text-slate-500" id="rate-display">1 USD = 5,000 MMK</span>
-      </div>
-      <div id="product-grid" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-5"></div>
-    </section>
-  </main>
-
-  <footer class="border-t border-slate-200 bg-white mt-12">
-    <div class="max-w-6xl mx-auto px-4 sm:px-6 py-6 flex flex-col sm:flex-row items-center justify-between gap-3 text-xs text-slate-500">
-      <span>&copy; 2026 MY DIGITAL STORE</span>
-      <div class="flex items-center gap-4">
-        <a href="mailto:support@mydigitalstore.com" class="hover:text-slate-800">support@mydigitalstore.com</a>
-        <a href="https://t.me/mydigitalstore" target="_blank" rel="noopener noreferrer" class="hover:text-slate-800">Telegram</a>
-      </div>
+    <div class="canvas-wrap">
+      <canvas id="idCanvas" width="900" height="580"></canvas>
+      <p class="tip">Canvas ပေါ်က စာလုံးများကို လက်/မောက်စ်ဖြင့် ဆွဲရွှေ့နိုင်ပါသည်။</p>
     </div>
-  </footer>
 
-  <!-- Checkout Modal -->
-  <div id="checkout-modal" class="hidden fixed inset-0 bg-slate-900/50 backdrop-blur-xs z-50 flex items-center justify-center p-4">
-    <div class="bg-white border border-slate-200 rounded-2xl max-w-md w-full p-6 space-y-4 shadow-xl">
-      <div class="flex items-center justify-between border-b border-slate-100 pb-3">
-        <div>
-          <h3 id="modal-title" class="font-display font-bold text-base text-slate-900">Checkout</h3>
-          <p id="modal-price" class="text-xs text-slate-500 font-mono mt-0.5"></p>
+    <!-- Active Text Style & Position Toolbar -->
+    <div class="toolbar">
+      <div>
+        <label>ရွေးထားသော စာသား (Active Field)</label>
+        <select id="activeFieldSelect"></select>
+      </div>
+      <div>
+        <label>Font Style</label>
+        <select id="fontStyleSelect"></select>
+      </div>
+      <div>
+        <label>Size (+ / -) & Color</label>
+        <div class="btn-group">
+          <button class="btn-sm" id="sizeMinusBtn">-</button>
+          <span id="sizeDisplay" style="min-width:30px; text-align:center; font-weight:700;">26</span>
+          <button class="btn-sm" id="sizePlusBtn">+</button>
+          <input type="color" id="fontColorInput" value="#111111" />
         </div>
-        <button onclick="closeCheckout()" class="w-8 h-8 rounded-lg hover:bg-slate-100 text-slate-500 font-bold">&times;</button>
+      </div>
+      <div>
+        <label>နေရာချိန်ညှိ (Move)</label>
+        <div class="btn-group">
+          <button class="btn-sm" id="moveLeftBtn">◀</button>
+          <button class="btn-sm" id="moveUpBtn">▲</button>
+          <button class="btn-sm" id="moveDownBtn">▼</button>
+          <button class="btn-sm" id="moveRightBtn">▶</button>
+        </div>
+      </div>
+    </div>
+
+    <!-- Uploads -->
+    <div class="grid" style="margin-bottom:10px;">
+      <div class="field">
+        <label>နောက်ခံ Template ပုံ (မရွေးလဲရပါတယ်)</label>
+        <input type="file" id="bgUpload" accept="image/*" />
+      </div>
+      <div class="field">
+        <label>ထည့်မည့်ပုံ (ကြောင်/ခွေး/သူငယ်ချင်းပုံ)</label>
+        <input type="file" id="photoUpload" accept="image/*" />
+      </div>
+    </div>
+
+    <!-- Dynamic Text Fields Container -->
+    <div id="fieldsContainer" class="grid"></div>
+
+    <div class="actions">
+      <button class="btn-primary" id="downloadBtn">PNG ဒေါင်းလုဒ်ဆွဲရန်</button>
+      <button class="btn-gold" id="openPayBtn">VIP Unlock (Watermark ဖြုတ်ရန်)</button>
+      <button class="btn-gray" id="resetBtn">အားလုံးရှင်းမည်</button>
+    </div>
+  </div>
+
+  <!-- Admin Panel Modal -->
+  <div class="modal-bg" id="adminModal">
+    <div class="modal">
+      <div style="display:flex; justify-content:space-between; align-items:center;">
+        <h2>Admin Panel (Firebase)</h2>
+        <button class="btn-gray" id="closeAdminBtn">X</button>
       </div>
 
-      <div class="grid grid-cols-2 gap-2 text-xs font-semibold">
-        <button onclick="selectMethod('usdt')" class="method-btn px-3 py-2 rounded-lg border border-slate-200 hover:border-slate-400">USDT (BEP20)</button>
-        <button onclick="selectMethod('bnb')" class="method-btn px-3 py-2 rounded-lg border border-slate-200 hover:border-slate-400">BNB (BEP20)</button>
-        <button onclick="selectMethod('kbz')" class="method-btn px-3 py-2 rounded-lg border border-slate-200 hover:border-slate-400">KBZ Pay</button>
-        <button onclick="selectMethod('wave')" class="method-btn px-3 py-2 rounded-lg border border-slate-200 hover:border-slate-400">Wave Money</button>
+      <div id="adminLoginView" class="card-box">
+        <p style="font-size:0.9rem; margin:0 0 10px; text-align:center;">
+          Admin အဖြစ်ဝင်ရောက်ရန် Gmail နှင့် Password ရိုက်ထည့်ပါ။
+        </p>
+        <div class="field" style="padding:0; margin-bottom:8px;">
+          <label>Gmail (Email)</label>
+          <input type="text" id="adminEmailInput" placeholder="admin@gmail.com" />
+        </div>
+        <div class="field" style="padding:0; margin-bottom:10px;">
+          <label>Password</label>
+          <input type="password" id="adminPasswordInput" placeholder="Password" />
+        </div>
+        <button class="btn-primary" id="emailLoginBtn" style="width:100%;">Login ဝင်မည်</button>
       </div>
 
-      <div id="method-details" class="bg-slate-50 border border-slate-200 rounded-xl p-4 text-xs space-y-2"></div>
+      <div id="adminDashboardView" style="display:none;">
+        <div class="card-box" style="display:flex; justify-content:space-between; align-items:center;">
+          <span id="adminUserEmail" style="font-size:0.82rem; font-weight:700;"></span>
+          <button class="btn-danger" id="logoutBtn" style="padding:5px 10px;">Logout</button>
+        </div>
 
-      <div class="flex gap-2 pt-1">
-        <a id="external-nowpay" href="" target="_blank" rel="noopener noreferrer" class="flex-1 text-center py-2 rounded-lg border border-slate-200 text-xs font-semibold hover:bg-slate-50">NOWPayments</a>
-        <a id="external-rocketr" href="" target="_blank" rel="noopener noreferrer" class="flex-1 text-center py-2 rounded-lg border border-slate-200 text-xs font-semibold hover:bg-slate-50">Rocketr</a>
+        <!-- Custom Font Manager -->
+        <div class="card-box">
+          <h3 style="margin:0 0 8px; font-size:0.95rem;">1. Font အသစ်ထည့်ရန်</h3>
+          <div class="row-flex">
+            <input type="text" id="newFontName" placeholder="Font နာမည် (ဥပမာ: Padauk)" style="flex:1;" />
+            <input type="text" id="newFontFamily" placeholder="CSS Family (ဥပမာ: 'Padauk', sans-serif)" style="flex:1;" />
+          </div>
+          <input type="text" id="newFontUrl" placeholder="Google Font CSS URL (optional)" style="margin-bottom:6px;" />
+          <button class="btn-primary" id="addFontBtn">Font ထည့်မည်</button>
+          <div id="fontListAdmin" style="margin-top:8px; font-size:0.8rem;"></div>
+        </div>
+
+        <!-- Dynamic Fields Manager -->
+        <div class="card-box">
+          <h3 style="margin:0 0 8px; font-size:0.95rem;">2. Text Field အရေအတွက် & နာမည် Edit</h3>
+          <div class="row-flex">
+            <input type="text" id="newFieldLabel" placeholder="Field အမည်သစ် (ဥပမာ: ဆုတောင်းစာ)" style="flex:2;" />
+            <input type="text" id="newFieldDefault" placeholder="Default စာသား" style="flex:2;" />
+            <button class="btn-primary" id="addFieldBtn">+ ထည့်</button>
+          </div>
+          <div id="fieldListAdmin" style="margin-top:8px; font-size:0.82rem;"></div>
+        </div>
+
+        <!-- VIP Link Generator -->
+        <div class="card-box">
+          <h3 style="margin:0 0 8px; font-size:0.95rem;">3. VIP Unlock Link ထုတ်ရန်</h3>
+          <div class="row-flex">
+            <label style="font-size:0.8rem;">သက်တမ်း (နာရီ):</label>
+            <input type="number" id="vipHours" value="24" style="width:90px;" />
+            <button class="btn-gold" id="genVipBtn">Generate VIP Link</button>
+          </div>
+          <input type="text" id="vipLinkOutput" readonly placeholder="VIP Link ဒီနေရာမှာ ပေါ်ပါမယ်..." style="margin-top:6px;" />
+          <button class="btn-sm" id="copyVipBtn" style="margin-top:6px;">Copy Link</button>
+        </div>
+
+        <!-- Save Settings -->
+        <button class="btn-dark" id="saveCloudBtn" style="width:100%;">Firebase သို့ Settings သိမ်းမည်</button>
       </div>
     </div>
   </div>
 
-  <script>
-    const STORE_CONFIG = {
-      name: "MY DIGITAL STORE",
-      rateNote: "1 USD = 5,000 MMK",
-      firebase: {
-        apiKey: "AIzaSyBFSOzRe4c6Hd57z2VYou-IMfPQ7DiHNpg",
-        authDomain: "sarpay-f4547.firebaseapp.com",
-        projectId: "sarpay-f4547",
-        storageBucket: "sarpay-f4547.firebasestorage.app",
-        messagingSenderId: "405355268245",
-        appId: "1:405355268245:web:d16104e32a0883fdd0f39c"
-      },
-      payments: {
-        usdtBep20: "0xcbc52E185cA430A9Fee9fD983E4Ca78A6cdED0B0",
-        bnb: "0xcbc52E185cA430A9Fee9fD983E4Ca78A6cdED0B0",
-        kbz: { name: "U Kyaw", phone: "09250534099", qr: "" },
-        wave: { name: "U Kyaw", phone: "09250534099", qr: "" }
-      },
-      autoPay: {
-        enabled: true,
-        mode: "manual_admin",
-        bscScanKey: "",
-        decimalOffsetMin: parseFloat("0.001") || 0.001,
-        timeoutMinutes: parseInt("15", 10) || 15
-      }
+  <!-- Payment / VIP Modal -->
+  <div class="modal-bg" id="payModal">
+    <div class="modal">
+      <div style="display:flex; justify-content:space-between; align-items:center;">
+        <h2>VIP Unlock (Watermark ဖြုတ်ရန်)</h2>
+        <button class="btn-gray" id="closePayBtn">X</button>
+      </div>
+      <div class="card-box">
+        <p style="font-size:0.88rem; margin-top:0;">
+          VIP Unlock လုပ်ပြီးပါက Watermark မပါဘဲ HD PNG အဖြစ် အကန့်အသတ်မရှိ ဒေါင်းလုဒ်ဆွဲနိုင်ပါမည်။
+        </p>
+        <p style="font-size:0.85rem;"><b>KBZ Pay / Wave Money:</b> ငွေလွှဲပြီး Admin ဆီ Screenshot ပို့၍ VIP Link ရယူနိုင်ပါသည်။</p>
+        <p style="font-size:0.85rem;"><b>Crypto (USDT BEP20 / BNB):</b> Admin ထံမှ တိုက်ရိုက် ဝယ်ယူနိုင်ပါသည်။</p>
+        <button class="btn-primary" id="downloadFreeBtn" style="width:100%; margin-top:6px;">Watermark ဖြင့် အခမဲ့ ဒေါင်းလုဒ်ဆွဲမည်</button>
+      </div>
+    </div>
+  </div>
+
+  <script type="module">
+    import { initializeApp } from "https://www.gstatic.com/firebasejs/10.12.2/firebase-app.js";
+    import { getAuth, signInWithEmailAndPassword, signOut, onAuthStateChanged } from "https://www.gstatic.com/firebasejs/10.12.2/firebase-auth.js";
+    import { getFirestore, doc, getDoc, setDoc } from "https://www.gstatic.com/firebasejs/10.12.2/firebase-firestore.js";
+
+    const firebaseConfig = {
+      apiKey: "AIzaSyBFSOzRe4c6Hd57z2VYou-IMfPQ7DiHNpg",
+      authDomain: "sarpay-f4547.firebaseapp.com",
+      databaseURL: "https://sarpay-f4547-default-rtdb.asia-southeast1.firebasedatabase.app",
+      projectId: "sarpay-f4547",
+      storageBucket: "sarpay-f4547.firebasestorage.app",
+      messagingSenderId: "405355268245",
+      appId: "1:405355268245:web:d16104e32a0883fdd0f39c",
+      measurementId: "G-Y6FMM9FR4H"
     };
 
-    const PRODUCTS = [
-      { id: 1, title: "2026 Productivity Notion OS", category: "Template", priceUsd: 8, desc: "All-in-one planner, habit tracker, and project workspace." },
-      { id: 2, title: "Printable Aesthetic Planners", category: "PDF Bundle", priceUsd: 5, desc: "Minimalist daily, weekly, and monthly printable sheets." },
-      { id: 3, title: "Social Media Brand Kit", category: "Canva Pack", priceUsd: 12, desc: "45 editable templates for Instagram, Pinterest, and promos." }
+    const app = initializeApp(firebaseConfig);
+    const auth = getAuth(app);
+    const db = getFirestore(app);
+
+    // Default Fonts
+    let fonts = [
+      { name: "Myanmar Text", family: "'Myanmar Text', 'Segoe UI', sans-serif", url: "" },
+      { name: "Bold Serif", family: "Georgia, serif", url: "" },
+      { name: "Signature Italic", family: "italic bold Georgia, serif", url: "" },
+      { name: "Monospace", family: "'Courier New', monospace", url: "" }
     ];
 
-    let showMMK = false;
-    let activeProduct = null;
-    const rateMatch = STORE_CONFIG.rateNote.replace(/,/g, "").match(/(\d{3,6})/);
-    const mmkRate = rateMatch ? parseInt(rateMatch[1], 10) : 5000;
+    // Default Fields (Editable by Admin)
+    let fields = [
+      { id: "idNo", label: "အမှတ်", value: "၁၂/မဘသ(နိုင်)၁၁၁၁၁၁", x: 525, y: 120, size: 26, color: "#111111", font: fonts[0].family },
+      { id: "issueDate", label: "ရက်စွဲ", value: "၅.၅.၂၀၂၅", x: 525, y: 170, size: 26, color: "#111111", font: fonts[0].family },
+      { id: "name", label: "အမည်", value: "မနုံးနုံး", x: 525, y: 220, size: 26, color: "#111111", font: fonts[0].family },
+      { id: "fatherName", label: "ဖခင်အမည်", value: "ဦးကြောင်ကြောင်", x: 525, y: 270, size: 26, color: "#111111", font: fonts[0].family },
+      { id: "dob", label: "မွေးသက္ကရာဇ်", value: "၃.၁.၂၀၂၀", x: 525, y: 320, size: 26, color: "#111111", font: fonts[0].family },
+      { id: "race", label: "လူမျိုး/ဘာသာ", value: "ဘာသာမဲ့", x: 525, y: 370, size: 26, color: "#111111", font: fonts[0].family },
+      { id: "height", label: "အရပ်", value: "၄' ၀''", x: 430, y: 424, size: 26, color: "#111111", font: fonts[0].family },
+      { id: "blood", label: "သွေးအုပ်စု", value: "အိုး", x: 772, y: 424, size: 26, color: "#111111", font: fonts[0].family },
+      { id: "mark", label: "ထင်ရှားသည့်အမှတ်အသား", value: "ပေါင်တွင်အပေါင်းအမှတ်သားရှိသည်", x: 345, y: 515, size: 22, color: "#111111", font: fonts[0].family },
+      { id: "signature", label: "ထုတ်ပေးသူလက်မှတ်", value: "Meow~", x: 90, y: 384, size: 28, color: "#111111", font: fonts[2].family },
+      { id: "issuerName", label: "ထုတ်ပေးသူအမည်", value: "ဦးမောင်ကြောင်", x: 140, y: 472, size: 20, color: "#111111", font: fonts[0].family },
+      { id: "issuerTitle", label: "ရာထူး", value: "လဝကမှူး", x: 140, y: 520, size: 20, color: "#111111", font: fonts[0].family }
+    ];
 
-    function formatPrice(usd) {
-      return showMMK ? (usd * mmkRate).toLocaleString() + " MMK" : "$" + usd.toFixed(2) + " USD";
+    let activeFieldId = fields[0].id;
+    let bgImage = null;
+    let userPhoto = null;
+    let isVip = false;
+    let isDragging = false;
+    let dragOffsetX = 0, dragOffsetY = 0;
+
+    const canvas = document.getElementById("idCanvas");
+    const ctx = canvas.getContext("2d");
+
+    async function loadSettings() {
+      try {
+        const snap = await getDoc(doc(db, "funny_id_settings", "config"));
+        if (snap.exists()) {
+          const data = snap.data();
+          if (Array.isArray(data.fonts) && data.fonts.length) {
+            fonts = data.fonts;
+            fonts.forEach(f => injectFontUrl(f.url));
+          }
+          if (Array.isArray(data.fields) && data.fields.length) {
+            fields = data.fields;
+            activeFieldId = fields[0].id;
+          }
+        }
+      } catch (e) { console.log("Using local defaults:", e.message); }
+      renderUI();
+      drawCard();
     }
 
-    function renderProducts() {
-      const grid = document.getElementById("product-grid");
-      grid.innerHTML = PRODUCTS.map(p => `
-        <article class="bg-white border border-slate-200 rounded-xl p-5 flex flex-col justify-between gap-4 hover:border-slate-300 transition">
-          <div>
-            <p class="text-xs text-slate-500">${p.category}</p>
-            <h3 class="font-display font-bold text-base text-slate-900 mt-1">${p.title}</h3>
-            <p class="text-xs text-slate-600 mt-1.5 leading-relaxed">${p.desc}</p>
-          </div>
-          <div class="flex items-center justify-between pt-3 border-t border-slate-100">
-            <span class="font-mono font-semibold text-sm text-slate-900">${formatPrice(p.priceUsd)}</span>
-            <button onclick="openCheckout(${p.id})" class="brand-bg text-white px-3.5 py-1.5 rounded-lg text-xs font-semibold hover:opacity-90 transition">Buy Now</button>
-          </div>
-        </article>
-      `).join("");
+    function injectFontUrl(url) {
+      if (!url) return;
+      if (document.querySelector(`link[href="${url}"]`)) return;
+      const link = document.createElement("link");
+      link.rel = "stylesheet";
+      link.href = url;
+      document.head.appendChild(link);
     }
 
-    function toggleCurrency() {
-      showMMK = !showMMK;
-      document.getElementById("currency-btn").textContent = showMMK ? "Showing MMK" : "USD / MMK";
-      renderProducts();
+    async function checkVipStatus() {
+      const params = new URLSearchParams(window.location.search);
+      const token = params.get("vip");
+      if (!token) return;
+      try {
+        const snap = await getDoc(doc(db, "funny_id_vip", token));
+        if (snap.exists()) {
+          const data = snap.data();
+          if (Date.now() < data.expiresAt) {
+            isVip = true;
+            document.getElementById("vipBadge").style.display = "inline-block";
+            document.getElementById("openPayBtn").style.display = "none";
+            drawCard();
+          }
+        }
+      } catch (e) { console.log("VIP check error:", e.message); }
     }
 
-    function openCheckout(id) {
-      activeProduct = PRODUCTS.find(p => p.id === id);
-      document.getElementById("modal-title").textContent = activeProduct.title;
-      document.getElementById("modal-price").textContent = "$" + activeProduct.priceUsd.toFixed(2) + " USD · " + (activeProduct.priceUsd * mmkRate).toLocaleString() + " MMK";
-      document.getElementById("checkout-modal").classList.remove("hidden");
-      selectMethod("usdt");
+    function getActiveField() {
+      return fields.find(f => f.id === activeFieldId) || fields[0];
     }
 
-    function closeCheckout() {
-      document.getElementById("checkout-modal").classList.add("hidden");
+    function renderUI() {
+      const sel = document.getElementById("activeFieldSelect");
+      sel.innerHTML = "";
+      fields.forEach(f => {
+        const opt = document.createElement("option");
+        opt.value = f.id;
+        opt.textContent = f.label;
+        if (f.id === activeFieldId) opt.selected = true;
+        sel.appendChild(opt);
+      });
+
+      const fsel = document.getElementById("fontStyleSelect");
+      fsel.innerHTML = "";
+      fonts.forEach(fn => {
+        const opt = document.createElement("option");
+        opt.value = fn.family;
+        opt.textContent = fn.name;
+        if (getActiveField()?.font === fn.family) opt.selected = true;
+        fsel.appendChild(opt);
+      });
+
+      const active = getActiveField();
+      if (active) {
+        document.getElementById("sizeDisplay").textContent = active.size;
+        document.getElementById("fontColorInput").value = active.color;
+      }
+
+      const container = document.getElementById("fieldsContainer");
+      container.innerHTML = "";
+      fields.forEach(f => {
+        const div = document.createElement("div");
+        div.className = "field" + (f.id === activeFieldId ? " active" : "");
+        const lbl = document.createElement("label");
+        lbl.textContent = f.label;
+        const inp = document.createElement("input");
+        inp.type = "text";
+        inp.value = f.value;
+        inp.addEventListener("focus", () => { activeFieldId = f.id; syncToolbar(); });
+        inp.addEventListener("input", (e) => { f.value = e.target.value; drawCard(); });
+        div.appendChild(lbl);
+        div.appendChild(inp);
+        container.appendChild(div);
+      });
+
+      renderAdminLists();
     }
 
-    function selectMethod(method) {
-      const box = document.getElementById("method-details");
-      if (!activeProduct) return;
-      if (method === "usdt") {
-        const offset = STORE_CONFIG.autoPay.enabled ? (STORE_CONFIG.autoPay.decimalOffsetMin * 3) : 0;
-        const exact = (activeProduct.priceUsd + offset).toFixed(3);
-        box.innerHTML = `
-          <p class="font-semibold text-slate-800">Send exact USDT (BEP20)</p>
-          <p class="font-mono text-lg font-bold brand-text">${exact} USDT</p>
-          <p class="font-mono break-all bg-white p-2 rounded border border-slate-200">${STORE_CONFIG.payments.usdtBep20 || "Not configured"}</p>
-          <p class="text-slate-500">Mode: ${STORE_CONFIG.autoPay.mode} · Timeout: ${STORE_CONFIG.autoPay.timeoutMinutes} min</p>
-        `;
-      } else if (method === "bnb") {
-        box.innerHTML = `
-          <p class="font-semibold text-slate-800">BNB (BEP20) Wallet</p>
-          <p class="font-mono break-all bg-white p-2 rounded border border-slate-200">${STORE_CONFIG.payments.bnb || "Not configured"}</p>
-        `;
-      } else if (method === "kbz") {
-        const k = STORE_CONFIG.payments.kbz;
-        box.innerHTML = `
-          <p class="font-semibold text-slate-800">KBZ Pay · ${(activeProduct.priceUsd * mmkRate).toLocaleString()} MMK</p>
-          <p>Name: <strong>${k.name || "-"}</strong></p>
-          <p class="font-mono">Phone: <strong>${k.phone || "-"}</strong></p>
-          ${k.qr ? `<img src="${k.qr}" alt="KBZ QR" class="w-28 h-28 object-contain rounded border border-slate-200 bg-white mt-2" />` : ""}
-        `;
-      } else if (method === "wave") {
-        const w = STORE_CONFIG.payments.wave;
-        box.innerHTML = `
-          <p class="font-semibold text-slate-800">Wave Money · ${(activeProduct.priceUsd * mmkRate).toLocaleString()} MMK</p>
-          <p>Name: <strong>${w.name || "-"}</strong></p>
-          <p class="font-mono">Phone: <strong>${w.phone || "-"}</strong></p>
-          ${w.qr ? `<img src="${w.qr}" alt="Wave QR" class="w-28 h-28 object-contain rounded border border-slate-200 bg-white mt-2" />` : ""}
-        `;
+    function syncToolbar() {
+      const f = getActiveField();
+      if (!f) return;
+      document.getElementById("activeFieldSelect").value = f.id;
+      document.getElementById("fontStyleSelect").value = f.font;
+      document.getElementById("sizeDisplay").textContent = f.size;
+      document.getElementById("fontColorInput").value = f.color;
+      document.querySelectorAll("#fieldsContainer .field").forEach((el, idx) => {
+        el.classList.toggle("active", fields[idx]?.id === activeFieldId);
+      });
+    }
+
+    document.getElementById("activeFieldSelect").addEventListener("change", (e) => {
+      activeFieldId = e.target.value;
+      syncToolbar();
+    });
+    document.getElementById("fontStyleSelect").addEventListener("change", (e) => {
+      const f = getActiveField();
+      if (f) { f.font = e.target.value; drawCard(); }
+    });
+    document.getElementById("fontColorInput").addEventListener("input", (e) => {
+      const f = getActiveField();
+      if (f) { f.color = e.target.value; drawCard(); }
+    });
+    document.getElementById("sizePlusBtn").addEventListener("click", () => {
+      const f = getActiveField();
+      if (f) { f.size += 2; syncToolbar(); drawCard(); }
+    });
+    document.getElementById("sizeMinusBtn").addEventListener("click", () => {
+      const f = getActiveField();
+      if (f && f.size > 8) { f.size -= 2; syncToolbar(); drawCard(); }
+    });
+    const nudge = (dx, dy) => {
+      const f = getActiveField();
+      if (f) { f.x += dx; f.y += dy; drawCard(); }
+    };
+    document.getElementById("moveLeftBtn").addEventListener("click", () => nudge(-5, 0));
+    document.getElementById("moveRightBtn").addEventListener("click", () => nudge(5, 0));
+    document.getElementById("moveUpBtn").addEventListener("click", () => nudge(0, -5));
+    document.getElementById("moveDownBtn").addEventListener("click", () => nudge(0, 5));
+
+    function getCanvasPos(e) {
+      const rect = canvas.getBoundingClientRect();
+      const clientX = e.touches ? e.touches[0].clientX : e.clientX;
+      const clientY = e.touches ? e.touches[0].clientY : e.clientY;
+      return {
+        x: (clientX - rect.left) * (canvas.width / rect.width),
+        y: (clientY - rect.top) * (canvas.height / rect.height)
+      };
+    }
+
+    function onDragStart(e) {
+      const pos = getCanvasPos(e);
+      for (let i = fields.length - 1; i >= 0; i--) {
+        const f = fields[i];
+        ctx.font = `bold ${f.size}px ${f.font}`;
+        const w = Math.max(ctx.measureText(f.value || "Text").width, 40);
+        if (pos.x >= f.x - 10 && pos.x <= f.x + w + 10 && pos.y >= f.y - f.size - 8 && pos.y <= f.y + 10) {
+          activeFieldId = f.id;
+          isDragging = true;
+          dragOffsetX = pos.x - f.x;
+          dragOffsetY = pos.y - f.y;
+          syncToolbar();
+          if (e.cancelable) e.preventDefault();
+          break;
+        }
       }
     }
 
-    (function init() {
-      const logo = document.getElementById("store-logo");
-      const fb = document.getElementById("logo-fallback");
-      fb.textContent = (STORE_CONFIG.name || "S").charAt(0).toUpperCase();
-      if (!logo.getAttribute("src")) {
-        logo.style.display = "none";
-        fb.style.display = "flex";
+    function onDragMove(e) {
+      if (!isDragging) return;
+      const f = getActiveField();
+      if (!f) return;
+      const pos = getCanvasPos(e);
+      f.x = Math.round(pos.x - dragOffsetX);
+      f.y = Math.round(pos.y - dragOffsetY);
+      drawCard();
+      if (e.cancelable) e.preventDefault();
+    }
+
+    function onDragEnd() { isDragging = false; }
+
+    canvas.addEventListener("mousedown", onDragStart);
+    window.addEventListener("mousemove", onDragMove);
+    window.addEventListener("mouseup", onDragEnd);
+    canvas.addEventListener("touchstart", onDragStart, { passive: false });
+    window.addEventListener("touchmove", onDragMove, { passive: false });
+    window.addEventListener("touchend", onDragEnd);
+
+    const loadImage = (file, cb) => {
+      if (!file) return;
+      const r = new FileReader();
+      r.onload = ev => { const img = new Image(); img.onload = () => cb(img); img.src = ev.target.result; };
+      r.readAsDataURL(file);
+    };
+    document.getElementById("bgUpload").addEventListener("change", e => loadImage(e.target.files[0], img => { bgImage = img; drawCard(); }));
+    document.getElementById("photoUpload").addEventListener("change", e => loadImage(e.target.files[0], img => { userPhoto = img; drawCard(); }));
+
+    function drawDefaultBackground() {
+      const grad = ctx.createLinearGradient(0, 0, canvas.width, canvas.height);
+      grad.addColorStop(0, "#f4b6d8");
+      grad.addColorStop(0.5, "#e89ec7");
+      grad.addColorStop(1, "#efb1d4");
+      ctx.fillStyle = grad;
+      ctx.fillRect(0, 0, canvas.width, canvas.height);
+
+      ctx.strokeStyle = "rgba(180, 60, 120, 0.14)";
+      ctx.lineWidth = 1.5;
+      for (let y = 0; y < canvas.height + 40; y += 22) {
+        ctx.beginPath();
+        for (let x = 0; x <= canvas.width; x += 20) {
+          const offset = Math.sin((x + y) * 0.03) * 10;
+          if (x === 0) ctx.moveTo(x, y + offset);
+          else ctx.lineTo(x, y + offset);
+        }
+        ctx.stroke();
       }
-      renderProducts();
-    })();
+
+      ctx.fillStyle = "#1f1f1f";
+      ctx.textAlign = "center";
+      ctx.font = 'bold 34px "Myanmar Text", sans-serif';
+      ctx.fillText("နိုင်ငံသားစိစစ်ရေးကတ်ပြား", canvas.width / 2, 62);
+
+      ctx.fillStyle = "#ffffff";
+      ctx.fillRect(68, 88, 218, 224);
+      ctx.strokeStyle = "#9ca3af";
+      ctx.strokeRect(68, 88, 218, 224);
+
+      ctx.fillStyle = "#1f1f1f";
+      ctx.textAlign = "left";
+      ctx.font = 'bold 23px "Myanmar Text", sans-serif';
+      const rows = [
+        { l: "အမှတ်", y: 125 }, { l: "ရက်စွဲ", y: 175 }, { l: "အမည်", y: 225 },
+        { l: "ဖခင်အမည်", y: 275 }, { l: "မွေးသက္ကရာဇ်", y: 325 }, { l: "လူမျိုး/ဘာသာ", y: 375 }
+      ];
+      rows.forEach(r => { ctx.fillText(r.l, 345, r.y); drawDot(520, r.y + 4, 855, r.y + 4); });
+      ctx.fillText("အရပ်", 345, 428); drawDot(420, 432, 635, 432);
+      ctx.fillText("သွေးအုပ်စု", 645, 428); drawDot(765, 432, 855, 432);
+      ctx.fillText("ထင်ရှားသည့်အမှတ်အသား", 345, 480); drawDot(625, 484, 855, 484);
+
+      drawDot(50, 392, 290, 392);
+      ctx.font = 'bold 21px "Myanmar Text", sans-serif';
+      ctx.fillText("ထုတ်ပေးသူလက်မှတ်", 55, 428);
+      ctx.fillText("အမည်", 55, 476); drawDot(135, 480, 290, 480);
+      ctx.fillText("ရာထူး", 55, 524); drawDot(135, 528, 290, 528);
+    }
+
+    function drawDot(x1, y1, x2, y2) {
+      ctx.save(); ctx.setLineDash([5, 5]); ctx.strokeStyle = "#1f1f1f"; ctx.lineWidth = 2;
+      ctx.beginPath(); ctx.moveTo(x1, y1); ctx.lineTo(x2, y2); ctx.stroke(); ctx.restore();
+    }
+
+    function drawPhotoCover(img, x, y, w, h) {
+      const ir = img.width / img.height, br = w / h;
+      let sx, sy, sw, sh;
+      if (ir > br) { sh = img.height; sw = sh * br; sx = (img.width - sw) / 2; sy = 0; }
+      else { sw = img.width; sh = sw / br; sx = 0; sy = (img.height - sh) / 2; }
+      ctx.drawImage(img, sx, sy, sw, sh, x, y, w, h);
+    }
+
+    function drawCard(includeWatermark = true) {
+      ctx.clearRect(0, 0, canvas.width, canvas.height);
+      if (bgImage) ctx.drawImage(bgImage, 0, 0, canvas.width, canvas.height);
+      else drawDefaultBackground();
+
+      if (userPhoto) drawPhotoCover(userPhoto, 68, 88, 218, 224);
+      else if (!bgImage) {
+        ctx.fillStyle = "#9ca3af"; ctx.textAlign = "center"; ctx.font = "18px sans-serif";
+        ctx.fillText("ပုံထည့်ရန်", 177, 200);
+      }
+
+      ctx.textAlign = "left";
+      fields.forEach(f => {
+        ctx.fillStyle = f.color || "#111111";
+        ctx.font = `bold ${f.size || 24}px ${f.font || "'Myanmar Text', sans-serif"}`;
+        ctx.fillText(f.value || "", f.x, f.y);
+      });
+
+      if (includeWatermark && !isVip) {
+        ctx.save();
+        ctx.translate(canvas.width / 2, canvas.height / 2);
+        ctx.rotate(-0.35);
+        ctx.fillStyle = "rgba(0,0,0,0.16)";
+        ctx.textAlign = "center";
+        ctx.font = "bold 48px sans-serif";
+        ctx.fillText("PREVIEW - GBTK STUDIO", 0, 0);
+        ctx.restore();
+      }
+    }
+
+    function downloadImage() {
+      drawCard(!isVip);
+      const link = document.createElement("a");
+      link.download = isVip ? "funny-id-vip.png" : "funny-id-preview.png";
+      link.href = canvas.toDataURL("image/png");
+      link.click();
+    }
+
+    document.getElementById("downloadBtn").addEventListener("click", () => {
+      if (isVip) downloadImage();
+      else document.getElementById("payModal").style.display = "flex";
+    });
+    document.getElementById("downloadFreeBtn").addEventListener("click", () => {
+      document.getElementById("payModal").style.display = "none";
+      downloadImage();
+    });
+    document.getElementById("openPayBtn").addEventListener("click", () => document.getElementById("payModal").style.display = "flex");
+    document.getElementById("closePayBtn").addEventListener("click", () => document.getElementById("payModal").style.display = "none");
+
+    document.getElementById("resetBtn").addEventListener("click", () => {
+      fields.forEach(f => f.value = "");
+      userPhoto = null;
+      document.getElementById("photoUpload").value = "";
+      renderUI(); drawCard();
+    });
+
+    // Admin Modal & Firebase Email/Password Login
+    document.getElementById("openAdminBtn").addEventListener("click", () => document.getElementById("adminModal").style.display = "flex");
+    document.getElementById("closeAdminBtn").addEventListener("click", () => document.getElementById("adminModal").style.display = "none");
+
+    onAuthStateChanged(auth, (user) => {
+      if (user) {
+        document.getElementById("adminLoginView").style.display = "none";
+        document.getElementById("adminDashboardView").style.display = "block";
+        document.getElementById("adminUserEmail").textContent = user.email;
+        renderAdminLists();
+      } else {
+        document.getElementById("adminLoginView").style.display = "block";
+        document.getElementById("adminDashboardView").style.display = "none";
+      }
+    });
+
+    document.getElementById("emailLoginBtn").addEventListener("click", async () => {
+      const email = document.getElementById("adminEmailInput").value.trim();
+      const pass = document.getElementById("adminPasswordInput").value;
+      if (!email || !pass) return alert("Gmail နှင့် Password နှစ်ခုလုံး ထည့်ပါ။");
+      try {
+        await signInWithEmailAndPassword(auth, email, pass);
+      } catch (e) {
+        alert("Login Error: " + e.message);
+      }
+    });
+    document.getElementById("logoutBtn").addEventListener("click", () => signOut(auth));
+
+    function renderAdminLists() {
+      const fList = document.getElementById("fontListAdmin");
+      fList.innerHTML = fonts.map((fn, idx) =>
+        `<div class="row-flex"><span>${fn.name}</span><button class="btn-danger" style="padding:2px 6px;" data-delfont="${idx}">x</button></div>`
+      ).join("");
+      fList.querySelectorAll("[data-delfont]").forEach(btn => {
+        btn.onclick = () => {
+          if (fonts.length > 1) { fonts.splice(Number(btn.dataset.delfont), 1); renderUI(); }
+        };
+      });
+
+      const fdList = document.getElementById("fieldListAdmin");
+      fdList.innerHTML = fields.map((f, idx) =>
+        `<div class="row-flex">
+          <input type="text" value="${f.label}" data-editlabel="${idx}" style="flex:1; padding:4px;" />
+          <button class="btn-danger" style="padding:4px 8px;" data-delfield="${idx}">ဖျက်</button>
+        </div>`
+      ).join("");
+      fdList.querySelectorAll("[data-editlabel]").forEach(inp => {
+        inp.oninput = (e) => { fields[Number(inp.dataset.editlabel)].label = e.target.value; };
+      });
+      fdList.querySelectorAll("[data-delfield]").forEach(btn => {
+        btn.onclick = () => {
+          fields.splice(Number(btn.dataset.delfield), 1);
+          if (!fields.find(x => x.id === activeFieldId) && fields[0]) activeFieldId = fields[0].id;
+          renderUI(); drawCard();
+        };
+      });
+    }
+
+    document.getElementById("addFontBtn").addEventListener("click", () => {
+      const name = document.getElementById("newFontName").value.trim();
+      const family = document.getElementById("newFontFamily").value.trim() || `'${name}', sans-serif`;
+      const url = document.getElementById("newFontUrl").value.trim();
+      if (!name) return alert("Font နာမည်ထည့်ပါ");
+      injectFontUrl(url);
+      fonts.push({ name, family, url });
+      document.getElementById("newFontName").value = "";
+      document.getElementById("newFontFamily").value = "";
+      document.getElementById("newFontUrl").value = "";
+      renderUI();
+    });
+
+    document.getElementById("addFieldBtn").addEventListener("click", () => {
+      const label = document.getElementById("newFieldLabel").value.trim();
+      const val = document.getElementById("newFieldDefault").value.trim();
+      if (!label) return alert("Field အမည်ထည့်ပါ");
+      fields.push({ id: "f_" + Date.now(), label, value: val, x: 400, y: 200, size: 24, color: "#111111", font: fonts[0].family });
+      document.getElementById("newFieldLabel").value = "";
+      document.getElementById("newFieldDefault").value = "";
+      renderUI(); drawCard();
+    });
+
+    document.getElementById("saveCloudBtn").addEventListener("click", async () => {
+      try {
+        await setDoc(doc(db, "funny_id_settings", "config"), { fonts, fields, updatedAt: Date.now() });
+        alert("Firebase သို့ အောင်မြင်စွာ သိမ်းဆည်းပြီးပါပြီ။");
+        renderUI(); drawCard();
+      } catch (e) { alert("Save Error: " + e.message); }
+    });
+
+    document.getElementById("genVipBtn").addEventListener("click", async () => {
+      const hours = Number(document.getElementById("vipHours").value) || 24;
+      const token = Math.random().toString(36).slice(2) + Date.now().toString(36);
+      const expiresAt = Date.now() + hours * 3600 * 1000;
+      try {
+        await setDoc(doc(db, "funny_id_vip", token), { expiresAt, createdBy: auth.currentUser?.email || "admin" });
+        const link = `${window.location.origin}${window.location.pathname}?vip=${token}`;
+        document.getElementById("vipLinkOutput").value = link;
+      } catch (e) { alert("VIP Error: " + e.message); }
+    });
+
+    document.getElementById("copyVipBtn").addEventListener("click", () => {
+      const inp = document.getElementById("vipLinkOutput");
+      inp.select();
+      navigator.clipboard.writeText(inp.value);
+      alert("VIP Link ကို Copy ကူးပြီးပါပြီ။");
+    });
+
+    loadSettings();
+    checkVipStatus();
   </script>
 </body>
 </html>
