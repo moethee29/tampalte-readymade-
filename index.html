@@ -1225,7 +1225,7 @@
       dvfctx.clearRect(0, 0, dvFrontCanvas.width, dvFrontCanvas.height);
       if (dvFrontBg) {
         dvfctx.save();
-        drawRoundRect(dvfctx, 0, 0, dvFrontCanvas.width, dvFrontCanvas.height, 60);
+                drawRoundRect(dvfctx, 10, 10, dvFrontCanvas.width - 20, dvFrontCanvas.height - 20, 64);
         dvfctx.clip();
         dvfctx.drawImage(dvFrontBg, 0, 0, dvFrontCanvas.width, dvFrontCanvas.height);
         dvfctx.restore();
