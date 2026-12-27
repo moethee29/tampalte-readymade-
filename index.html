@@ -1245,16 +1245,7 @@
         dvfctx.fillText("ညွှန်ကြားရေးမှူး(ယာဉ်စစ်)", 738, 520);
       }
             if (dvUserPhoto) {
-        // 1. Blue gradient background behind photo
-        dvfctx.save();
-        const pg = dvfctx.createLinearGradient(dvPhotoBox.x, dvPhotoBox.y, dvPhotoBox.x, dvPhotoBox.y + dvPhotoBox.h);
-        pg.addColorStop(0, "#0284c7");
-        pg.addColorStop(0.5, "#0ea5e9");
-        pg.addColorStop(1, "#0369a1");
-        dvfctx.fillStyle = pg;
-        dvfctx.fillRect(dvPhotoBox.x, dvPhotoBox.y, dvPhotoBox.w, dvPhotoBox.h);
-        dvfctx.restore();
-
+  
         // 2. Draw user photo on top
         drawPhotoCover(dvfctx, dvUserPhoto, dvPhotoBox.x, dvPhotoBox.y, dvPhotoBox.w, dvPhotoBox.h);
 
