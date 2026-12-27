@@ -268,7 +268,7 @@
     <div id="dvPage" class="page-section">
       <div class="btn-group" style="justify-content:center; margin-bottom:10px;">
         <button type="button" class="btn-primary" id="dvShowFrontBtn">DV Front</button>
-        <button type="button" class="btn-gray" id="dvShowBackBtn">DV Back (QR & Barcode)</button>
+        <button type="button" class="btn-gray" id="dvShowBackBtn">DV Back (QR & PNG Box)</button>
       </div>
 
       <div id="dvFrontWrap">
@@ -333,7 +333,7 @@
       <div id="dvBackWrap" style="display:none;">
         <div class="canvas-wrap">
           <canvas id="dvBackCanvas" width="900" height="560"></canvas>
-          <p class="tip">DV Back ပေါ်က စာလုံးများကို ဆွဲရွှေ့နိုင်သလို QR & Barcode ကိုပါ ပြင်နိုင်ပါသည်။</p>
+          <p class="tip">DV Back ပေါ်က စာလုံးများနှင့် အောက်ခြေက <b>PNG ပုံ</b> ကို လက်/မောက်စ်ဖြင့် ဆွဲရွှေ့နိုင်ပါသည်။</p>
         </div>
         <div class="readymade-bar">
           <label>Readymade DV Back Templates</label>
@@ -364,7 +364,14 @@
         <div class="toolbar" style="background:#f3f4f6; border-color:#d1d5db;">
           <div><label>Text Blur: <span id="dvbBlurVal">0</span>px</label><input type="range" id="dvbBlurRange" min="0" max="10" step="0.5" value="0" style="width:100%;" /></div>
           <div><label>QR Code စာသား (Edit)</label><input type="text" id="dvQrTextInput" value="TOM|B/00299/24|14/PPN(N)3496210" /></div>
-          <div><label>Barcode ဂဏန်း/စာသား (Edit)</label><input type="text" id="dvBarTextInput" value="Q1-048713-B0029924" /></div>
+          <div><label>Barcode နေရာ PNG Upload</label><input type="file" id="dvBarPngUpload" accept="image/*" /></div>
+        </div>
+        <div class="toolbar" style="background:#eef2ff; border-color:#c7d2fe;">
+          <div><label>PNG X: <span id="dvBarXVal">40</span></label><input type="range" id="dvBarXRange" min="0" max="800" value="40" style="width:100%;" /></div>
+          <div><label>PNG Y: <span id="dvBarYVal">442</span></label><input type="range" id="dvBarYRange" min="0" max="520" value="442" style="width:100%;" /></div>
+          <div><label>PNG Width: <span id="dvBarWVal">690</span></label><input type="range" id="dvBarWRange" min="80" max="850" value="690" style="width:100%;" /></div>
+          <div><label>PNG Height: <span id="dvBarHVal">88</span></label><input type="range" id="dvBarHRange" min="30" max="260" value="88" style="width:100%;" /></div>
+          <div><button type="button" class="btn-primary" id="dvBarResetBtn" style="width:100%;">ကွက်တိပြန်ချိန်မည် (Reset)</button></div>
         </div>
         <div class="grid" style="margin-bottom:10px;">
           <div class="field"><label>DV Back Background ပုံ Upload (Optional)</label><input type="file" id="dvBackBgUpload" accept="image/*" /></div>
@@ -608,9 +615,10 @@
     let dvfActiveId = dvFrontFields[0].id, dvbActiveId = dvBackFields[0].id;
     let bgImage = null, userPhoto = null, backBgImage = null, fingerprintImg = null;
     let mockupCustomBg = null, mockupFrontOverride = null, mockupBackOverride = null;
-    let dvFrontBg = null, dvBackBg = null, dvUserPhoto = null, dvSealImg = null;
+    let dvFrontBg = null, dvBackBg = null, dvUserPhoto = null, dvSealImg = null, dvBarPngImg = null;
     let dvSealPos = { x: 695, y: 215 };
     let dvPhotoBox = { x: 653, y: 146, w: 204, h: 244 };
+    let dvBarBox = { x: 40, y: 442, w: 690, h: 88 };
 
     const canvas = document.getElementById("idCanvas"), ctx = canvas.getContext("2d");
     const backCanvas = document.getElementById("backCanvas"), bctx = backCanvas.getContext("2d");
@@ -834,7 +842,6 @@
     }
     attachDrag(canvas, () => fields, () => activeFieldId, id => activeFieldId = id, syncToolbar, () => drawCard());
     attachDrag(backCanvas, () => backFields, () => backActiveId, id => backActiveId = id, syncBackToolbar, () => drawBackCard());
-    attachDrag(dvBackCanvas, () => dvBackFields, () => dvbActiveId, id => dvbActiveId = id, syncDvbToolbar, () => drawDvBack());
 
     function syncDvPhotoSliders() {
       document.getElementById("dvPhXRange").value = dvPhotoBox.x; document.getElementById("dvPhXVal").textContent = dvPhotoBox.x;
@@ -843,32 +850,28 @@
       document.getElementById("dvPhHRange").value = dvPhotoBox.h; document.getElementById("dvPhHVal").textContent = dvPhotoBox.h;
     }
 
+    function syncDvBarSliders() {
+      document.getElementById("dvBarXRange").value = dvBarBox.x; document.getElementById("dvBarXVal").textContent = dvBarBox.x;
+      document.getElementById("dvBarYRange").value = dvBarBox.y; document.getElementById("dvBarYVal").textContent = dvBarBox.y;
+      document.getElementById("dvBarWRange").value = dvBarBox.w; document.getElementById("dvBarWVal").textContent = dvBarBox.w;
+      document.getElementById("dvBarHRange").value = dvBarBox.h; document.getElementById("dvBarHVal").textContent = dvBarBox.h;
+    }
+
+    // Drag for DV Front (Text + Seal + Photo Box)
     let dvfDragMode = null, dvfOffX = 0, dvfOffY = 0;
     const getDvfPos = e => { const r = dvFrontCanvas.getBoundingClientRect(), cx = e.touches ? e.touches[0].clientX : e.clientX, cy = e.touches ? e.touches[0].clientY : e.clientY; return { x: (cx - r.left) * (dvFrontCanvas.width / r.width), y: (cy - r.top) * (dvFrontCanvas.height / r.height) }; };
     const dvfStart = e => {
       const p = getDvfPos(e);
       const sealSize = Number(document.getElementById("dvSealSizeRange").value) || 120;
-      if (Math.hypot(p.x - dvSealPos.x, p.y - dvSealPos.y) <= sealSize / 2) {
-        dvfDragMode = "seal"; dvfOffX = p.x - dvSealPos.x; dvfOffY = p.y - dvSealPos.y;
-        if (e.cancelable) e.preventDefault(); return;
-      }
+      if (Math.hypot(p.x - dvSealPos.x, p.y - dvSealPos.y) <= sealSize / 2) { dvfDragMode = "seal"; dvfOffX = p.x - dvSealPos.x; dvfOffY = p.y - dvSealPos.y; if (e.cancelable) e.preventDefault(); return; }
       for (let i = dvFrontFields.length - 1; i >= 0; i--) {
-        const f = dvFrontFields[i];
-        dvfctx.font = `bold ${f.size}px ${f.font}`;
-        const w = Math.max(dvfctx.measureText(f.value || "Text").width, 40);
-        if (p.x >= f.x - 10 && p.x <= f.x + w + 10 && p.y >= f.y - f.size - 8 && p.y <= f.y + 10) {
-          dvfActiveId = f.id; dvfDragMode = "text"; dvfOffX = p.x - f.x; dvfOffY = p.y - f.y;
-          syncDvfToolbar(); if (e.cancelable) e.preventDefault(); return;
-        }
+        const f = dvFrontFields[i]; dvfctx.font = `bold ${f.size}px ${f.font}`; const w = Math.max(dvfctx.measureText(f.value || "Text").width, 40);
+        if (p.x >= f.x - 10 && p.x <= f.x + w + 10 && p.y >= f.y - f.size - 8 && p.y <= f.y + 10) { dvfActiveId = f.id; dvfDragMode = "text"; dvfOffX = p.x - f.x; dvfOffY = p.y - f.y; syncDvfToolbar(); if (e.cancelable) e.preventDefault(); return; }
       }
-      if (p.x >= dvPhotoBox.x && p.x <= dvPhotoBox.x + dvPhotoBox.w && p.y >= dvPhotoBox.y && p.y <= dvPhotoBox.y + dvPhotoBox.h) {
-        dvfDragMode = "photo"; dvfOffX = p.x - dvPhotoBox.x; dvfOffY = p.y - dvPhotoBox.y;
-        if (e.cancelable) e.preventDefault();
-      }
+      if (p.x >= dvPhotoBox.x && p.x <= dvPhotoBox.x + dvPhotoBox.w && p.y >= dvPhotoBox.y && p.y <= dvPhotoBox.y + dvPhotoBox.h) { dvfDragMode = "photo"; dvfOffX = p.x - dvPhotoBox.x; dvfOffY = p.y - dvPhotoBox.y; if (e.cancelable) e.preventDefault(); }
     };
     const dvfMove = e => {
-      if (!dvfDragMode) return;
-      const p = getDvfPos(e);
+      if (!dvfDragMode) return; const p = getDvfPos(e);
       if (dvfDragMode === "seal") { dvSealPos.x = Math.round(p.x - dvfOffX); dvSealPos.y = Math.round(p.y - dvfOffY); }
       else if (dvfDragMode === "photo") { dvPhotoBox.x = Math.round(p.x - dvfOffX); dvPhotoBox.y = Math.round(p.y - dvfOffY); syncDvPhotoSliders(); }
       else if (dvfDragMode === "text") { const f = getDvfActive(); if (f) { f.x = Math.round(p.x - dvfOffX); f.y = Math.round(p.y - dvfOffY); } }
@@ -876,6 +879,28 @@
     };
     dvFrontCanvas.addEventListener("mousedown", dvfStart); window.addEventListener("mousemove", dvfMove); window.addEventListener("mouseup", () => dvfDragMode = null);
     dvFrontCanvas.addEventListener("touchstart", dvfStart, { passive: false }); window.addEventListener("touchmove", dvfMove, { passive: false }); window.addEventListener("touchend", () => dvfDragMode = null);
+
+    // Drag for DV Back (Text + Barcode PNG Box)
+    let dvbDragMode = null, dvbOffX = 0, dvbOffY = 0;
+    const getDvbPos = e => { const r = dvBackCanvas.getBoundingClientRect(), cx = e.touches ? e.touches[0].clientX : e.clientX, cy = e.touches ? e.touches[0].clientY : e.clientY; return { x: (cx - r.left) * (dvBackCanvas.width / r.width), y: (cy - r.top) * (dvBackCanvas.height / r.height) }; };
+    const dvbStart = e => {
+      const p = getDvbPos(e);
+      for (let i = dvBackFields.length - 1; i >= 0; i--) {
+        const f = dvBackFields[i]; dvbctx.font = `bold ${f.size}px ${f.font}`; const w = Math.max(dvbctx.measureText(f.value || "Text").width, 40);
+        if (p.x >= f.x - 10 && p.x <= f.x + w + 10 && p.y >= f.y - f.size - 8 && p.y <= f.y + 10) { dvbActiveId = f.id; dvbDragMode = "text"; dvbOffX = p.x - f.x; dvbOffY = p.y - f.y; syncDvbToolbar(); if (e.cancelable) e.preventDefault(); return; }
+      }
+      if (p.x >= dvBarBox.x && p.x <= dvBarBox.x + dvBarBox.w && p.y >= dvBarBox.y && p.y <= dvBarBox.y + dvBarBox.h) {
+        dvbDragMode = "barpng"; dvbOffX = p.x - dvBarBox.x; dvbOffY = p.y - dvBarBox.y; if (e.cancelable) e.preventDefault();
+      }
+    };
+    const dvbMove = e => {
+      if (!dvbDragMode) return; const p = getDvbPos(e);
+      if (dvbDragMode === "barpng") { dvBarBox.x = Math.round(p.x - dvbOffX); dvBarBox.y = Math.round(p.y - dvbOffY); syncDvBarSliders(); }
+      else if (dvbDragMode === "text") { const f = getDvbActive(); if (f) { f.x = Math.round(p.x - dvbOffX); f.y = Math.round(p.y - dvbOffY); } }
+      drawDvBack(); if (e.cancelable) e.preventDefault();
+    };
+    dvBackCanvas.addEventListener("mousedown", dvbStart); window.addEventListener("mousemove", dvbMove); window.addEventListener("mouseup", () => dvbDragMode = null);
+    dvBackCanvas.addEventListener("touchstart", dvbStart, { passive: false }); window.addEventListener("touchmove", dvbMove, { passive: false }); window.addEventListener("touchend", () => dvbDragMode = null);
 
     document.getElementById("activeFieldSelect").onchange = e => { activeFieldId = e.target.value; syncToolbar(); };
     document.getElementById("fontStyleSelect").onchange = e => { const f = getActiveField(); if (f) { f.font = e.target.value; drawCard(); } };
@@ -1089,12 +1114,6 @@
       });
     }
 
-    function drawBarcodeOnCanvas(c, text, x, y, w, h) {
-      const str = String(text || "000000"); c.fillStyle = "#ffffff"; c.fillRect(x, y, w, h); c.fillStyle = "#111111";
-      let seed = 0; for (let i = 0; i < str.length; i++) seed += str.charCodeAt(i) * (i + 1);
-      const bars = Math.max(48, str.length * 4), step = w / bars;
-      for (let i = 0; i < bars; i++) if (((seed * (i + 3) + i * 17) % 11) > 4 || i < 2 || i > bars - 3) c.fillRect(x + i * step, y, Math.max(1, step * 0.72), h);
-    }
     function drawQrOnCanvas(c, text, x, y, size) {
       if (typeof qrcode === "undefined") { c.fillStyle = "#111"; c.fillRect(x, y, size, size); return; }
       const qr = qrcode(0, "M"); qr.addData(String(text || "DV-LICENCE")); qr.make();
@@ -1102,6 +1121,7 @@
       c.fillStyle = "#ffffff"; c.fillRect(x - 4, y - 4, size + 8, size + 8); c.fillStyle = "#111111";
       for (let r = 0; r < count; r++) for (let col = 0; col < count; col++) if (qr.isDark(r, col)) c.fillRect(x + col * cell, y + r * cell, cell + 0.4, cell + 0.4);
     }
+
     function drawDvBack() {
       dvbctx.clearRect(0, 0, dvBackCanvas.width, dvBackCanvas.height);
       if (dvBackBg) dvbctx.drawImage(dvBackBg, 0, 0, dvBackCanvas.width, dvBackCanvas.height);
@@ -1125,7 +1145,21 @@
         else { dvbctx.fillStyle = f.color || "#111111"; dvbctx.textAlign = "left"; dvbctx.font = `bold ${f.size || 22}px ${f.font || "'Myanmar Text', Arial, sans-serif"}`; dvbctx.fillText(f.value || "", f.x, f.y); }
         dvbctx.restore();
       });
-      drawBarcodeOnCanvas(dvbctx, document.getElementById("dvBarTextInput").value, 40, 442, 690, 88);
+
+      // Barcode Area: Soft-faded Bound Box OR Uploaded PNG
+      if (dvBarPngImg) {
+        dvbctx.drawImage(dvBarPngImg, dvBarBox.x, dvBarBox.y, dvBarBox.w, dvBarBox.h);
+      } else {
+        dvbctx.save();
+        dvbctx.fillStyle = "rgba(156, 163, 175, 0.14)";
+        dvbctx.strokeStyle = "rgba(107, 114, 128, 0.35)";
+        dvbctx.lineWidth = 2;
+        dvbctx.setLineDash([8, 6]);
+        dvbctx.fillRect(dvBarBox.x, dvBarBox.y, dvBarBox.w, dvBarBox.h);
+        dvbctx.strokeRect(dvBarBox.x, dvBarBox.y, dvBarBox.w, dvBarBox.h);
+        dvbctx.restore();
+      }
+
       drawQrOnCanvas(dvbctx, document.getElementById("dvQrTextInput").value, 755, 422, 118);
     }
 
@@ -1140,6 +1174,18 @@
       };
     });
     document.getElementById("dvAutoFitPhotoBtn").onclick = () => { dvPhotoBox = { x: 653, y: 146, w: 204, h: 244 }; syncDvPhotoSliders(); drawDvFront(); };
+
+    ["dvBarXRange", "dvBarYRange", "dvBarWRange", "dvBarHRange"].forEach(id => {
+      document.getElementById(id).oninput = e => {
+        const val = Number(e.target.value);
+        if (id === "dvBarXRange") dvBarBox.x = val;
+        if (id === "dvBarYRange") dvBarBox.y = val;
+        if (id === "dvBarWRange") dvBarBox.w = val;
+        if (id === "dvBarHRange") dvBarBox.h = val;
+        syncDvBarSliders(); drawDvBack();
+      };
+    });
+    document.getElementById("dvBarResetBtn").onclick = () => { dvBarBox = { x: 40, y: 442, w: 690, h: 88 }; syncDvBarSliders(); drawDvBack(); };
 
     document.getElementById("dvfActiveSelect").onchange = e => { dvfActiveId = e.target.value; syncDvfToolbar(); };
     document.getElementById("dvfFontSelect").onchange = e => { const f = getDvfActive(); if (f) { f.font = e.target.value; drawDvFront(); } };
@@ -1172,8 +1218,8 @@
     document.getElementById("dvBackBgUpload").onchange = e => loadImage(e.target.files[0], img => { dvBackBg = img; drawDvBack(); });
     document.getElementById("dvPhotoUpload").onchange = e => loadImage(e.target.files[0], img => { dvUserPhoto = img; drawDvFront(); });
     document.getElementById("dvSealUpload").onchange = e => loadImage(e.target.files[0], img => { dvSealImg = img; drawDvFront(); });
+    document.getElementById("dvBarPngUpload").onchange = e => loadImage(e.target.files[0], img => { dvBarPngImg = img; drawDvBack(); });
     document.getElementById("dvQrTextInput").oninput = drawDvBack;
-    document.getElementById("dvBarTextInput").oninput = drawDvBack;
     document.getElementById("downloadDvFrontBtn").onclick = () => downloadCanvas(dvFrontCanvas, "funny-dv-front.png");
     document.getElementById("downloadDvBackBtn").onclick = () => downloadCanvas(dvBackCanvas, "funny-dv-back.png");
 
