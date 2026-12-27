@@ -1227,7 +1227,7 @@
         dvfctx.save();
         drawRoundRect(dvfctx, 0, 0, dvFrontCanvas.width, dvFrontCanvas.height, 28);
         dvfctx.clip();
-        drawPhotoCover(dvfctx, dvFrontBg, 0, 0, dvFrontCanvas.width, dvFrontCanvas.height);
+        dvfctx.drawImage(dvFrontBg, 0, 0, dvFrontCanvas.width, dvFrontCanvas.height);
         dvfctx.restore();
       } else {
         const g = dvfctx.createLinearGradient(0, 0, dvFrontCanvas.width, dvFrontCanvas.height);
@@ -1261,8 +1261,7 @@
           dvfctx.beginPath();
           dvfctx.rect(dvPhotoBox.x, dvPhotoBox.y, dvPhotoBox.w, dvPhotoBox.h);
           dvfctx.clip();
-          drawPhotoCover(dvfctx, dvFrontBg, 0, 0, dvFrontCanvas.width, dvFrontCanvas.height);
-          dvfctx.restore();
+          dvfctx.drawImage(dvFrontBg, 0, 0, dvFrontCanvas.width, dvFrontCanvas.height);          
         }
       }
       const sealBlur = Number(document.getElementById("dvSealBlurRange").value) || 0;
