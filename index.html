@@ -1261,7 +1261,11 @@
           dvfctx.beginPath();
           dvfctx.rect(dvPhotoBox.x, dvPhotoBox.y, dvPhotoBox.w, dvPhotoBox.h);
           dvfctx.clip();
-          dvfctx.drawImage(dvFrontBg, 0, 0, dvFrontCanvas.width, dvFrontCanvas.height);          
+                             dvfctx.drawImage(dvFrontBg, 0, 0, dvFrontCanvas.width, dvFrontCanvas.height);
+          dvfctx.restore();
+        }
+      }
+      
         }
       }
       const sealBlur = Number(document.getElementById("dvSealBlurRange").value) || 0;
