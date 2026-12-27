@@ -1041,9 +1041,9 @@
         mctx.save(); drawRoundRect(mctx, -st.w / 2 - 18, -st.h / 2 - 18, st.w + 36, st.h + 36, 20); mctx.strokeStyle = "rgba(255,255,255,0.85)"; mctx.lineWidth = 3; mctx.stroke(); mctx.restore();
       } else {
         mctx.save(); mctx.shadowColor = `rgba(0,0,0,${op})`; mctx.shadowBlur = blur; mctx.shadowOffsetX = sx; mctx.shadowOffsetY = sy;
-        drawRoundRect(mctx, -st.w / 2, -st.h / 2, st.w, st.h, 14); mctx.fillStyle = "#fff"; mctx.fill(); mctx.restore();
+        mctx.drawImage(src, -st.w / 2, -st.h / 2, st.w, st.h); mctx.restore();
       }
-      mctx.save(); drawRoundRect(mctx, -st.w / 2, -st.h / 2, st.w, st.h, 12); mctx.clip(); mctx.drawImage(src, -st.w / 2, -st.h / 2, st.w, st.h);
+      mctx.save(); drawRoundRect(mctx, -st.w / 2, -st.h / 2, st.w, st.h, 28); mctx.clip(); mctx.drawImage(src, -st.w / 2, -st.h / 2, st.w, st.h);
       if (isPlastic) {
         const g = mctx.createLinearGradient(-st.w / 2, -st.h / 2, st.w / 2, st.h / 2);
         g.addColorStop(0, "rgba(255,255,255,0.38)"); g.addColorStop(0.32, "rgba(255,255,255,0.06)"); g.addColorStop(0.48, "rgba(255,255,255,0.22)"); g.addColorStop(0.65, "rgba(255,255,255,0.0)"); g.addColorStop(1, "rgba(255,255,255,0.18)");
