@@ -338,9 +338,39 @@
           <div><label>Seal Size: <span id="dvSealSizeVal">120</span>px</label><input type="range" id="dvSealSizeRange" min="50" max="240" value="120" style="width:100%;" /></div>
         </div>
         <div class="toolbar" style="background:#eef2ff; border-color:#c7d2fe;">
-          <div><label>Photo X: <span id="dvPhXVal">612</span></label><input type="range" id="dvPhXRange" min="0" max="800" value="612" style="width:100%;" /></div>
-          <div><label>Photo Y: <span id="dvPhYVal">135</span></label><input type="range" id="dvPhYRange" min="0" max="450" value="135" style="width:100%;" /></div>
-          <div><label>Photo Width: <span id="dvPhWVal">248</span></label><input type="range" id="dvPhWRange" min="80" max="400" value="248" style="width:100%;" /></div>
+          <div>
+  <label>Photo X: <span id="dvPhXVal">637</span></label>
+  <div style="display:flex; align-items:center; gap:4px;">
+    <button type="button" onclick="adjustDvPhoto('dvPhXRange', -2)" style="padding:2px 8px;">-</button>
+    <input type="range" id="dvPhXRange" min="0" max="850" value="637" style="flex:1;" />
+    <button type="button" onclick="adjustDvPhoto('dvPhXRange', 2)" style="padding:2px 8px;">+</button>
+  </div>
+</div>
+<div>
+  <label>Photo Y: <span id="dvPhYVal">135</span></label>
+  <div style="display:flex; align-items:center; gap:4px;">
+    <button type="button" onclick="adjustDvPhoto('dvPhYRange', -2)" style="padding:2px 8px;">-</button>
+    <input type="range" id="dvPhYRange" min="0" max="450" value="135" style="flex:1;" />
+    <button type="button" onclick="adjustDvPhoto('dvPhYRange', 2)" style="padding:2px 8px;">+</button>
+  </div>
+</div>
+<div>
+  <label>Photo Width: <span id="dvPhWVal">248</span></label>
+  <div style="display:flex; align-items:center; gap:4px;">
+    <button type="button" onclick="adjustDvPhoto('dvPhWRange', -2)" style="padding:2px 8px;">-</button>
+    <input type="range" id="dvPhWRange" min="80" max="400" value="248" style="flex:1;" />
+    <button type="button" onclick="adjustDvPhoto('dvPhWRange', 2)" style="padding:2px 8px;">+</button>
+  </div>
+</div>
+<div>
+  <label>Photo Height: <span id="dvPhHVal">256</span></label>
+  <div style="display:flex; align-items:center; gap:4px;">
+    <button type="button" onclick="adjustDvPhoto('dvPhHRange', -2)" style="padding:2px 8px;">-</button>
+    <input type="range" id="dvPhHRange" min="80" max="420" value="256" style="flex:1;" />
+    <button type="button" onclick="adjustDvPhoto('dvPhHRange', 2)" style="padding:2px 8px;">+</button>
+  </div>
+</div>
+
           <div><label>Photo Height: <span id="dvPhHVal">256</span></label><input type="range" id="dvPhHRange" min="80" max="420" value="256" style="width:100%;" /></div>
           <div><button type="button" class="btn-primary" id="dvAutoFitPhotoBtn" style="width:100%;">ကွက်တိပြန်ချိန်မည် (Reset Photo)</button></div>
         </div>
@@ -1220,12 +1250,22 @@
 
       c.restore();
     }
-
+function adjustDvPhoto(id, step) {
+  const el = document.getElementById(id);
+  if (!el) return;
+  const min = Number(el.min);
+  const max = Number(el.max);
+  let val = Number(el.value) + step;
+  if (val < min) val = min;
+  if (val > max) val = max;
+  el.value = val;
+  el.dispatchEvent(new Event("input"));
+}
     function drawDvFront() {
       dvfctx.clearRect(0, 0, dvFrontCanvas.width, dvFrontCanvas.height);
       if (dvFrontBg) {
         dvfctx.save();
-              drawRoundRect(dvfctx, 14, 14, dvFrontCanvas.width - 28, dvFrontCanvas.height - 42, 70);
+                drawRoundRect(dvfctx, 14, 14, dvFrontCanvas.width - 28, dvFrontCanvas.height - 42, 70);
         dvfctx.clip();
         dvfctx.drawImage(dvFrontBg, 0, 0, dvFrontCanvas.width, dvFrontCanvas.height);
         dvfctx.restore();
