@@ -1233,7 +1233,8 @@
         dvfctx.fillStyle = "#111111"; dvfctx.textAlign = "center"; dvfctx.font = 'bold 20px "Myanmar Text", sans-serif';
         dvfctx.fillText("ညွှန်ကြားရေးမှူး(ယာဉ်စစ်)", 738, 520);
       }
-      if (dvUserPhoto) {
+            if (dvUserPhoto) {
+        // 1. Blue gradient background behind photo
         dvfctx.save();
         const pg = dvfctx.createLinearGradient(dvPhotoBox.x, dvPhotoBox.y, dvPhotoBox.x, dvPhotoBox.y + dvPhotoBox.h);
         pg.addColorStop(0, "#0284c7");
@@ -1243,10 +1244,24 @@
         dvfctx.fillRect(dvPhotoBox.x, dvPhotoBox.y, dvPhotoBox.w, dvPhotoBox.h);
         dvfctx.restore();
 
+        // 2. Draw user photo on top
         drawPhotoCover(dvfctx, dvUserPhoto, dvPhotoBox.x, dvPhotoBox.y, dvPhotoBox.w, dvPhotoBox.h);
-        drawPhotoOverlay(dvfctx, dvPhotoBox);
-      }
 
+        // 3. Draw MYANMAR / ROAD TRANSPORT / Name / NRC overlay
+        drawPhotoOverlay(dvfctx, dvPhotoBox);
+
+        // 4. Blend original card's diagonal circular logo seamlessly over the photo
+        if (dvFrontBg) {
+          dvfctx.save();
+          dvfctx.globalCompositeOperation = "screen";
+          dvfctx.globalAlpha = 0.25;
+          dvfctx.beginPath();
+          dvfctx.rect(dvPhotoBox.x, dvPhotoBox.y, dvPhotoBox.w, dvPhotoBox.h);
+          dvfctx.clip();
+          drawPhotoCover(dvfctx, dvFrontBg, 0, 0, dvFrontCanvas.width, dvFrontCanvas.height);
+          dvfctx.restore();
+        }
+      }
       const sealBlur = Number(document.getElementById("dvSealBlurRange").value) || 0;
       const sealOp = (Number(document.getElementById("dvSealOpRange").value) || 75) / 100;
       const sealSize = Number(document.getElementById("dvSealSizeRange").value) || 120;
