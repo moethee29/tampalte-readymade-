@@ -1264,8 +1264,10 @@
         // 4. Blend original card's diagonal circular logo seamlessly over the photo
         if (dvFrontBg) {
           dvfctx.save();
-          dvfctx.globalCompositeOperation = "screen";
-          dvfctx.globalAlpha = 0.25;
+                    dvfctx.globalCompositeOperation = "lighter";
+          dvfctx.globalAlpha = 0.35;
+          dvfctx.filter = "grayscale(100%) contrast(220%) brightness(85%)";
+
           dvfctx.beginPath();
           dvfctx.rect(dvPhotoBox.x, dvPhotoBox.y, dvPhotoBox.w, dvPhotoBox.h);
           dvfctx.clip();
