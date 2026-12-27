@@ -21,6 +21,12 @@
       background: linear-gradient(135deg, #f59e0b, #d97706); color: #fff;
       padding: 4px 10px; border-radius: 999px; font-size: 0.78rem; font-weight: 700; display: none;
     }
+    .btn-guide {
+      background: #0088cc; color: #fff; text-decoration: none;
+      padding: 8px 12px; border-radius: 8px; font-size: 0.85rem; font-weight: 700;
+      display: inline-flex; align-items: center; gap: 5px; border: none; cursor: pointer;
+    }
+    .btn-guide:hover { background: #0077b5; }
     .nav-tabs {
       display: flex; gap: 6px; flex-wrap: wrap; margin-bottom: 12px;
       border-bottom: 2px solid #fce7f3; padding-bottom: 8px;
@@ -94,6 +100,12 @@
       <h1>Funny ID Template Maker</h1>
       <div style="display:flex; gap:6px; align-items:center; flex-wrap:wrap;">
         <span id="vipBadge" class="badge-vip">VIP UNLOCKED</span>
+        <a id="guideTelegramBtn" class="btn-guide" href="https://t.me/+SulmkBUKP-5mZTZl" target="_blank" rel="noopener noreferrer">
+          <svg width="16" height="16" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
+            <path d="M12 0C5.373 0 0 5.373 0 12s5.373 12 12 12 12-5.373 12-12S18.627 0 12 0zm5.894 8.221l-1.97 9.28c-.145.658-.537.818-1.084.508l-3-2.21-1.446 1.394c-.16.16-.295.295-.605.295l.213-3.053 5.56-5.023c.242-.213-.054-.333-.373-.12l-6.871 4.326-2.962-.924c-.643-.204-.657-.643.136-.953l11.57-4.461c.537-.194 1.006.131.832.941z"/>
+          </svg>
+          Guide
+        </a>
         <button class="btn-vip-feature" id="newFeatureBtn">New Feature (VIP)</button>
         <button class="btn-dark" id="openAdminBtn">Admin</button>
       </div>
@@ -245,6 +257,7 @@
         <div class="field">
           <label>Background Design ရွေးပါ</label>
           <select id="mockupBgSelect">
+            <option value="vercelMockup" selected>Vercel Mockup (Default)</option>
             <option value="whitePaper">White Paper Sheet (စာရွက်ဖြူပေါ်တင်ထားပုံ)</option>
             <option value="linedPaper">A4 Lined Notebook Paper (မျဉ်းကြောင်းပါစာရွက်)</option>
             <option value="woodDesk">Warm Wooden Desk (သစ်သားစားပွဲ)</option>
@@ -313,12 +326,10 @@
           <div><label>Seal Size: <span id="dvSealSizeVal">120</span>px</label><input type="range" id="dvSealSizeRange" min="50" max="240" value="120" style="width:100%;" /></div>
         </div>
         <div class="toolbar" style="background:#eef2ff; border-color:#c7d2fe;">
-                   <div><label>Photo X: <span id="dvPhXVal">617</span></label><input type="range" id="dvPhXRange" min="0" max="800" value="617" style="width:100%;" /></div>
+          <div><label>Photo X: <span id="dvPhXVal">617</span></label><input type="range" id="dvPhXRange" min="0" max="800" value="617" style="width:100%;" /></div>
           <div><label>Photo Y: <span id="dvPhYVal">146</span></label><input type="range" id="dvPhYRange" min="0" max="450" value="146" style="width:100%;" /></div>
           <div><label>Photo Width: <span id="dvPhWVal">204</span></label><input type="range" id="dvPhWRange" min="80" max="400" value="204" style="width:100%;" /></div>
           <div><label>Photo Height: <span id="dvPhHVal">244</span></label><input type="range" id="dvPhHRange" min="80" max="420" value="244" style="width:100%;" /></div>
-
-
           <div><button type="button" class="btn-primary" id="dvAutoFitPhotoBtn" style="width:100%;">ကွက်တိပြန်ချိန်မည် (Reset Photo)</button></div>
         </div>
         <div class="grid" style="margin-bottom:10px;">
@@ -455,6 +466,11 @@
           <input type="text" id="adminTelegramInput" value="https://t.me/Tharlin29" placeholder="https://t.me/..." />
         </div>
         <div class="card-box">
+          <h3 style="margin:0 0 8px; font-size:0.95rem;">5.1 Guide Telegram Group Link <span id="saveStatusGuide" class="save-status"></span></h3>
+          <input type="text" id="adminGuideGroupInput" value="https://t.me/+SulmkBUKP-5mZTZl" placeholder="https://t.me/+..." />
+          <button type="button" class="btn-primary" id="saveGuideLinkBtn" style="width:100%; margin-top:6px;">Guide Group Link သိမ်းမည်</button>
+        </div>
+        <div class="card-box">
           <h3 style="margin:0 0 8px; font-size:0.95rem;">6. VIP Plans ဈေးနှုန်း ပြင်ရန် (USD) <span id="saveStatusPrice" class="save-status"></span></h3>
           <div class="grid" style="grid-template-columns: repeat(2, 1fr); gap:6px;">
             <div class="field" style="padding:0;"><label>3 DAY ($)</label><input type="number" step="0.1" id="price3Day" value="2" /></div>
@@ -538,6 +554,10 @@
 
     let isVip = false, isAdmin = false;
     let telegramUrl = "https://t.me/Tharlin29";
+    let guideGroupUrl = "https://t.me/+SulmkBUKP-5mZTZl";
+    const VERCEL_MOCKUP_BG_URL = "https://ik.imagekit.io/wypbjws3i/1798350266002.jpg";
+    let vercelMockupBgImg = null;
+
     let selectedPlanId = "3DAY", selectedPlanUsd = 2;
     let vipPrices = { "3DAY": 2, "7DAY": 5, "1MONTH": 8, "3MONTH": 16 };
 
@@ -619,7 +639,7 @@
     let mockupCustomBg = null, mockupFrontOverride = null, mockupBackOverride = null;
     let dvFrontBg = null, dvBackBg = null, dvUserPhoto = null, dvSealImg = null, dvBarPngImg = null;
     let dvSealPos = { x: 695, y: 215 };
-        let dvPhotoBox = { x: 612, y: 135, w: 248, h: 256 };
+    let dvPhotoBox = { x: 612, y: 135, w: 248, h: 256 };
     let dvBarBox = { x: 40, y: 442, w: 690, h: 88 };
 
     const canvas = document.getElementById("idCanvas"), ctx = canvas.getContext("2d");
@@ -627,6 +647,13 @@
     const mockupCanvas = document.getElementById("mockupCanvas"), mctx = mockupCanvas.getContext("2d");
     const dvFrontCanvas = document.getElementById("dvFrontCanvas"), dvfctx = dvFrontCanvas.getContext("2d");
     const dvBackCanvas = document.getElementById("dvBackCanvas"), dvbctx = dvBackCanvas.getContext("2d");
+
+    function loadVercelMockupBg() {
+      const img = new Image();
+      img.crossOrigin = "anonymous";
+      img.onload = () => { vercelMockupBgImg = img; drawMockup(); };
+      img.src = VERCEL_MOCKUP_BG_URL;
+    }
 
     function applyVipPricesUI() {
       document.querySelectorAll("#vipPlansGrid [data-plan]").forEach(btn => {
@@ -640,10 +667,13 @@
 
     async function saveSettingsToFirebase(statusElId = "", showAlert = false) {
       telegramUrl = (document.getElementById("adminTelegramInput")?.value || "").trim() || "https://t.me/Tharlin29";
+      guideGroupUrl = (document.getElementById("adminGuideGroupInput")?.value || "").trim() || "https://t.me/+SulmkBUKP-5mZTZl";
       const sEl = statusElId ? document.getElementById(statusElId) : null;
       if (sEl) sEl.textContent = "Saving...";
       try {
-        await setDoc(doc(db, "funny_id_settings", "config"), { fonts, fields, readymadeTemplates, telegramUrl, vipPrices, updatedAt: Date.now() });
+        await setDoc(doc(db, "funny_id_settings", "config"), {
+          fonts, fields, readymadeTemplates, telegramUrl, guideGroupUrl, vipPrices, updatedAt: Date.now()
+        });
         applyTelegramLink(); applyVipPricesUI();
         if (sEl) { sEl.textContent = "✓ Saved!"; setTimeout(() => { if (sEl.textContent === "✓ Saved!") sEl.textContent = ""; }, 2500); }
         if (showAlert) alert("Firebase သို့ အောင်မြင်စွာ သိမ်းဆည်းပြီးပါပြီ။");
@@ -653,6 +683,8 @@
     function applyTelegramLink() {
       const a = document.getElementById("telegramServiceLink"); if (a) a.href = telegramUrl || "https://t.me/Tharlin29";
       const inp = document.getElementById("adminTelegramInput"); if (inp) inp.value = telegramUrl || "https://t.me/Tharlin29";
+      const gBtn = document.getElementById("guideTelegramBtn"); if (gBtn) gBtn.href = guideGroupUrl || "https://t.me/+SulmkBUKP-5mZTZl";
+      const gInp = document.getElementById("adminGuideGroupInput"); if (gInp) gInp.value = guideGroupUrl || "https://t.me/+SulmkBUKP-5mZTZl";
     }
 
     function loadImageUrl(url, cb) {
@@ -719,6 +751,7 @@
           if (Array.isArray(data.fields) && data.fields.length) { fields = data.fields; activeFieldId = fields[0].id; }
           if (Array.isArray(data.readymadeTemplates) && data.readymadeTemplates.length) readymadeTemplates = data.readymadeTemplates;
           if (data.telegramUrl) telegramUrl = data.telegramUrl;
+          if (data.guideGroupUrl) guideGroupUrl = data.guideGroupUrl;
           if (data.vipPrices) vipPrices = { ...vipPrices, ...data.vipPrices };
         }
       } catch (e) { console.log("Defaults:", e.message); }
@@ -859,7 +892,6 @@
       document.getElementById("dvBarHRange").value = dvBarBox.h; document.getElementById("dvBarHVal").textContent = dvBarBox.h;
     }
 
-    // Drag for DV Front (Text + Seal + Photo Box)
     let dvfDragMode = null, dvfOffX = 0, dvfOffY = 0;
     const getDvfPos = e => { const r = dvFrontCanvas.getBoundingClientRect(), cx = e.touches ? e.touches[0].clientX : e.clientX, cy = e.touches ? e.touches[0].clientY : e.clientY; return { x: (cx - r.left) * (dvFrontCanvas.width / r.width), y: (cy - r.top) * (dvFrontCanvas.height / r.height) }; };
     const dvfStart = e => {
@@ -882,7 +914,6 @@
     dvFrontCanvas.addEventListener("mousedown", dvfStart); window.addEventListener("mousemove", dvfMove); window.addEventListener("mouseup", () => dvfDragMode = null);
     dvFrontCanvas.addEventListener("touchstart", dvfStart, { passive: false }); window.addEventListener("touchmove", dvfMove, { passive: false }); window.addEventListener("touchend", () => dvfDragMode = null);
 
-    // Drag for DV Back (Text + Barcode PNG Box)
     let dvbDragMode = null, dvbOffX = 0, dvbOffY = 0;
     const getDvbPos = e => { const r = dvBackCanvas.getBoundingClientRect(), cx = e.touches ? e.touches[0].clientX : e.clientX, cy = e.touches ? e.touches[0].clientY : e.clientY; return { x: (cx - r.left) * (dvBackCanvas.width / r.width), y: (cy - r.top) * (dvBackCanvas.height / r.height) }; };
     const dvbStart = e => {
@@ -955,7 +986,13 @@
     function syncMockupControls() { const c = mkState[document.getElementById("mockupTargetSelect").value]; document.getElementById("mkSizeDisplay").textContent = Math.round((c.w / 450) * 100) + "%"; document.getElementById("mkRotateRange").value = c.rot; document.getElementById("mkRotVal").textContent = c.rot + "°"; }
     function drawRoundRect(c, x, y, w, h, r) { c.beginPath(); c.moveTo(x + r, y); c.arcTo(x + w, y, x + w, y + h, r); c.arcTo(x + w, y + h, x, y + h, r); c.arcTo(x, y + h, x, y, r); c.arcTo(x, y, x + w, y, r); c.closePath(); }
     function drawMockupBg(style) {
-      const w = mockupCanvas.width, h = mockupCanvas.height; if (mockupCustomBg) { drawPhotoCover(mctx, mockupCustomBg, 0, 0, w, h); return; }
+      const w = mockupCanvas.width, h = mockupCanvas.height;
+      if (mockupCustomBg) { drawPhotoCover(mctx, mockupCustomBg, 0, 0, w, h); return; }
+      if (style === "vercelMockup") {
+        if (vercelMockupBgImg) { drawPhotoCover(mctx, vercelMockupBgImg, 0, 0, w, h); }
+        else { const g = mctx.createLinearGradient(0, 0, w, h); g.addColorStop(0, "#111827"); g.addColorStop(1, "#374151"); mctx.fillStyle = g; mctx.fillRect(0, 0, w, h); }
+        return;
+      }
       if (style === "whitePaper") { mctx.fillStyle = "#e5e7eb"; mctx.fillRect(0, 0, w, h); mctx.save(); mctx.shadowColor = "rgba(0,0,0,0.18)"; mctx.shadowBlur = 24; mctx.shadowOffsetY = 10; mctx.fillStyle = "#fff"; mctx.fillRect(90, 60, w - 180, h - 120); mctx.restore(); }
       else if (style === "linedPaper") { mctx.fillStyle = "#fdfbf7"; mctx.fillRect(0, 0, w, h); mctx.strokeStyle = "#bfdbfe"; mctx.lineWidth = 2; for (let y = 70; y < h; y += 38) { mctx.beginPath(); mctx.moveTo(0, y); mctx.lineTo(w, y); mctx.stroke(); } mctx.strokeStyle = "#fca5a5"; mctx.beginPath(); mctx.moveTo(110, 0); mctx.lineTo(110, h); mctx.stroke(); }
       else if (style === "woodDesk") { const g = mctx.createLinearGradient(0, 0, 0, h); g.addColorStop(0, "#b07d56"); g.addColorStop(1, "#8c5b37"); mctx.fillStyle = g; mctx.fillRect(0, 0, w, h); mctx.strokeStyle = "rgba(60,30,10,0.15)"; mctx.lineWidth = 3; for (let y = 0; y < h; y += 32) { mctx.beginPath(); mctx.moveTo(0, y); mctx.lineTo(w, y); mctx.stroke(); } }
@@ -1087,7 +1124,7 @@
 
     function drawDvFront() {
       dvfctx.clearRect(0, 0, dvFrontCanvas.width, dvFrontCanvas.height);
-            if (dvFrontBg) {
+      if (dvFrontBg) {
         dvfctx.save();
         drawRoundRect(dvfctx, 0, 0, dvFrontCanvas.width, dvFrontCanvas.height, 28);
         dvfctx.clip();
@@ -1153,7 +1190,6 @@
         dvbctx.restore();
       });
 
-      // Barcode Area: Soft-faded Bound Box OR Uploaded PNG
       if (dvBarPngImg) {
         dvbctx.drawImage(dvBarPngImg, dvBarBox.x, dvBarBox.y, dvBarBox.w, dvBarBox.h);
       } else {
@@ -1166,7 +1202,6 @@
         dvbctx.strokeRect(dvBarBox.x, dvBarBox.y, dvBarBox.w, dvBarBox.h);
         dvbctx.restore();
       }
-
       drawQrOnCanvas(dvbctx, document.getElementById("dvQrTextInput").value, 755, 422, 118);
     }
 
@@ -1326,6 +1361,7 @@
       document.getElementById("newFieldLabel").value = ""; document.getElementById("newFieldDefault").value = "";
       renderUI(); drawCard(); await saveSettingsToFirebase("saveStatus3");
     };
+    document.getElementById("saveGuideLinkBtn").onclick = () => saveSettingsToFirebase("saveStatusGuide", true);
     document.getElementById("saveVipPricesBtn").onclick = async () => {
       vipPrices = { "3DAY": Number(document.getElementById("price3Day").value) || 2, "7DAY": Number(document.getElementById("price7Day").value) || 5, "1MONTH": Number(document.getElementById("price1Month").value) || 8, "3MONTH": Number(document.getElementById("price3Month").value) || 16 };
       applyVipPricesUI(); await saveSettingsToFirebase("saveStatusPrice", true);
@@ -1341,6 +1377,7 @@
     };
     document.getElementById("copyVipBtn").onclick = () => { const i = document.getElementById("vipLinkOutput"); i.select(); navigator.clipboard.writeText(i.value); alert("VIP Link ကို Copy ကူးပြီးပါပြီ။"); };
 
+    loadVercelMockupBg();
     loadSettings();
     checkVipStatus();
   </script>
