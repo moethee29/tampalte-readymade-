@@ -338,12 +338,25 @@
           <div><label>Seal Size: <span id="dvSealSizeVal">120</span>px</label><input type="range" id="dvSealSizeRange" min="50" max="240" value="120" style="width:100%;" /></div>
         </div>
         <div class="toolbar" style="background:#eef2ff; border-color:#c7d2fe;">
-          <div><label>Photo X: <span id="dvPhXVal">617</span></label><input type="range" id="dvPhXRange" min="0" max="800" value="617" style="width:100%;" /></div>
-          <div><label>Photo Y: <span id="dvPhYVal">146</span></label><input type="range" id="dvPhYRange" min="0" max="450" value="146" style="width:100%;" /></div>
-          <div><label>Photo Width: <span id="dvPhWVal">204</span></label><input type="range" id="dvPhWRange" min="80" max="400" value="204" style="width:100%;" /></div>
-          <div><label>Photo Height: <span id="dvPhHVal">244</span></label><input type="range" id="dvPhHRange" min="80" max="420" value="244" style="width:100%;" /></div>
+          <div><label>Photo X: <span id="dvPhXVal">612</span></label><input type="range" id="dvPhXRange" min="0" max="800" value="612" style="width:100%;" /></div>
+          <div><label>Photo Y: <span id="dvPhYVal">135</span></label><input type="range" id="dvPhYRange" min="0" max="450" value="135" style="width:100%;" /></div>
+          <div><label>Photo Width: <span id="dvPhWVal">248</span></label><input type="range" id="dvPhWRange" min="80" max="400" value="248" style="width:100%;" /></div>
+          <div><label>Photo Height: <span id="dvPhHVal">256</span></label><input type="range" id="dvPhHRange" min="80" max="420" value="256" style="width:100%;" /></div>
           <div><button type="button" class="btn-primary" id="dvAutoFitPhotoBtn" style="width:100%;">ကွက်တိပြန်ချိန်မည် (Reset Photo)</button></div>
         </div>
+
+        <!-- NEW: Photo Watermark / Logo Overlay Controls -->
+        <div class="toolbar" style="background:#ecfdf5; border-color:#6ee7b7;">
+          <div style="display:flex; align-items:center; gap:6px;">
+            <input type="checkbox" id="dvPhotoOverlayToggle" checked style="width:18px; height:18px; cursor:pointer;" />
+            <label for="dvPhotoOverlayToggle" style="margin:0; cursor:pointer;">Photo Logo & Text Overlay</label>
+          </div>
+          <div><label>Overlay Opacity: <span id="dvPhOvOpVal">0.28</span></label><input type="range" id="dvPhOvOpRange" min="5" max="85" value="28" style="width:100%;" /></div>
+          <div><label>Logo Pattern Size: <span id="dvPhOvSizeVal">42</span>px</label><input type="range" id="dvPhOvSizeRange" min="24" max="90" value="42" style="width:100%;" /></div>
+          <div><label>Top Left Text</label><input type="text" id="dvPhTopLeftInput" value="MYANMAR" style="padding:6px;" /></div>
+          <div><label>Top Right Text</label><input type="text" id="dvPhTopRightInput" value="ROAD TRANSPORT" style="padding:6px;" /></div>
+        </div>
+
         <div class="grid" style="margin-bottom:10px;">
           <div class="field"><label>DV Front Background ပုံ Upload (Optional)</label><input type="file" id="dvFrontBgUpload" accept="image/*" /></div>
           <div class="field"><label>ဓာတ်ပုံ Upload (ကြောင်/ခွေး/သူငယ်ချင်းပုံ)</label><input type="file" id="dvPhotoUpload" accept="image/*" /></div>
@@ -725,7 +738,7 @@
 
     function bindRmBar(boxId, type, cb) {
       const box = document.getElementById(boxId); if (!box) return;
-      const items = readymadeTemplates.filter(t => t.type === type);
+      const items = readymadeTemplates.filter(t => String(t.type || "").toLowerCase() === String(type).toLowerCase());
       box.innerHTML = items.length ? items.map(t => `<button type="button" class="btn-rm" data-url="${t.url}">${t.name}</button>`).join("") : `<span style="font-size:0.78rem; color:#6b7280;">Admin Panel မှ ထပ်ထည့်နိုင်ပါသည်။</span>`;
       box.querySelectorAll(".btn-rm").forEach(btn => {
         btn.onclick = () => { box.querySelectorAll(".btn-rm").forEach(b => b.classList.remove("active")); btn.classList.add("active"); loadImageUrl(btn.dataset.url, cb); };
@@ -1142,6 +1155,55 @@
       c.restore();
     }
 
+    // NEW: Draw Circular Watermark Logo + MYANMAR / ROAD TRANSPORT / Name / NRC on Photo
+    function drawPhotoOverlay(c, box) {
+      const enabled = document.getElementById("dvPhotoOverlayToggle")?.checked;
+      if (!enabled) return;
+      const op = (Number(document.getElementById("dvPhOvOpRange")?.value) || 28) / 100;
+      const step = Number(document.getElementById("dvPhOvSizeRange")?.value) || 42;
+      const topLeft = (document.getElementById("dvPhTopLeftInput")?.value || "MYANMAR").trim();
+      const topRight = (document.getElementById("dvPhTopRightInput")?.value || "ROAD TRANSPORT").trim();
+      const nameVal = (dvFrontFields.find(f => f.id === "dvNameEn")?.value || "").trim();
+      const nrcVal = (dvFrontFields.find(f => f.id === "dvNrcEn")?.value || "").trim();
+
+      c.save();
+      c.beginPath(); c.rect(box.x, box.y, box.w, box.h); c.clip();
+
+      // Repeating subtle circular logo pattern
+      c.globalAlpha = op;
+      c.strokeStyle = "#ffffff";
+      const r = step * 0.38;
+      for (let y = box.y + step / 2; y < box.y + box.h + step; y += step) {
+        for (let x = box.x + step / 2; x < box.x + box.w + step; x += step) {
+          c.lineWidth = 1.6;
+          c.beginPath(); c.arc(x, y, r, 0, Math.PI * 2); c.stroke();
+          c.lineWidth = 1;
+          c.beginPath(); c.arc(x, y, r * 0.52, 0, Math.PI * 2); c.stroke();
+          c.beginPath(); c.moveTo(x - r * 0.7, y); c.lineTo(x + r * 0.7, y); c.stroke();
+          c.beginPath(); c.moveTo(x, y - r * 0.7); c.lineTo(x, y + r * 0.7); c.stroke();
+        }
+      }
+
+      // Top MYANMAR & ROAD TRANSPORT microtext
+      c.globalAlpha = Math.min(0.85, op + 0.35);
+      c.fillStyle = "#064e3b";
+      c.font = "bold 9px Arial, sans-serif";
+      c.textAlign = "left"; c.fillText(topLeft, box.x + 6, box.y + 13);
+      c.textAlign = "right"; c.fillText(topRight, box.x + box.w - 6, box.y + 13);
+
+      // Name & NRC subtle watermark along bottom of photo
+      if (nameVal || nrcVal) {
+        c.globalAlpha = Math.min(0.75, op + 0.25);
+        c.fillStyle = "#ffffff";
+        c.font = "bold 10px Arial, sans-serif";
+        c.textAlign = "center";
+        if (nameVal) c.fillText(nameVal, box.x + box.w / 2, box.y + box.h - 20);
+        if (nrcVal) c.fillText(nrcVal, box.x + box.w / 2, box.y + box.h - 7);
+      }
+
+      c.restore();
+    }
+
     function drawDvFront() {
       dvfctx.clearRect(0, 0, dvFrontCanvas.width, dvFrontCanvas.height);
       if (dvFrontBg) {
@@ -1165,7 +1227,10 @@
         dvfctx.fillStyle = "#111111"; dvfctx.textAlign = "center"; dvfctx.font = 'bold 20px "Myanmar Text", sans-serif';
         dvfctx.fillText("ညွှန်ကြားရေးမှူး(ယာဉ်စစ်)", 738, 520);
       }
-      if (dvUserPhoto) drawPhotoCover(dvfctx, dvUserPhoto, dvPhotoBox.x, dvPhotoBox.y, dvPhotoBox.w, dvPhotoBox.h);
+      if (dvUserPhoto) {
+        drawPhotoCover(dvfctx, dvUserPhoto, dvPhotoBox.x, dvPhotoBox.y, dvPhotoBox.w, dvPhotoBox.h);
+        drawPhotoOverlay(dvfctx, dvPhotoBox);
+      }
       const sealBlur = Number(document.getElementById("dvSealBlurRange").value) || 0;
       const sealOp = (Number(document.getElementById("dvSealOpRange").value) || 75) / 100;
       const sealSize = Number(document.getElementById("dvSealSizeRange").value) || 120;
@@ -1225,6 +1290,13 @@
       drawQrOnCanvas(dvbctx, document.getElementById("dvQrTextInput").value, 755, 422, 118);
     }
 
+    // Bind Photo Overlay Controls
+    document.getElementById("dvPhotoOverlayToggle").onchange = drawDvFront;
+    document.getElementById("dvPhOvOpRange").oninput = e => { document.getElementById("dvPhOvOpVal").textContent = (Number(e.target.value) / 100).toFixed(2); drawDvFront(); };
+    document.getElementById("dvPhOvSizeRange").oninput = e => { document.getElementById("dvPhOvSizeVal").textContent = e.target.value; drawDvFront(); };
+    document.getElementById("dvPhTopLeftInput").oninput = drawDvFront;
+    document.getElementById("dvPhTopRightInput").oninput = drawDvFront;
+
     ["dvPhXRange", "dvPhYRange", "dvPhWRange", "dvPhHRange"].forEach(id => {
       document.getElementById(id).oninput = e => {
         const val = Number(e.target.value);
@@ -1235,7 +1307,7 @@
         syncDvPhotoSliders(); drawDvFront();
       };
     });
-    document.getElementById("dvAutoFitPhotoBtn").onclick = () => { dvPhotoBox = { x: 653, y: 146, w: 204, h: 244 }; syncDvPhotoSliders(); drawDvFront(); };
+    document.getElementById("dvAutoFitPhotoBtn").onclick = () => { dvPhotoBox = { x: 612, y: 135, w: 248, h: 256 }; syncDvPhotoSliders(); drawDvFront(); };
 
     ["dvBarXRange", "dvBarYRange", "dvBarWRange", "dvBarHRange"].forEach(id => {
       document.getElementById(id).oninput = e => {
