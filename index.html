@@ -1340,7 +1340,7 @@ function adjustDvPhoto(id, step) {
         syncDvPhotoSliders(); drawDvFront();
       };
     });
-    document.getElementById("dvAutoFitPhotoBtn").onclick = () => { dvPhotoBox = { x: 636, y: 116, w: 220, h: 280 }; syncDvPhotoSliders(); drawDvFront(); };
+    document.getElementById("dvAutoFitPhotoBtn").onclick = () => { dvPhotoBox = { x: 636, y: 116, w: 220, h: 270 }; syncDvPhotoSliders(); drawDvFront(); };
 
     ["dvBarXRange", "dvBarYRange", "dvBarWRange", "dvBarHRange"].forEach(id => {
       document.getElementById(id).oninput = e => {
