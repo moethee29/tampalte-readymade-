@@ -617,7 +617,7 @@
     let mockupCustomBg = null, mockupFrontOverride = null, mockupBackOverride = null;
     let dvFrontBg = null, dvBackBg = null, dvUserPhoto = null, dvSealImg = null, dvBarPngImg = null;
     let dvSealPos = { x: 695, y: 215 };
-    let dvPhotoBox = { x: 653, y: 146, w: 204, h: 244 };
+        let dvPhotoBox = { x: 612, y: 135, w: 248, h: 256 };
     let dvBarBox = { x: 40, y: 442, w: 690, h: 88 };
 
     const canvas = document.getElementById("idCanvas"), ctx = canvas.getContext("2d");
@@ -1085,8 +1085,13 @@
 
     function drawDvFront() {
       dvfctx.clearRect(0, 0, dvFrontCanvas.width, dvFrontCanvas.height);
-      if (dvFrontBg) dvfctx.drawImage(dvFrontBg, 0, 0, dvFrontCanvas.width, dvFrontCanvas.height);
-      else {
+            if (dvFrontBg) {
+        dvfctx.save();
+        drawRoundRect(dvfctx, 0, 0, dvFrontCanvas.width, dvFrontCanvas.height, 28);
+        dvfctx.clip();
+        drawPhotoCover(dvfctx, dvFrontBg, 0, 0, dvFrontCanvas.width, dvFrontCanvas.height);
+        dvfctx.restore();
+      } else {
         const g = dvfctx.createLinearGradient(0, 0, dvFrontCanvas.width, dvFrontCanvas.height);
         g.addColorStop(0, "#d9f99d"); g.addColorStop(0.5, "#bbf7d0"); g.addColorStop(1, "#a7f3d0");
         dvfctx.fillStyle = g; drawRoundRect(dvfctx, 0, 0, dvFrontCanvas.width, dvFrontCanvas.height, 28); dvfctx.fill();
