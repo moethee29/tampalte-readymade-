@@ -1186,70 +1186,28 @@
     }
 
     // NEW: Draw Circular Watermark Logo + MYANMAR / ROAD TRANSPORT / Name / NRC on Photo
-    function drawPhotoOverlay(c, box) {
-      const enabled = document.getElementById("dvPhotoOverlayToggle")?.checked;
-      if (!enabled) return;
-      const op = (Number(document.getElementById("dvPhOvOpRange")?.value) || 28) / 100;
-      const step = Number(document.getElementById("dvPhOvSizeRange")?.value) || 42;
-      const topLeft = (document.getElementById("dvPhTopLeftInput")?.value || "MYANMAR").trim();
-      const topRight = (document.getElementById("dvPhTopRightInput")?.value || "ROAD TRANSPORT").trim();
-      const nameVal = (dvFrontFields.find(f => f.id === "dvNameEn")?.value || "").trim();
-      const nrcVal = (dvFrontFields.find(f => f.id === "dvNrcEn")?.value || "").trim();
-
-      c.save();
-      c.beginPath(); c.rect(box.x, box.y, box.w, box.h); c.clip();
 
                 function drawPhotoOverlay(c, box) {
-      const enabled = document.getElementById("dvPhotoOverlayToggle")?.checked;
-      if (!enabled) return;
-      const op = (Number(document.getElementById("dvPhOvOpRange")?.value) || 35) / 100;
-      const topLeft = (document.getElementById("dvPhTopLeftInput")?.value || "MYANMAR").trim();
-      const topRight = (document.getElementById("dvPhTopRightInput")?.value || "ROAD TRANSPORT").trim();
-      const nameVal = (dvFrontFields.find(f => f.id === "dvNameEn")?.value || "").trim();
-      const nrcVal = (dvFrontFields.find(f => f.id === "dvNrcEn")?.value || "").trim();
+  const enabled = document.getElementById("dvPhotoOverlayToggle")?.checked;
+  if (!enabled) return;
+  const op = (Number(document.getElementById("dvPhOvOpRange")?.value) || 35) / 100;
+  const nameVal = (dvFrontFields.find(f => f.id === "dvNameEn")?.value || "").trim();
+  const nrcVal = (dvFrontFields.find(f => f.id === "dvNrcEn")?.value || "").trim();
 
-      c.save();
-      c.beginPath(); c.rect(box.x, box.y, box.w, box.h); c.clip();
+  c.save();
+  c.beginPath(); c.rect(box.x, box.y, box.w, box.h); c.clip();
 
-      // Top microtext: MYANMAR & ROAD TRANSPORT
-      c.globalAlpha = Math.min(0.9, op + 0.45);
-      c.fillStyle = "#064e3b";
-      c.font = "bold 9px Arial, sans-serif";
-      c.textAlign = "left"; c.fillText(topLeft, box.x + 6, box.y + 13);
-      c.textAlign = "right"; c.fillText(topRight, box.x + box.w - 6, box.y + 13);
+  // Top microtext: Name (Left) & NRC (Right)
+  c.globalAlpha = Math.min(0.9, op + 0.45);
+  c.fillStyle = "#064e3b";
+  c.font = "bold 9px Arial, sans-serif";
+  c.textAlign = "left";
+  if (nameVal) c.fillText(nameVal, box.x + 6, box.y + 13);
+  c.textAlign = "right";
+  if (nrcVal) c.fillText(nrcVal, box.x + box.w - 6, box.y + 13);
 
-      // Bottom Name & NRC watermark
-      if (nameVal || nrcVal) {
-        c.globalAlpha = Math.min(0.85, op + 0.35);
-        c.fillStyle = "#ffffff";
-        c.font = "bold 10px Arial, sans-serif";
-        c.textAlign = "center";
-        if (nameVal) c.fillText(nameVal, box.x + box.w / 2, box.y + box.h - 20);
-        if (nrcVal) c.fillText(nrcVal, box.x + box.w / 2, box.y + box.h - 7);
-      }
-
-      c.restore();
-    }
-
-      // Top MYANMAR & ROAD TRANSPORT microtext
-      c.globalAlpha = Math.min(0.85, op + 0.35);
-      c.fillStyle = "#064e3b";
-      c.font = "bold 9px Arial, sans-serif";
-      c.textAlign = "left"; c.fillText(topLeft, box.x + 6, box.y + 13);
-      c.textAlign = "right"; c.fillText(topRight, box.x + box.w - 6, box.y + 13);
-
-      // Name & NRC subtle watermark along bottom of photo
-      if (nameVal || nrcVal) {
-        c.globalAlpha = Math.min(0.75, op + 0.25);
-        c.fillStyle = "#ffffff";
-        c.font = "bold 10px Arial, sans-serif";
-        c.textAlign = "center";
-        if (nameVal) c.fillText(nameVal, box.x + box.w / 2, box.y + box.h - 20);
-        if (nrcVal) c.fillText(nrcVal, box.x + box.w / 2, box.y + box.h - 7);
-      }
-
-      c.restore();
-    }
+  c.restore();
+}
 function adjustDvPhoto(id, step) {
   const el = document.getElementById(id);
   if (!el) return;
