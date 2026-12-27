@@ -1169,20 +1169,26 @@
       c.save();
       c.beginPath(); c.rect(box.x, box.y, box.w, box.h); c.clip();
 
-      // Repeating subtle circular logo pattern
+            // Double-ring + diamond/crosshair circular logo pattern
       c.globalAlpha = op;
-      c.strokeStyle = "#ffffff";
-      const r = step * 0.38;
+      c.strokeStyle = "#e0f2fe";
+      const r = step * 0.36;
       for (let y = box.y + step / 2; y < box.y + box.h + step; y += step) {
         for (let x = box.x + step / 2; x < box.x + box.w + step; x += step) {
-          c.lineWidth = 1.6;
+          c.lineWidth = 2;
           c.beginPath(); c.arc(x, y, r, 0, Math.PI * 2); c.stroke();
-          c.lineWidth = 1;
+          c.lineWidth = 1.2;
           c.beginPath(); c.arc(x, y, r * 0.52, 0, Math.PI * 2); c.stroke();
-          c.beginPath(); c.moveTo(x - r * 0.7, y); c.lineTo(x + r * 0.7, y); c.stroke();
-          c.beginPath(); c.moveTo(x, y - r * 0.7); c.lineTo(x, y + r * 0.7); c.stroke();
+          c.beginPath(); c.moveTo(x - r * 0.52, y); c.lineTo(x + r * 0.52, y); c.stroke();
+          c.beginPath(); c.moveTo(x, y - r * 0.52); c.lineTo(x, y + r * 0.52); c.stroke();
+          c.lineWidth = 1;
+          c.beginPath();
+          c.moveTo(x, y - r * 0.85); c.lineTo(x + r * 0.85, y);
+          c.lineTo(x, y + r * 0.85); c.lineTo(x - r * 0.85, y);
+          c.closePath(); c.stroke();
         }
       }
+
 
       // Top MYANMAR & ROAD TRANSPORT microtext
       c.globalAlpha = Math.min(0.85, op + 0.35);
@@ -1228,9 +1234,19 @@
         dvfctx.fillText("ညွှန်ကြားရေးမှူး(ယာဉ်စစ်)", 738, 520);
       }
       if (dvUserPhoto) {
+        dvfctx.save();
+        const pg = dvfctx.createLinearGradient(dvPhotoBox.x, dvPhotoBox.y, dvPhotoBox.x, dvPhotoBox.y + dvPhotoBox.h);
+        pg.addColorStop(0, "#0284c7");
+        pg.addColorStop(0.5, "#0ea5e9");
+        pg.addColorStop(1, "#0369a1");
+        dvfctx.fillStyle = pg;
+        dvfctx.fillRect(dvPhotoBox.x, dvPhotoBox.y, dvPhotoBox.w, dvPhotoBox.h);
+        dvfctx.restore();
+
         drawPhotoCover(dvfctx, dvUserPhoto, dvPhotoBox.x, dvPhotoBox.y, dvPhotoBox.w, dvPhotoBox.h);
         drawPhotoOverlay(dvfctx, dvPhotoBox);
       }
+
       const sealBlur = Number(document.getElementById("dvSealBlurRange").value) || 0;
       const sealOp = (Number(document.getElementById("dvSealOpRange").value) || 75) / 100;
       const sealSize = Number(document.getElementById("dvSealSizeRange").value) || 120;
