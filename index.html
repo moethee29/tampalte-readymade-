@@ -1169,26 +1169,37 @@
       c.save();
       c.beginPath(); c.rect(box.x, box.y, box.w, box.h); c.clip();
 
-            // Double-ring + diamond/crosshair circular logo pattern
-      c.globalAlpha = op;
-      c.strokeStyle = "#e0f2fe";
-      const r = step * 0.36;
-      for (let y = box.y + step / 2; y < box.y + box.h + step; y += step) {
-        for (let x = box.x + step / 2; x < box.x + box.w + step; x += step) {
-          c.lineWidth = 2;
-          c.beginPath(); c.arc(x, y, r, 0, Math.PI * 2); c.stroke();
-          c.lineWidth = 1.2;
-          c.beginPath(); c.arc(x, y, r * 0.52, 0, Math.PI * 2); c.stroke();
-          c.beginPath(); c.moveTo(x - r * 0.52, y); c.lineTo(x + r * 0.52, y); c.stroke();
-          c.beginPath(); c.moveTo(x, y - r * 0.52); c.lineTo(x, y + r * 0.52); c.stroke();
-          c.lineWidth = 1;
-          c.beginPath();
-          c.moveTo(x, y - r * 0.85); c.lineTo(x + r * 0.85, y);
-          c.lineTo(x, y + r * 0.85); c.lineTo(x - r * 0.85, y);
-          c.closePath(); c.stroke();
-        }
+                function drawPhotoOverlay(c, box) {
+      const enabled = document.getElementById("dvPhotoOverlayToggle")?.checked;
+      if (!enabled) return;
+      const op = (Number(document.getElementById("dvPhOvOpRange")?.value) || 35) / 100;
+      const topLeft = (document.getElementById("dvPhTopLeftInput")?.value || "MYANMAR").trim();
+      const topRight = (document.getElementById("dvPhTopRightInput")?.value || "ROAD TRANSPORT").trim();
+      const nameVal = (dvFrontFields.find(f => f.id === "dvNameEn")?.value || "").trim();
+      const nrcVal = (dvFrontFields.find(f => f.id === "dvNrcEn")?.value || "").trim();
+
+      c.save();
+      c.beginPath(); c.rect(box.x, box.y, box.w, box.h); c.clip();
+
+      // Top microtext: MYANMAR & ROAD TRANSPORT
+      c.globalAlpha = Math.min(0.9, op + 0.45);
+      c.fillStyle = "#064e3b";
+      c.font = "bold 9px Arial, sans-serif";
+      c.textAlign = "left"; c.fillText(topLeft, box.x + 6, box.y + 13);
+      c.textAlign = "right"; c.fillText(topRight, box.x + box.w - 6, box.y + 13);
+
+      // Bottom Name & NRC watermark
+      if (nameVal || nrcVal) {
+        c.globalAlpha = Math.min(0.85, op + 0.35);
+        c.fillStyle = "#ffffff";
+        c.font = "bold 10px Arial, sans-serif";
+        c.textAlign = "center";
+        if (nameVal) c.fillText(nameVal, box.x + box.w / 2, box.y + box.h - 20);
+        if (nrcVal) c.fillText(nrcVal, box.x + box.w / 2, box.y + box.h - 7);
       }
 
+      c.restore();
+    }
 
       // Top MYANMAR & ROAD TRANSPORT microtext
       c.globalAlpha = Math.min(0.85, op + 0.35);
