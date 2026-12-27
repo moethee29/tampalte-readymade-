@@ -4,6 +4,19 @@
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
   <title>Funny ID Template Maker Pro - GBTK STUDIO</title>
+
+  <!-- Website Favicon & Mobile Home Screen / Shortcut Icon -->
+  <link id="faviconLink" rel="icon" type="image/jpeg" href="https://ik.imagekit.io/wypbjws3i/1798350266002.jpg" />
+  <link id="shortcutIconLink" rel="shortcut icon" type="image/jpeg" href="https://ik.imagekit.io/wypbjws3i/1798350266002.jpg" />
+  <link id="appleIconLink" rel="apple-touch-icon" sizes="180x180" href="https://ik.imagekit.io/wypbjws3i/1798350266002.jpg" />
+
+  <!-- Social Share Preview (Telegram / Facebook) -->
+  <meta property="og:title" content="Funny ID Template Maker Pro - GBTK STUDIO" />
+  <meta id="ogImageMeta" property="og:image" content="https://ik.imagekit.io/wypbjws3i/1798350266002.jpg" />
+  <meta property="og:type" content="website" />
+  <meta name="twitter:card" content="summary_large_image" />
+  <meta id="twitterImageMeta" name="twitter:image" content="https://ik.imagekit.io/wypbjws3i/1798350266002.jpg" />
+
   <script src="https://cdn.jsdelivr.net/npm/qrcode-generator@1.4.4/qrcode.min.js"></script>
   <style>
     * { box-sizing: border-box; font-family: 'Segoe UI', Tahoma, 'Myanmar Text', sans-serif; }
@@ -257,8 +270,7 @@
         <div class="field">
           <label>Background Design ရွေးပါ</label>
           <select id="mockupBgSelect">
-            <option value="vercelMockup" selected>Vercel Mockup (Default)</option>
-            <option value="whitePaper">White Paper Sheet (စာရွက်ဖြူပေါ်တင်ထားပုံ)</option>
+            <option value="whitePaper" selected>White Paper Sheet (စာရွက်ဖြူပေါ်တင်ထားပုံ)</option>
             <option value="linedPaper">A4 Lined Notebook Paper (မျဉ်းကြောင်းပါစာရွက်)</option>
             <option value="woodDesk">Warm Wooden Desk (သစ်သားစားပွဲ)</option>
             <option value="pastelPink">Soft Pastel Pink Studio</option>
@@ -471,6 +483,14 @@
           <button type="button" class="btn-primary" id="saveGuideLinkBtn" style="width:100%; margin-top:6px;">Guide Group Link သိမ်းမည်</button>
         </div>
         <div class="card-box">
+          <h3 style="margin:0 0 8px; font-size:0.95rem;">5.2 Shortcut / Home Screen Icon URL <span id="saveStatusIcon" class="save-status"></span></h3>
+          <div style="display:flex; gap:8px; align-items:center; margin-bottom:6px;">
+            <img id="adminShortcutIconPreview" src="https://ik.imagekit.io/wypbjws3i/1798350266002.jpg" alt="Icon Preview" style="width:42px; height:42px; border-radius:8px; object-fit:cover; border:1px solid #d1d5db;" />
+            <input type="text" id="adminShortcutIconInput" value="https://ik.imagekit.io/wypbjws3i/1798350266002.jpg" placeholder="https://..." />
+          </div>
+          <button type="button" class="btn-primary" id="saveShortcutIconBtn" style="width:100%;">Shortcut Icon URL သိမ်းမည် (Auto Save)</button>
+        </div>
+        <div class="card-box">
           <h3 style="margin:0 0 8px; font-size:0.95rem;">6. VIP Plans ဈေးနှုန်း ပြင်ရန် (USD) <span id="saveStatusPrice" class="save-status"></span></h3>
           <div class="grid" style="grid-template-columns: repeat(2, 1fr); gap:6px;">
             <div class="field" style="padding:0;"><label>3 DAY ($)</label><input type="number" step="0.1" id="price3Day" value="2" /></div>
@@ -555,8 +575,7 @@
     let isVip = false, isAdmin = false;
     let telegramUrl = "https://t.me/Tharlin29";
     let guideGroupUrl = "https://t.me/+SulmkBUKP-5mZTZl";
-    const VERCEL_MOCKUP_BG_URL = "https://ik.imagekit.io/wypbjws3i/1798350266002.jpg";
-    let vercelMockupBgImg = null;
+    let shortcutIconUrl = "https://ik.imagekit.io/wypbjws3i/1798350266002.jpg";
 
     let selectedPlanId = "3DAY", selectedPlanUsd = 2;
     let vipPrices = { "3DAY": 2, "7DAY": 5, "1MONTH": 8, "3MONTH": 16 };
@@ -648,11 +667,16 @@
     const dvFrontCanvas = document.getElementById("dvFrontCanvas"), dvfctx = dvFrontCanvas.getContext("2d");
     const dvBackCanvas = document.getElementById("dvBackCanvas"), dvbctx = dvBackCanvas.getContext("2d");
 
-    function loadVercelMockupBg() {
-      const img = new Image();
-      img.crossOrigin = "anonymous";
-      img.onload = () => { vercelMockupBgImg = img; drawMockup(); };
-      img.src = VERCEL_MOCKUP_BG_URL;
+    function applyShortcutIcon() {
+      const url = shortcutIconUrl || "https://ik.imagekit.io/wypbjws3i/1798350266002.jpg";
+      ["faviconLink", "shortcutIconLink", "appleIconLink"].forEach(id => {
+        const el = document.getElementById(id); if (el) el.href = url;
+      });
+      ["ogImageMeta", "twitterImageMeta"].forEach(id => {
+        const el = document.getElementById(id); if (el) el.content = url;
+      });
+      const inp = document.getElementById("adminShortcutIconInput"); if (inp) inp.value = url;
+      const prev = document.getElementById("adminShortcutIconPreview"); if (prev) prev.src = url;
     }
 
     function applyVipPricesUI() {
@@ -668,13 +692,14 @@
     async function saveSettingsToFirebase(statusElId = "", showAlert = false) {
       telegramUrl = (document.getElementById("adminTelegramInput")?.value || "").trim() || "https://t.me/Tharlin29";
       guideGroupUrl = (document.getElementById("adminGuideGroupInput")?.value || "").trim() || "https://t.me/+SulmkBUKP-5mZTZl";
+      shortcutIconUrl = (document.getElementById("adminShortcutIconInput")?.value || "").trim() || "https://ik.imagekit.io/wypbjws3i/1798350266002.jpg";
       const sEl = statusElId ? document.getElementById(statusElId) : null;
       if (sEl) sEl.textContent = "Saving...";
       try {
         await setDoc(doc(db, "funny_id_settings", "config"), {
-          fonts, fields, readymadeTemplates, telegramUrl, guideGroupUrl, vipPrices, updatedAt: Date.now()
+          fonts, fields, readymadeTemplates, telegramUrl, guideGroupUrl, shortcutIconUrl, vipPrices, updatedAt: Date.now()
         });
-        applyTelegramLink(); applyVipPricesUI();
+        applyTelegramLink(); applyShortcutIcon(); applyVipPricesUI();
         if (sEl) { sEl.textContent = "✓ Saved!"; setTimeout(() => { if (sEl.textContent === "✓ Saved!") sEl.textContent = ""; }, 2500); }
         if (showAlert) alert("Firebase သို့ အောင်မြင်စွာ သိမ်းဆည်းပြီးပါပြီ။");
       } catch (e) { if (sEl) sEl.textContent = "Save Error!"; alert("Save Error: " + e.message); }
@@ -752,10 +777,11 @@
           if (Array.isArray(data.readymadeTemplates) && data.readymadeTemplates.length) readymadeTemplates = data.readymadeTemplates;
           if (data.telegramUrl) telegramUrl = data.telegramUrl;
           if (data.guideGroupUrl) guideGroupUrl = data.guideGroupUrl;
+          if (data.shortcutIconUrl) shortcutIconUrl = data.shortcutIconUrl;
           if (data.vipPrices) vipPrices = { ...vipPrices, ...data.vipPrices };
         }
       } catch (e) { console.log("Defaults:", e.message); }
-      applyTelegramLink(); applyVipPricesUI(); renderUI(); renderBackUI(); renderDvUI(); renderReadymadeButtons(); renderOrderHistory();
+      applyTelegramLink(); applyShortcutIcon(); applyVipPricesUI(); renderUI(); renderBackUI(); renderDvUI(); renderReadymadeButtons(); renderOrderHistory();
       drawCard(); drawBackCard(); drawMockup(); drawDvFront(); drawDvBack();
     }
 
@@ -986,13 +1012,7 @@
     function syncMockupControls() { const c = mkState[document.getElementById("mockupTargetSelect").value]; document.getElementById("mkSizeDisplay").textContent = Math.round((c.w / 450) * 100) + "%"; document.getElementById("mkRotateRange").value = c.rot; document.getElementById("mkRotVal").textContent = c.rot + "°"; }
     function drawRoundRect(c, x, y, w, h, r) { c.beginPath(); c.moveTo(x + r, y); c.arcTo(x + w, y, x + w, y + h, r); c.arcTo(x + w, y + h, x, y + h, r); c.arcTo(x, y + h, x, y, r); c.arcTo(x, y, x + w, y, r); c.closePath(); }
     function drawMockupBg(style) {
-      const w = mockupCanvas.width, h = mockupCanvas.height;
-      if (mockupCustomBg) { drawPhotoCover(mctx, mockupCustomBg, 0, 0, w, h); return; }
-      if (style === "vercelMockup") {
-        if (vercelMockupBgImg) { drawPhotoCover(mctx, vercelMockupBgImg, 0, 0, w, h); }
-        else { const g = mctx.createLinearGradient(0, 0, w, h); g.addColorStop(0, "#111827"); g.addColorStop(1, "#374151"); mctx.fillStyle = g; mctx.fillRect(0, 0, w, h); }
-        return;
-      }
+      const w = mockupCanvas.width, h = mockupCanvas.height; if (mockupCustomBg) { drawPhotoCover(mctx, mockupCustomBg, 0, 0, w, h); return; }
       if (style === "whitePaper") { mctx.fillStyle = "#e5e7eb"; mctx.fillRect(0, 0, w, h); mctx.save(); mctx.shadowColor = "rgba(0,0,0,0.18)"; mctx.shadowBlur = 24; mctx.shadowOffsetY = 10; mctx.fillStyle = "#fff"; mctx.fillRect(90, 60, w - 180, h - 120); mctx.restore(); }
       else if (style === "linedPaper") { mctx.fillStyle = "#fdfbf7"; mctx.fillRect(0, 0, w, h); mctx.strokeStyle = "#bfdbfe"; mctx.lineWidth = 2; for (let y = 70; y < h; y += 38) { mctx.beginPath(); mctx.moveTo(0, y); mctx.lineTo(w, y); mctx.stroke(); } mctx.strokeStyle = "#fca5a5"; mctx.beginPath(); mctx.moveTo(110, 0); mctx.lineTo(110, h); mctx.stroke(); }
       else if (style === "woodDesk") { const g = mctx.createLinearGradient(0, 0, 0, h); g.addColorStop(0, "#b07d56"); g.addColorStop(1, "#8c5b37"); mctx.fillStyle = g; mctx.fillRect(0, 0, w, h); mctx.strokeStyle = "rgba(60,30,10,0.15)"; mctx.lineWidth = 3; for (let y = 0; y < h; y += 32) { mctx.beginPath(); mctx.moveTo(0, y); mctx.lineTo(w, y); mctx.stroke(); } }
@@ -1361,7 +1381,12 @@
       document.getElementById("newFieldLabel").value = ""; document.getElementById("newFieldDefault").value = "";
       renderUI(); drawCard(); await saveSettingsToFirebase("saveStatus3");
     };
+    document.getElementById("adminShortcutIconInput").oninput = e => {
+      const prev = document.getElementById("adminShortcutIconPreview");
+      if (prev && e.target.value.trim()) prev.src = e.target.value.trim();
+    };
     document.getElementById("saveGuideLinkBtn").onclick = () => saveSettingsToFirebase("saveStatusGuide", true);
+    document.getElementById("saveShortcutIconBtn").onclick = () => saveSettingsToFirebase("saveStatusIcon", true);
     document.getElementById("saveVipPricesBtn").onclick = async () => {
       vipPrices = { "3DAY": Number(document.getElementById("price3Day").value) || 2, "7DAY": Number(document.getElementById("price7Day").value) || 5, "1MONTH": Number(document.getElementById("price1Month").value) || 8, "3MONTH": Number(document.getElementById("price3Month").value) || 16 };
       applyVipPricesUI(); await saveSettingsToFirebase("saveStatusPrice", true);
@@ -1377,7 +1402,7 @@
     };
     document.getElementById("copyVipBtn").onclick = () => { const i = document.getElementById("vipLinkOutput"); i.select(); navigator.clipboard.writeText(i.value); alert("VIP Link ကို Copy ကူးပြီးပါပြီ။"); };
 
-    loadVercelMockupBg();
+    applyShortcutIcon();
     loadSettings();
     checkVipStatus();
   </script>
