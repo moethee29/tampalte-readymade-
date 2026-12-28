@@ -267,13 +267,7 @@
       <div class="grid" style="margin-bottom:10px;">
         <div class="field">
           <label>Background Design ရွေးပါ</label>
-          <select id="mockupBgSelect">
-            <option value="whitePaper" selected>White Paper Sheet (စာရွက်ဖြူပေါ်တင်ထားပုံ)</option>
-            <option value="linedPaper">A4 Lined Notebook Paper (မျဉ်းကြောင်းပါစာရွက်)</option>
-            <option value="woodDesk">Warm Wooden Desk (သစ်သားစားပွဲ)</option>
-            <option value="pastelPink">Soft Pastel Pink Studio</option>
-            <option value="darkLuxury">Dark Luxury Desk</option>
-          </select>
+          <select id="mockupBgSelect"></select>
         </div>
         <div class="field"><label>Custom Background ပုံ Upload (Optional)</label><input type="file" id="mockupCustomBgUpload" accept="image/*" /></div>
         <div class="field"><label>Front ID PNG ပြောင်းတင်ရန် (Optional)</label><input type="file" id="mockupFrontUpload" accept="image/*" /></div>
@@ -485,11 +479,19 @@
               <option value="dvBack">DV Back</option>
               <option value="dvSeal">DV Seal</option>
             </select>
-            <input type="text" id="newRmName" placeholder="နာမည် (ဥပမာ: SEAL (1))" style="flex:1;" />
+            <input type="text" id="newRmName" placeholder="နာမည် (ဥပမာ: E LICENCE)" style="flex:1;" />
           </div>
           <input type="text" id="newRmUrl" placeholder="Image URL (https://...)" style="margin-bottom:6px;" />
           <button class="btn-primary" id="addRmBtn">Readymade ထည့်မည် (Auto Save)</button>
           <div id="rmListAdmin" style="margin-top:8px; font-size:0.8rem;"></div>
+        </div>
+        <!-- ✅ NEW: Admin Panel for Card Holder Background Designs -->
+        <div class="card-box">
+          <h3 style="margin:0 0 8px; font-size:0.95rem;">2.1 Card Holder Background Designs (Auto-Save) <span id="saveStatusBg" class="save-status"></span></h3>
+          <input type="text" id="newMockupBgName" placeholder="Background နာမည် (ဥပမာ: Marble Desk)" style="margin-bottom:6px;" />
+          <input type="text" id="newMockupBgUrl" placeholder="Background Image URL (https://...)" style="margin-bottom:6px;" />
+          <button type="button" class="btn-primary" id="addMockupBgBtn">Background Design ထည့်မည် (Auto Save)</button>
+          <div id="mockupBgListAdmin" style="margin-top:8px; font-size:0.8rem;"></div>
         </div>
         <div class="card-box">
           <h3 style="margin:0 0 8px; font-size:0.95rem;">3. Front Text Field Edit (Auto-Save) <span id="saveStatus3" class="save-status"></span></h3>
@@ -624,11 +626,25 @@
       return id;
     }
 
+    // ✅ Default DV Back Templates: B LICENCE (old) & E LICENCE (new)
+    const DEFAULT_DV_BACK_E_URL = "https://ik.imagekit.io/wypbjws3i/1798468760281.jpg";
     let readymadeTemplates = [
       { type: "front", name: "FRONT ID (1)", url: "https://ik.imagekit.io/wypbjws3i/dd3100b2f6d11a36d56b0f6e3786590e.jpg" },
       { type: "front", name: "FRONT ID (2)", url: "https://ik.imagekit.io/wypbjws3i/624267bb0a7737845ba7702f4ee2d877.jpg" },
-      { type: "back",  name: "BACK ID (1)",  url: "https://ik.imagekit.io/wypbjws3i/c30e8f8d996c3c2266dbdb3a50dd37e4.jpg" }
+      { type: "back",  name: "BACK ID (1)",  url: "https://ik.imagekit.io/wypbjws3i/c30e8f8d996c3c2266dbdb3a50dd37e4.jpg" },
+      { type: "dvBack", name: "B LICENCE",   url: "" },
+      { type: "dvBack", name: "E LICENCE",   url: DEFAULT_DV_BACK_E_URL }
     ];
+
+    // ✅ Admin-editable Card Holder Background Designs
+    let mockupBgOptions = [
+      { id: "whitePaper", name: "White Paper Sheet (စာရွက်ဖြူပေါ်တင်ထားပုံ)", url: "" },
+      { id: "linedPaper", name: "A4 Lined Notebook Paper (မျဉ်းကြောင်းပါစာရွက်)", url: "" },
+      { id: "woodDesk",   name: "Warm Wooden Desk (သစ်သားစားပွဲ)", url: "" },
+      { id: "pastelPink", name: "Soft Pastel Pink Studio", url: "" },
+      { id: "darkLuxury", name: "Dark Luxury Desk", url: "" }
+    ];
+    let mockupBgImgCache = {};
 
     let fonts = [
       { name: "Myanmar Text", family: "'Myanmar Text', 'Segoe UI', sans-serif", url: "" },
@@ -705,6 +721,22 @@
     const dvFrontCanvas = document.getElementById("dvFrontCanvas"), dvfctx = dvFrontCanvas.getContext("2d");
     const dvBackCanvas = document.getElementById("dvBackCanvas"), dvbctx = dvBackCanvas.getContext("2d");
 
+    function ensureDefaultDvBackTemplates() {
+      const hasB = readymadeTemplates.some(t => t.type === "dvBack" && t.name === "B LICENCE");
+      const hasE = readymadeTemplates.some(t => t.type === "dvBack" && t.name === "E LICENCE");
+      if (!hasB) readymadeTemplates.push({ type: "dvBack", name: "B LICENCE", url: "" });
+      if (!hasE) readymadeTemplates.push({ type: "dvBack", name: "E LICENCE", url: DEFAULT_DV_BACK_E_URL });
+    }
+
+    function renderMockupBgSelect() {
+      const sel = document.getElementById("mockupBgSelect");
+      if (!sel) return;
+      const cur = sel.value || mockupBgOptions[0]?.id || "whitePaper";
+      sel.innerHTML = mockupBgOptions.map(b => `<option value="${b.id}">${b.name}</option>`).join("");
+      if (mockupBgOptions.some(b => b.id === cur)) sel.value = cur;
+      else if (mockupBgOptions[0]) sel.value = mockupBgOptions[0].id;
+    }
+
     function applyShortcutIcon() {
       const url = shortcutIconUrl || "https://ik.imagekit.io/wypbjws3i/1798350266002.jpg";
       ["faviconLink", "shortcutIconLink", "appleIconLink"].forEach(id => { const el = document.getElementById(id); if (el) el.href = url; });
@@ -730,8 +762,8 @@
       const sEl = statusElId ? document.getElementById(statusElId) : null;
       if (sEl) sEl.textContent = "Saving...";
       try {
-        await setDoc(doc(db, "funny_id_settings", "config"), { fonts, fields, readymadeTemplates, telegramUrl, guideGroupUrl, shortcutIconUrl, vipPrices, updatedAt: Date.now() });
-        applyTelegramLink(); applyShortcutIcon(); applyVipPricesUI();
+        await setDoc(doc(db, "funny_id_settings", "config"), { fonts, fields, readymadeTemplates, mockupBgOptions, telegramUrl, guideGroupUrl, shortcutIconUrl, vipPrices, updatedAt: Date.now() });
+        applyTelegramLink(); applyShortcutIcon(); applyVipPricesUI(); renderMockupBgSelect();
         if (sEl) { sEl.textContent = "✓ Saved!"; setTimeout(() => { if (sEl.textContent === "✓ Saved!") sEl.textContent = ""; }, 2500); }
         if (showAlert) alert("Firebase သို့ အောင်မြင်စွာ သိမ်းဆည်းပြီးပါပြီ။");
       } catch (e) { if (sEl) sEl.textContent = "Save Error!"; alert("Save Error: " + e.message); }
@@ -750,11 +782,20 @@
     function bindRmBar(boxId, type, cb) {
       const box = document.getElementById(boxId); if (!box) return;
       const items = readymadeTemplates.filter(t => String(t.type || "").toLowerCase() === String(type).toLowerCase());
-      box.innerHTML = items.length ? items.map(t => `<button type="button" class="btn-rm" data-url="${t.url}">${t.name}</button>`).join("") : `<span style="font-size:0.78rem; color:#6b7280;">Admin Panel မှ ထပ်ထည့်နိုင်ပါသည်။</span>`;
-      box.querySelectorAll(".btn-rm").forEach(btn => { btn.onclick = () => { box.querySelectorAll(".btn-rm").forEach(b => b.classList.remove("active")); btn.classList.add("active"); loadImageUrl(btn.dataset.url, cb); }; });
+      box.innerHTML = items.length ? items.map(t => `<button type="button" class="btn-rm" data-url="${t.url || ""}" data-name="${t.name}">${t.name}</button>`).join("") : `<span style="font-size:0.78rem; color:#6b7280;">Admin Panel မှ ထပ်ထည့်နိုင်ပါသည်။</span>`;
+      box.querySelectorAll(".btn-rm").forEach(btn => {
+        btn.onclick = () => {
+          box.querySelectorAll(".btn-rm").forEach(b => b.classList.remove("active"));
+          btn.classList.add("active");
+          const url = btn.dataset.url;
+          if (!url) cb(null);
+          else loadImageUrl(url, cb);
+        };
+      });
     }
 
     function renderReadymadeButtons() {
+      ensureDefaultDvBackTemplates();
       bindRmBar("frontReadymadeList", "front", img => { bgImage = img; drawCard(); });
       bindRmBar("backReadymadeList", "back", img => { backBgImage = img; drawBackCard(); });
       bindRmBar("dvFrontReadymadeList", "dvFront", img => { dvFrontBg = img; drawDvFront(); });
@@ -762,7 +803,6 @@
       bindRmBar("dvSealReadymadeList", "dvSeal", img => { dvSealImg = img; drawDvFront(); });
     }
 
-    // ✅ ONLY Back ID (backPage) requires VIP; Front ID, Card Holder, and DV Front are FREE!
     function switchTab(tabId) {
       if (tabId === "backPage" && !isVip && !isAdmin) { document.getElementById("payModal").style.display = "flex"; return; }
       document.querySelectorAll(".page-section").forEach(el => el.classList.remove("active"));
@@ -803,13 +843,16 @@
           if (Array.isArray(data.fonts) && data.fonts.length) { fonts = data.fonts; fonts.forEach(f => injectFontUrl(f.url)); }
           if (Array.isArray(data.fields) && data.fields.length) { fields = data.fields; activeFieldId = fields[0].id; }
           if (Array.isArray(data.readymadeTemplates) && data.readymadeTemplates.length) readymadeTemplates = data.readymadeTemplates;
+          if (Array.isArray(data.mockupBgOptions) && data.mockupBgOptions.length) mockupBgOptions = data.mockupBgOptions;
           if (data.telegramUrl) telegramUrl = data.telegramUrl;
           if (data.guideGroupUrl) guideGroupUrl = data.guideGroupUrl;
           if (data.shortcutIconUrl) shortcutIconUrl = data.shortcutIconUrl;
           if (data.vipPrices) vipPrices = { ...vipPrices, ...data.vipPrices };
         }
       } catch (e) { console.log("Defaults:", e.message); }
-      applyTelegramLink(); applyShortcutIcon(); applyVipPricesUI(); renderUI(); renderBackUI(); renderDvUI(); renderReadymadeButtons(); renderOrderHistory();
+      ensureDefaultDvBackTemplates();
+      applyTelegramLink(); applyShortcutIcon(); applyVipPricesUI(); renderMockupBgSelect();
+      renderUI(); renderBackUI(); renderDvUI(); renderReadymadeButtons(); renderOrderHistory();
       drawCard(); drawBackCard(); applyMockupPreset(); drawDvFront(); drawDvBack();
     }
 
@@ -851,7 +894,6 @@
       document.getElementById("sizeDisplay").textContent = f.size; document.getElementById("fontColorInput").value = f.color;
       document.querySelectorAll("#fieldsContainer .field").forEach((el, idx) => el.classList.toggle("active", fields[idx]?.id === activeFieldId));
     }
-    // ✅ Front ID is FREE (no watermark needed)
     function drawCard() {
       ctx.clearRect(0, 0, canvas.width, canvas.height);
       if (bgImage) ctx.drawImage(bgImage, 0, 0, canvas.width, canvas.height);
@@ -1034,12 +1076,20 @@
     }
     function syncMockupControls() { const c = mkState[document.getElementById("mockupTargetSelect").value]; document.getElementById("mkSizeDisplay").textContent = Math.round((c.w / 450) * 100) + "%"; document.getElementById("mkRotateRange").value = c.rot; document.getElementById("mkRotVal").textContent = c.rot + "°"; }
     function drawRoundRect(c, x, y, w, h, r) { c.beginPath(); c.moveTo(x + r, y); c.arcTo(x + w, y, x + w, y + h, r); c.arcTo(x + w, y + h, x, y + h, r); c.arcTo(x, y + h, x, y, r); c.arcTo(x, y, x + w, y, r); c.closePath(); }
-    function drawMockupBg(style) {
-      const w = mockupCanvas.width, h = mockupCanvas.height; if (mockupCustomBg) { drawPhotoCover(mctx, mockupCustomBg, 0, 0, w, h); return; }
-      if (style === "whitePaper") { mctx.fillStyle = "#e5e7eb"; mctx.fillRect(0, 0, w, h); mctx.save(); mctx.shadowColor = "rgba(0,0,0,0.18)"; mctx.shadowBlur = 24; mctx.shadowOffsetY = 10; mctx.fillStyle = "#fff"; mctx.fillRect(90, 60, w - 180, h - 120); mctx.restore(); }
-      else if (style === "linedPaper") { mctx.fillStyle = "#fdfbf7"; mctx.fillRect(0, 0, w, h); mctx.strokeStyle = "#bfdbfe"; mctx.lineWidth = 2; for (let y = 70; y < h; y += 38) { mctx.beginPath(); mctx.moveTo(0, y); mctx.lineTo(w, y); mctx.stroke(); } mctx.strokeStyle = "#fca5a5"; mctx.beginPath(); mctx.moveTo(110, 0); mctx.lineTo(110, h); mctx.stroke(); }
-      else if (style === "woodDesk") { const g = mctx.createLinearGradient(0, 0, 0, h); g.addColorStop(0, "#b07d56"); g.addColorStop(1, "#8c5b37"); mctx.fillStyle = g; mctx.fillRect(0, 0, w, h); mctx.strokeStyle = "rgba(60,30,10,0.15)"; mctx.lineWidth = 3; for (let y = 0; y < h; y += 32) { mctx.beginPath(); mctx.moveTo(0, y); mctx.lineTo(w, y); mctx.stroke(); } }
-      else if (style === "pastelPink") { const g = mctx.createLinearGradient(0, 0, w, h); g.addColorStop(0, "#fce7f3"); g.addColorStop(1, "#f9a8d4"); mctx.fillStyle = g; mctx.fillRect(0, 0, w, h); }
+    function drawMockupBg(styleId) {
+      const w = mockupCanvas.width, h = mockupCanvas.height;
+      if (mockupCustomBg) { drawPhotoCover(mctx, mockupCustomBg, 0, 0, w, h); return; }
+      const bgObj = mockupBgOptions.find(b => b.id === styleId);
+      if (bgObj && bgObj.url) {
+        if (mockupBgImgCache[bgObj.url]) { drawPhotoCover(mctx, mockupBgImgCache[bgObj.url], 0, 0, w, h); return; }
+        loadImageUrl(bgObj.url, img => { mockupBgImgCache[bgObj.url] = img; drawMockup(); });
+        mctx.fillStyle = "#e5e7eb"; mctx.fillRect(0, 0, w, h);
+        return;
+      }
+      if (styleId === "whitePaper") { mctx.fillStyle = "#e5e7eb"; mctx.fillRect(0, 0, w, h); mctx.save(); mctx.shadowColor = "rgba(0,0,0,0.18)"; mctx.shadowBlur = 24; mctx.shadowOffsetY = 10; mctx.fillStyle = "#fff"; mctx.fillRect(90, 60, w - 180, h - 120); mctx.restore(); }
+      else if (styleId === "linedPaper") { mctx.fillStyle = "#fdfbf7"; mctx.fillRect(0, 0, w, h); mctx.strokeStyle = "#bfdbfe"; mctx.lineWidth = 2; for (let y = 70; y < h; y += 38) { mctx.beginPath(); mctx.moveTo(0, y); mctx.lineTo(w, y); mctx.stroke(); } mctx.strokeStyle = "#fca5a5"; mctx.beginPath(); mctx.moveTo(110, 0); mctx.lineTo(110, h); mctx.stroke(); }
+      else if (styleId === "woodDesk") { const g = mctx.createLinearGradient(0, 0, 0, h); g.addColorStop(0, "#b07d56"); g.addColorStop(1, "#8c5b37"); mctx.fillStyle = g; mctx.fillRect(0, 0, w, h); mctx.strokeStyle = "rgba(60,30,10,0.15)"; mctx.lineWidth = 3; for (let y = 0; y < h; y += 32) { mctx.beginPath(); mctx.moveTo(0, y); mctx.lineTo(w, y); mctx.stroke(); } }
+      else if (styleId === "pastelPink") { const g = mctx.createLinearGradient(0, 0, w, h); g.addColorStop(0, "#fce7f3"); g.addColorStop(1, "#f9a8d4"); mctx.fillStyle = g; mctx.fillRect(0, 0, w, h); }
       else { const g = mctx.createLinearGradient(0, 0, w, h); g.addColorStop(0, "#1f2937"); g.addColorStop(1, "#111827"); mctx.fillStyle = g; mctx.fillRect(0, 0, w, h); }
     }
     function drawCardTransformed(src, st, isPlastic = false) {
@@ -1090,7 +1140,7 @@
     document.getElementById("holderStyleSelect").onchange = applyMockupPreset;
     document.getElementById("cardModeSelect").onchange = applyMockupPreset;
     document.getElementById("mockupTargetSelect").onchange = syncMockupControls;
-    document.getElementById("mockupBgSelect").onchange = drawMockup;
+    document.getElementById("mockupBgSelect").onchange = () => { mockupCustomBg = null; drawMockup(); };
     document.getElementById("holderColorInput").oninput = drawMockup;
     document.getElementById("resetMockupPosBtn").onclick = applyMockupPreset;
     document.getElementById("refreshMockupBtn").onclick = () => { mockupFrontOverride = null; mockupBackOverride = null; drawMockup(); };
@@ -1257,8 +1307,18 @@
         else { dvbctx.fillStyle = f.color || "#111111"; dvbctx.textAlign = "left"; dvbctx.font = `bold ${f.size || 22}px ${f.font || "'Myanmar Text', Arial, sans-serif"}`; dvbctx.fillText(f.value || "", f.x, f.y); }
         dvbctx.restore();
       });
+      // ✅ Barcode Hint Bound for BOTH B LICENCE & E LICENCE
       if (dvBarPngImg) dvbctx.drawImage(dvBarPngImg, dvBarBox.x, dvBarBox.y, dvBarBox.w, dvBarBox.h);
-      else { dvbctx.save(); dvbctx.fillStyle = "rgba(156,163,175,0.14)"; dvbctx.strokeStyle = "rgba(107,114,128,0.35)"; dvbctx.lineWidth = 2; dvbctx.setLineDash([8,6]); dvbctx.fillRect(dvBarBox.x, dvBarBox.y, dvBarBox.w, dvBarBox.h); dvbctx.strokeRect(dvBarBox.x, dvBarBox.y, dvBarBox.w, dvBarBox.h); dvbctx.restore(); }
+      else {
+        dvbctx.save();
+        dvbctx.fillStyle = "rgba(156,163,175,0.14)";
+        dvbctx.strokeStyle = "rgba(107,114,128,0.45)";
+        dvbctx.lineWidth = 2;
+        dvbctx.setLineDash([8,6]);
+        dvbctx.fillRect(dvBarBox.x, dvBarBox.y, dvBarBox.w, dvBarBox.h);
+        dvbctx.strokeRect(dvBarBox.x, dvBarBox.y, dvBarBox.w, dvBarBox.h);
+        dvbctx.restore();
+      }
       drawQrOnCanvas(dvbctx, document.getElementById("dvQrTextInput").value, 755, 422, 118);
     }
 
@@ -1312,7 +1372,6 @@
     document.getElementById("dvbMoveDown").onclick = () => { const f = getDvbActive(); if (f) { f.y += 5; drawDvBack(); } };
     document.getElementById("dvbBlurRange").oninput = e => { const f = getDvbActive(); if (f) { f.blur = Number(e.target.value); document.getElementById("dvbBlurVal").textContent = f.blur; drawDvBack(); } };
 
-    // ✅ DV Front = FREE, DV Back = VIP ONLY
     document.getElementById("dvShowFrontBtn").onclick = () => { document.getElementById("dvFrontWrap").style.display = "block"; document.getElementById("dvBackWrap").style.display = "none"; document.getElementById("dvShowFrontBtn").className = "btn-primary"; document.getElementById("dvShowBackBtn").className = "btn-gray"; drawDvFront(); };
     document.getElementById("dvShowBackBtn").onclick = () => {
       if (!isVip && !isAdmin) { document.getElementById("payModal").style.display = "flex"; return; }
@@ -1327,12 +1386,10 @@
     document.getElementById("dvQrTextInput").oninput = drawDvBack;
 
     function downloadCanvas(cnv, filename) { const a = document.createElement("a"); a.download = filename; a.href = cnv.toDataURL("image/png"); a.click(); }
-    // ✅ Front ID, DV Front, and Card Holder (Front Only) download FREE
     document.getElementById("downloadBtn").onclick = () => { drawCard(); downloadCanvas(canvas, "funny-id-front.png"); };
     document.getElementById("downloadFreeBtn").onclick = () => { document.getElementById("payModal").style.display = "none"; drawCard(); downloadCanvas(canvas, "funny-id-front.png"); };
     document.getElementById("downloadDvFrontBtn").onclick = () => { drawDvFront(); downloadCanvas(dvFrontCanvas, "funny-dv-front.png"); };
     document.getElementById("downloadMockupBtn").onclick = () => { drawMockup(); downloadCanvas(mockupCanvas, "funny-id-mockup.png"); };
-    // 🔒 Back ID & DV Back download VIP ONLY
     document.getElementById("downloadBackBtn").onclick = () => { if (!isVip && !isAdmin) { document.getElementById("payModal").style.display = "flex"; return; } downloadCanvas(backCanvas, "funny-id-back-vip.png"); };
     document.getElementById("downloadDvBackBtn").onclick = () => { if (!isVip && !isAdmin) { document.getElementById("payModal").style.display = "flex"; return; } downloadCanvas(dvBackCanvas, "funny-dv-back-vip.png"); };
 
@@ -1385,9 +1442,26 @@
       const fList = document.getElementById("fontListAdmin");
       fList.innerHTML = fonts.map((fn, idx) => `<div class="row-flex"><span>${fn.name}</span><button class="btn-danger" style="padding:2px 6px;" data-delfont="${idx}">x</button></div>`).join("");
       fList.querySelectorAll("[data-delfont]").forEach(btn => btn.onclick = async () => { if (fonts.length > 1) { fonts.splice(Number(btn.dataset.delfont), 1); renderUI(); renderBackUI(); renderDvUI(); await saveSettingsToFirebase("saveStatus1"); } });
+
       const rmList = document.getElementById("rmListAdmin");
       rmList.innerHTML = readymadeTemplates.map((t, idx) => `<div class="row-flex"><span>[${t.type.toUpperCase()}] ${t.name}</span><button class="btn-danger" style="padding:2px 6px;" data-delrm="${idx}">x</button></div>`).join("");
       rmList.querySelectorAll("[data-delrm]").forEach(btn => btn.onclick = async () => { readymadeTemplates.splice(Number(btn.dataset.delrm), 1); renderReadymadeButtons(); renderAdminLists(); await saveSettingsToFirebase("saveStatus2"); });
+
+      // ✅ Card Holder Background Designs Admin List (Add / Delete)
+      const bgList = document.getElementById("mockupBgListAdmin");
+      if (bgList) {
+        bgList.innerHTML = mockupBgOptions.map((b, idx) => `<div class="row-flex"><span>${b.name}${b.url ? " (URL)" : " (Built-in)"}</span><button class="btn-danger" style="padding:2px 6px;" data-delbg="${idx}">x</button></div>`).join("");
+        bgList.querySelectorAll("[data-delbg]").forEach(btn => btn.onclick = async () => {
+          if (mockupBgOptions.length > 1) {
+            mockupBgOptions.splice(Number(btn.dataset.delbg), 1);
+            renderMockupBgSelect(); renderAdminLists(); drawMockup();
+            await saveSettingsToFirebase("saveStatusBg");
+          } else {
+            alert("အနည်းဆုံး Background Design ၁ ခု ချန်ထားရပါမည်။");
+          }
+        });
+      }
+
       const fdList = document.getElementById("fieldListAdmin");
       fdList.innerHTML = fields.map((f, idx) => `<div class="row-flex"><input type="text" value="${f.label}" data-editlabel="${idx}" style="flex:1; padding:4px;" /><button class="btn-danger" style="padding:4px 8px;" data-delfield="${idx}">ဖျက်</button></div>`).join("");
       fdList.querySelectorAll("[data-editlabel]").forEach(inp => inp.oninput = e => fields[Number(inp.dataset.editlabel)].label = e.target.value);
@@ -1405,6 +1479,17 @@
       if (!n || !u) return alert("Readymade နာမည်နှင့် URL ထည့်ပါ"); readymadeTemplates.push({ type: t, name: n, url: u });
       document.getElementById("newRmName").value = ""; document.getElementById("newRmUrl").value = "";
       renderReadymadeButtons(); renderAdminLists(); await saveSettingsToFirebase("saveStatus2");
+    };
+    document.getElementById("addMockupBgBtn").onclick = async () => {
+      const n = document.getElementById("newMockupBgName").value.trim(), u = document.getElementById("newMockupBgUrl").value.trim();
+      if (!n || !u) return alert("Background နာမည်နှင့် Image URL ထည့်ပါ");
+      const newId = "custom_" + Date.now();
+      mockupBgOptions.push({ id: newId, name: n, url: u });
+      document.getElementById("newMockupBgName").value = ""; document.getElementById("newMockupBgUrl").value = "";
+      renderMockupBgSelect(); renderAdminLists();
+      document.getElementById("mockupBgSelect").value = newId;
+      mockupCustomBg = null; drawMockup();
+      await saveSettingsToFirebase("saveStatusBg");
     };
     document.getElementById("addFieldBtn").onclick = async () => {
       const l = document.getElementById("newFieldLabel").value.trim(), v = document.getElementById("newFieldDefault").value.trim();
