@@ -5,12 +5,10 @@
   <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
   <title>Funny ID Template Maker Pro - GBTK STUDIO</title>
 
-  <!-- Website Favicon & Mobile Home Screen / Shortcut Icon -->
   <link id="faviconLink" rel="icon" type="image/jpeg" href="https://ik.imagekit.io/wypbjws3i/1798350266002.jpg" />
   <link id="shortcutIconLink" rel="shortcut icon" type="image/jpeg" href="https://ik.imagekit.io/wypbjws3i/1798350266002.jpg" />
   <link id="appleIconLink" rel="apple-touch-icon" sizes="180x180" href="https://ik.imagekit.io/wypbjws3i/1798350266002.jpg" />
 
-  <!-- Social Share Preview (Telegram / Facebook) -->
   <meta property="og:title" content="Funny ID Template Maker Pro - GBTK STUDIO" />
   <meta id="ogImageMeta" property="og:image" content="https://ik.imagekit.io/wypbjws3i/1798350266002.jpg" />
   <meta property="og:type" content="website" />
@@ -119,7 +117,7 @@
           </svg>
           Guide
         </a>
-        <button class="btn-vip-feature" id="newFeatureBtn">New Feature (VIP)</button>
+        <button class="btn-vip-feature" id="newFeatureBtn">Back ID (VIP)</button>
         <button class="btn-dark" id="openAdminBtn">Admin</button>
       </div>
     </div>
@@ -127,11 +125,11 @@
     <div class="nav-tabs">
       <button class="tab-btn active" data-tab="frontPage">1. Front ID Maker</button>
       <button class="tab-btn" data-tab="backPage" id="tabBackBtn">2. Back ID Editor (VIP)</button>
-      <button class="tab-btn" data-tab="mockupPage" id="tabMockupBtn">3. Card Holder & BG (VIP)</button>
-      <button class="tab-btn" data-tab="dvPage" id="tabDvBtn">4. Funny DV Licence (VIP)</button>
+      <button class="tab-btn" data-tab="mockupPage" id="tabMockupBtn">3. Card Holder & BG</button>
+      <button class="tab-btn" data-tab="dvPage" id="tabDvBtn">4. Funny DV Licence</button>
     </div>
 
-    <!-- PAGE 1: FRONT ID -->
+    <!-- PAGE 1: FRONT ID (FREE) -->
     <div id="frontPage" class="page-section active">
       <div class="canvas-wrap">
         <canvas id="idCanvas" width="900" height="580"></canvas>
@@ -170,7 +168,7 @@
       <div id="fieldsContainer" class="grid"></div>
       <div class="actions">
         <button class="btn-primary" id="downloadBtn">Front ID PNG ဒေါင်းလုဒ်ဆွဲရန်</button>
-        <button class="btn-gold" id="openPayBtn">VIP Unlock (Auto Payment)</button>
+        <button class="btn-gold" id="openPayBtn">Back ID VIP Unlock</button>
         <button class="btn-gray" id="resetBtn">အားလုံးရှင်းမည်</button>
       </div>
     </div>
@@ -217,7 +215,7 @@
         <button class="btn-vip-feature" id="sendToMockupBtn">Mockup Studio သို့ ပို့မည်</button>
       </div>
     </div>
-    <!-- PAGE 3: CARD HOLDER & BG MOCKUP (VIP) -->
+    <!-- PAGE 3: CARD HOLDER & BG MOCKUP (FREE for Front ID Only) -->
     <div id="mockupPage" class="page-section">
       <div class="canvas-wrap">
         <canvas id="mockupCanvas" width="1080" height="800"></canvas>
@@ -238,9 +236,9 @@
         <div>
           <label>ကတ်အရေအတွက် (Card Mode)</label>
           <select id="cardModeSelect">
-            <option value="both">Both (Front + Back နှစ်ကတ်)</option>
-            <option value="frontOnly">Front ID Only (အရှေ့တစ်ကတ်တည်း)</option>
-            <option value="backOnly">Back ID Only (အနောက်တစ်ကတ်တည်း)</option>
+            <option value="frontOnly" selected>Front ID Only (အရှေ့တစ်ကတ်တည်း - Free)</option>
+            <option value="both">Both (Front + Back နှစ်ကတ် - VIP)</option>
+            <option value="backOnly">Back ID Only (အနောက်တစ်ကတ်တည်း - VIP)</option>
           </select>
         </div>
         <div>
@@ -289,11 +287,11 @@
       </div>
     </div>
 
-    <!-- PAGE 4: FUNNY DV LICENCE -->
+    <!-- PAGE 4: FUNNY DV LICENCE (DV Front FREE, DV Back VIP) -->
     <div id="dvPage" class="page-section">
       <div class="btn-group" style="justify-content:center; margin-bottom:10px;">
-        <button type="button" class="btn-primary" id="dvShowFrontBtn">DV Front</button>
-        <button type="button" class="btn-gray" id="dvShowBackBtn">DV Back (QR & PNG Box)</button>
+        <button type="button" class="btn-primary" id="dvShowFrontBtn">DV Front (Free)</button>
+        <button type="button" class="btn-gray" id="dvShowBackBtn">DV Back (QR & PNG Box) (VIP)</button>
       </div>
 
       <div id="dvFrontWrap">
@@ -339,42 +337,40 @@
         </div>
         <div class="toolbar" style="background:#eef2ff; border-color:#c7d2fe;">
           <div>
-  <label>Photo X: <span id="dvPhXVal">636</span></label>
-  <div style="display:flex; align-items:center; gap:4px;">
-    <button type="button" onclick="adjustDvPhoto('dvPhXRange', -2)" style="min-width:34px; height:34px; font-size:18px; font-weight:bold;">-</button>
-    <input type="range" id="dvPhXRange" min="0" max="850" value="636" style="flex:1;" />
-    <button type="button" onclick="adjustDvPhoto('dvPhXRange', 2)" style="padding:2px 8px;">+</button>
-  </div>
-</div>
-<div>
-  <label>Photo Y: <span id="dvPhYVal">139</span></label>
-  <div style="display:flex; align-items:center; gap:4px;">
-    <button type="button" onclick="adjustDvPhoto('dvPhYRange', -2)" style="min-width:34px; height:34px; font-size:18px; font-weight:bold;">-</button>
-    <input type="range" id="dvPhYRange" min="0" max="450" value="139" style="flex:1;" />
-    <button type="button" onclick="adjustDvPhoto('dvPhYRange', 2)" style="padding:2px 8px;">+</button>
-  </div>
-</div>
-<div>
-  <label>Photo Width: <span id="dvPhWVal">220</span></label>
-  <div style="display:flex; align-items:center; gap:4px;">
-    <button type="button" onclick="adjustDvPhoto('dvPhWRange', -2)" style="min-width:34px; height:34px; font-size:18px; font-weight:bold;">-</button>
-    <input type="range" id="dvPhWRange" min="80" max="400" value="220" style="flex:1;" />
-    <button type="button" onclick="adjustDvPhoto('dvPhWRange', 2)" style="padding:2px 8px;">+</button>
-  </div>
-</div>
-<div>
-  <label>Photo Height: <span id="dvPhHVal">260</span></label>
-  <div style="display:flex; align-items:center; gap:4px;">
-    <button type="button" onclick="adjustDvPhoto('dvPhHRange', -2)" style="min-width:34px; height:34px; font-size:18px; font-weight:bold;">-</button>
-    <input type="range" id="dvPhHRange" min="80" max="420" value="260" style="flex:1;" />
-    <button type="button" onclick="adjustDvPhoto('dvPhHRange', 2)" style="padding:2px 8px;">+</button>
-  </div>
-</div>
-
+            <label>Photo X: <span id="dvPhXVal">636</span></label>
+            <div style="display:flex; align-items:center; gap:4px;">
+              <button type="button" onclick="adjustDvPhoto('dvPhXRange', -2)" style="min-width:34px; height:34px; font-size:18px; font-weight:bold;">-</button>
+              <input type="range" id="dvPhXRange" min="0" max="850" value="636" style="flex:1;" />
+              <button type="button" onclick="adjustDvPhoto('dvPhXRange', 2)" style="min-width:34px; height:34px; font-size:18px; font-weight:bold;">+</button>
+            </div>
+          </div>
+          <div>
+            <label>Photo Y: <span id="dvPhYVal">139</span></label>
+            <div style="display:flex; align-items:center; gap:4px;">
+              <button type="button" onclick="adjustDvPhoto('dvPhYRange', -2)" style="min-width:34px; height:34px; font-size:18px; font-weight:bold;">-</button>
+              <input type="range" id="dvPhYRange" min="0" max="450" value="139" style="flex:1;" />
+              <button type="button" onclick="adjustDvPhoto('dvPhYRange', 2)" style="min-width:34px; height:34px; font-size:18px; font-weight:bold;">+</button>
+            </div>
+          </div>
+          <div>
+            <label>Photo Width: <span id="dvPhWVal">220</span></label>
+            <div style="display:flex; align-items:center; gap:4px;">
+              <button type="button" onclick="adjustDvPhoto('dvPhWRange', -2)" style="min-width:34px; height:34px; font-size:18px; font-weight:bold;">-</button>
+              <input type="range" id="dvPhWRange" min="80" max="400" value="220" style="flex:1;" />
+              <button type="button" onclick="adjustDvPhoto('dvPhWRange', 2)" style="min-width:34px; height:34px; font-size:18px; font-weight:bold;">+</button>
+            </div>
+          </div>
+          <div>
+            <label>Photo Height: <span id="dvPhHVal">260</span></label>
+            <div style="display:flex; align-items:center; gap:4px;">
+              <button type="button" onclick="adjustDvPhoto('dvPhHRange', -2)" style="min-width:34px; height:34px; font-size:18px; font-weight:bold;">-</button>
+              <input type="range" id="dvPhHRange" min="80" max="420" value="260" style="flex:1;" />
+              <button type="button" onclick="adjustDvPhoto('dvPhHRange', 2)" style="min-width:34px; height:34px; font-size:18px; font-weight:bold;">+</button>
+            </div>
+          </div>
           <div><button type="button" class="btn-primary" id="dvAutoFitPhotoBtn" style="width:100%;">ကွက်တိပြန်ချိန်မည် (Reset Photo)</button></div>
         </div>
 
-        <!-- NEW: Photo Watermark / Logo Overlay Controls -->
         <div class="toolbar" style="background:#ecfdf5; border-color:#6ee7b7;">
           <div style="display:flex; align-items:center; gap:6px;">
             <input type="checkbox" id="dvPhotoOverlayToggle" checked style="width:18px; height:18px; cursor:pointer;" />
@@ -551,7 +547,7 @@
   <div class="modal-bg" id="payModal">
     <div class="modal">
       <div style="display:flex; justify-content:space-between; align-items:center;">
-        <h2>VIP Unlock (Auto Payment)</h2>
+        <h2>VIP Unlock (Back ID & DV Back)</h2>
         <button class="btn-gray" id="closePayBtn">X</button>
       </div>
       <div class="card-box">
@@ -591,7 +587,7 @@
         <h3 style="margin:0 0 6px; font-size:0.9rem;">Order History (ဝယ်ယူမှုမှတ်တမ်း)</h3>
         <div id="orderHistoryList" style="font-size:0.8rem; color:#374151;">မှတ်တမ်း မရှိသေးပါ။</div>
       </div>
-      <button class="btn-primary" id="downloadFreeBtn" style="width:100%;">Watermark ဖြင့် Front ID အခမဲ့ ဒေါင်းလုဒ်ဆွဲမည်</button>
+      <button class="btn-primary" id="downloadFreeBtn" style="width:100%;">Front ID အခမဲ့ ဒေါင်းလုဒ်ဆွဲမည်</button>
     </div>
   </div>
   <script type="module">
@@ -667,17 +663,16 @@
     ];
 
     let dvFrontFields = [
-  { id: "dvNoMm", label: "အမှတ် (မြန်မာ)", value: "ခ/၀၀၅၉၉/၂၄", x: 220, y: 150, size: 24, color: "#111111", font: fonts[0].family, blur: 0 },
-  { id: "dvNoEn", label: "No. (EN)", value: "B/00299/24", x: 220, y: 190, size: 30, color: "#111111", font: fonts[0].family, blur: 0 },
-  { id: "dvNameMm", label: "အမည် (မြန်မာ)", value: "သန်းဇော်", x: 220, y: 220, size: 24, color: "#111111", font: fonts[0].family, blur: 0 },
-  { id: "dvNameEn", label: "Name (EN)", value: "THAN ZAW", x: 220, y: 255, size: 30, color: "#111111", font: fonts[0].family, blur: 0 },
-  { id: "dvNrcMm", label: "မှတ်ပုံတင်အမှတ် (မြန်မာ)", value: "၁၄/ပပန(နိုင်)၃၄၉၆၂၁၀", x: 220, y: 282, size: 22, color: "#111111", font: fonts[0].family, blur: 0 },
-  { id: "dvNrcEn", label: "N.R.C No. (EN)", value: "14/PPN(N)3496210", x: 220, y: 320, size: 30, color: "#111111", font: fonts[0].family, blur: 0 },
-  { id: "dvDobMm", label: "မွေးသက္ကရာဇ် (မြန်မာ)", value: "၁၀-၁-၁၉၈၉", x: 220, y: 345, size: 22, color: "#111111", font: fonts[0].family, blur: 0 },
-  { id: "dvDobEn", label: "Date of Birth (EN)", value: "10-1-1989", x: 220, y: 380, size: 30, color: "#111111", font: fonts[0].family, blur: 0 },
-  { id: "dvBloodMm", label: "သွေးအုပ်စု (မြန်မာ)", value: "ဘီ", x: 220, y: 410, size: 22, color: "#111111", font: fonts[0].family, blur: 0 },
-  { id: "dvBloodEn", label: "Blood Type (EN)", value: "B", x: 220, y: 445, size: 30, color: "#111111", font: fonts[0].family, blur: 0 },
-
+      { id: "dvNoMm", label: "အမှတ် (မြန်မာ)", value: "ခ/၀၀၅၉၉/၂၄", x: 220, y: 150, size: 24, color: "#111111", font: fonts[0].family, blur: 0 },
+      { id: "dvNoEn", label: "No. (EN)", value: "B/00299/24", x: 220, y: 190, size: 30, color: "#111111", font: fonts[0].family, blur: 0 },
+      { id: "dvNameMm", label: "အမည် (မြန်မာ)", value: "သန်းဇော်", x: 220, y: 220, size: 24, color: "#111111", font: fonts[0].family, blur: 0 },
+      { id: "dvNameEn", label: "Name (EN)", value: "THAN ZAW", x: 220, y: 255, size: 30, color: "#111111", font: fonts[0].family, blur: 0 },
+      { id: "dvNrcMm", label: "မှတ်ပုံတင်အမှတ် (မြန်မာ)", value: "၁၄/ပပန(နိုင်)၃၄၉၆၂၁၀", x: 220, y: 282, size: 22, color: "#111111", font: fonts[0].family, blur: 0 },
+      { id: "dvNrcEn", label: "N.R.C No. (EN)", value: "14/PPN(N)3496210", x: 220, y: 320, size: 30, color: "#111111", font: fonts[0].family, blur: 0 },
+      { id: "dvDobMm", label: "မွေးသက္ကရာဇ် (မြန်မာ)", value: "၁၀-၁-၁၉၈၉", x: 220, y: 345, size: 22, color: "#111111", font: fonts[0].family, blur: 0 },
+      { id: "dvDobEn", label: "Date of Birth (EN)", value: "10-1-1989", x: 220, y: 380, size: 30, color: "#111111", font: fonts[0].family, blur: 0 },
+      { id: "dvBloodMm", label: "သွေးအုပ်စု (မြန်မာ)", value: "ဘီ", x: 220, y: 410, size: 22, color: "#111111", font: fonts[0].family, blur: 0 },
+      { id: "dvBloodEn", label: "Blood Type (EN)", value: "B", x: 220, y: 445, size: 30, color: "#111111", font: fonts[0].family, blur: 0 },
       { id: "dvExpMm", label: "ကုန်ဆုံးရက် (မြန်မာ)", value: "၁၂-၉-၂၀၂၉", x: 220, y: 475, size: 24, color: "#111111", font: fonts[0].family, blur: 0 },
       { id: "dvExpEn", label: "Valid up to (EN)", value: "12-9-2029", x: 220, y: 512, size: 30, color: "#111111", font: fonts[0].family, blur: 0 },
       { id: "dvSign", label: "လက်မှတ်", value: "Meow~", x: 675, y: 448, size: 32, color: "#1f2937", font: fonts[2].family, blur: 0 }
@@ -712,12 +707,8 @@
 
     function applyShortcutIcon() {
       const url = shortcutIconUrl || "https://ik.imagekit.io/wypbjws3i/1798350266002.jpg";
-      ["faviconLink", "shortcutIconLink", "appleIconLink"].forEach(id => {
-        const el = document.getElementById(id); if (el) el.href = url;
-      });
-      ["ogImageMeta", "twitterImageMeta"].forEach(id => {
-        const el = document.getElementById(id); if (el) el.content = url;
-      });
+      ["faviconLink", "shortcutIconLink", "appleIconLink"].forEach(id => { const el = document.getElementById(id); if (el) el.href = url; });
+      ["ogImageMeta", "twitterImageMeta"].forEach(id => { const el = document.getElementById(id); if (el) el.content = url; });
       const inp = document.getElementById("adminShortcutIconInput"); if (inp) inp.value = url;
       const prev = document.getElementById("adminShortcutIconPreview"); if (prev) prev.src = url;
     }
@@ -739,9 +730,7 @@
       const sEl = statusElId ? document.getElementById(statusElId) : null;
       if (sEl) sEl.textContent = "Saving...";
       try {
-        await setDoc(doc(db, "funny_id_settings", "config"), {
-          fonts, fields, readymadeTemplates, telegramUrl, guideGroupUrl, shortcutIconUrl, vipPrices, updatedAt: Date.now()
-        });
+        await setDoc(doc(db, "funny_id_settings", "config"), { fonts, fields, readymadeTemplates, telegramUrl, guideGroupUrl, shortcutIconUrl, vipPrices, updatedAt: Date.now() });
         applyTelegramLink(); applyShortcutIcon(); applyVipPricesUI();
         if (sEl) { sEl.textContent = "✓ Saved!"; setTimeout(() => { if (sEl.textContent === "✓ Saved!") sEl.textContent = ""; }, 2500); }
         if (showAlert) alert("Firebase သို့ အောင်မြင်စွာ သိမ်းဆည်းပြီးပါပြီ။");
@@ -755,24 +744,14 @@
       const gInp = document.getElementById("adminGuideGroupInput"); if (gInp) gInp.value = guideGroupUrl || "https://t.me/+SulmkBUKP-5mZTZl";
     }
 
-    function loadImageUrl(url, cb) {
-      const img = new Image(); img.crossOrigin = "anonymous";
-      img.onload = () => cb(img); img.onerror = () => alert("ပုံဖွင့်မရပါ: " + url); img.src = url;
-    }
-    const loadImage = (file, cb) => {
-      if (!file) return;
-      const r = new FileReader();
-      r.onload = ev => { const img = new Image(); img.onload = () => cb(img); img.src = ev.target.result; };
-      r.readAsDataURL(file);
-    };
+    function loadImageUrl(url, cb) { const img = new Image(); img.crossOrigin = "anonymous"; img.onload = () => cb(img); img.onerror = () => alert("ပုံဖွင့်မရပါ: " + url); img.src = url; }
+    const loadImage = (file, cb) => { if (!file) return; const r = new FileReader(); r.onload = ev => { const img = new Image(); img.onload = () => cb(img); img.src = ev.target.result; }; r.readAsDataURL(file); };
 
     function bindRmBar(boxId, type, cb) {
       const box = document.getElementById(boxId); if (!box) return;
       const items = readymadeTemplates.filter(t => String(t.type || "").toLowerCase() === String(type).toLowerCase());
       box.innerHTML = items.length ? items.map(t => `<button type="button" class="btn-rm" data-url="${t.url}">${t.name}</button>`).join("") : `<span style="font-size:0.78rem; color:#6b7280;">Admin Panel မှ ထပ်ထည့်နိုင်ပါသည်။</span>`;
-      box.querySelectorAll(".btn-rm").forEach(btn => {
-        btn.onclick = () => { box.querySelectorAll(".btn-rm").forEach(b => b.classList.remove("active")); btn.classList.add("active"); loadImageUrl(btn.dataset.url, cb); };
-      });
+      box.querySelectorAll(".btn-rm").forEach(btn => { btn.onclick = () => { box.querySelectorAll(".btn-rm").forEach(b => b.classList.remove("active")); btn.classList.add("active"); loadImageUrl(btn.dataset.url, cb); }; });
     }
 
     function renderReadymadeButtons() {
@@ -783,15 +762,21 @@
       bindRmBar("dvSealReadymadeList", "dvSeal", img => { dvSealImg = img; drawDvFront(); });
     }
 
+    // ✅ ONLY Back ID (backPage) requires VIP; Front ID, Card Holder, and DV Front are FREE!
     function switchTab(tabId) {
-      if ((tabId === "backPage" || tabId === "mockupPage" || tabId === "dvPage") && !isVip && !isAdmin) { document.getElementById("payModal").style.display = "flex"; return; }
+      if (tabId === "backPage" && !isVip && !isAdmin) { document.getElementById("payModal").style.display = "flex"; return; }
       document.querySelectorAll(".page-section").forEach(el => el.classList.remove("active"));
       document.querySelectorAll(".tab-btn").forEach(el => el.classList.remove("active"));
       document.getElementById(tabId).classList.add("active");
       document.querySelector(`.tab-btn[data-tab="${tabId}"]`).classList.add("active");
       if (tabId === "backPage") drawBackCard();
-      if (tabId === "mockupPage") drawMockup();
-      if (tabId === "dvPage") { drawDvFront(); drawDvBack(); }
+      if (tabId === "mockupPage") {
+        if (!isVip && !isAdmin && document.getElementById("cardModeSelect").value !== "frontOnly") {
+          document.getElementById("cardModeSelect").value = "frontOnly";
+        }
+        applyMockupPreset();
+      }
+      if (tabId === "dvPage") { drawDvFront(); if (isVip || isAdmin) drawDvBack(); }
     }
     document.querySelectorAll(".tab-btn").forEach(btn => btn.addEventListener("click", () => switchTab(btn.dataset.tab)));
     document.getElementById("newFeatureBtn").onclick = () => switchTab("backPage");
@@ -825,7 +810,7 @@
         }
       } catch (e) { console.log("Defaults:", e.message); }
       applyTelegramLink(); applyShortcutIcon(); applyVipPricesUI(); renderUI(); renderBackUI(); renderDvUI(); renderReadymadeButtons(); renderOrderHistory();
-      drawCard(); drawBackCard(); drawMockup(); drawDvFront(); drawDvBack();
+      drawCard(); drawBackCard(); applyMockupPreset(); drawDvFront(); drawDvBack();
     }
 
     async function checkVipStatus() {
@@ -844,7 +829,6 @@
         drawCard(); drawBackCard(); drawMockup();
       } catch (e) { console.log("VIP check:", e.message); }
     }
-
     const getActiveField = () => fields.find(f => f.id === activeFieldId) || fields[0];
     function renderUI() {
       document.getElementById("activeFieldSelect").innerHTML = fields.map(f => `<option value="${f.id}" ${f.id === activeFieldId ? "selected" : ""}>${f.label}</option>`).join("");
@@ -867,7 +851,8 @@
       document.getElementById("sizeDisplay").textContent = f.size; document.getElementById("fontColorInput").value = f.color;
       document.querySelectorAll("#fieldsContainer .field").forEach((el, idx) => el.classList.toggle("active", fields[idx]?.id === activeFieldId));
     }
-    function drawCard(includeWatermark = true) {
+    // ✅ Front ID is FREE (no watermark needed)
+    function drawCard() {
       ctx.clearRect(0, 0, canvas.width, canvas.height);
       if (bgImage) ctx.drawImage(bgImage, 0, 0, canvas.width, canvas.height);
       else {
@@ -884,10 +869,6 @@
       else if (!bgImage) { ctx.fillStyle = "#9ca3af"; ctx.textAlign = "center"; ctx.font = "18px sans-serif"; ctx.fillText("ပုံထည့်ရန်", 177, 200); }
       ctx.textAlign = "left";
       fields.forEach(f => { ctx.fillStyle = f.color || "#111111"; ctx.font = `bold ${f.size || 24}px ${f.font || "'Myanmar Text', sans-serif"}`; ctx.fillText(f.value || "", f.x, f.y); });
-      if (includeWatermark && !isVip && !isAdmin) {
-        ctx.save(); ctx.translate(canvas.width / 2, canvas.height / 2); ctx.rotate(-0.35);
-        ctx.fillStyle = "rgba(0,0,0,0.16)"; ctx.textAlign = "center"; ctx.font = "bold 48px sans-serif"; ctx.fillText("PREVIEW - GBTK STUDIO", 0, 0); ctx.restore();
-      }
     }
 
     const getBackActive = () => backFields.find(f => f.id === backActiveId) || backFields[0];
@@ -953,7 +934,6 @@
       document.getElementById("dvPhWRange").value = dvPhotoBox.w; document.getElementById("dvPhWVal").textContent = dvPhotoBox.w;
       document.getElementById("dvPhHRange").value = dvPhotoBox.h; document.getElementById("dvPhHVal").textContent = dvPhotoBox.h;
     }
-
     function syncDvBarSliders() {
       document.getElementById("dvBarXRange").value = dvBarBox.x; document.getElementById("dvBarXVal").textContent = dvBarBox.x;
       document.getElementById("dvBarYRange").value = dvBarBox.y; document.getElementById("dvBarYVal").textContent = dvBarBox.y;
@@ -964,8 +944,7 @@
     let dvfDragMode = null, dvfOffX = 0, dvfOffY = 0;
     const getDvfPos = e => { const r = dvFrontCanvas.getBoundingClientRect(), cx = e.touches ? e.touches[0].clientX : e.clientX, cy = e.touches ? e.touches[0].clientY : e.clientY; return { x: (cx - r.left) * (dvFrontCanvas.width / r.width), y: (cy - r.top) * (dvFrontCanvas.height / r.height) }; };
     const dvfStart = e => {
-      const p = getDvfPos(e);
-      const sealSize = Number(document.getElementById("dvSealSizeRange").value) || 120;
+      const p = getDvfPos(e), sealSize = Number(document.getElementById("dvSealSizeRange").value) || 120;
       if (Math.hypot(p.x - dvSealPos.x, p.y - dvSealPos.y) <= sealSize / 2) { dvfDragMode = "seal"; dvfOffX = p.x - dvSealPos.x; dvfOffY = p.y - dvSealPos.y; if (e.cancelable) e.preventDefault(); return; }
       for (let i = dvFrontFields.length - 1; i >= 0; i--) {
         const f = dvFrontFields[i]; dvfctx.font = `bold ${f.size}px ${f.font}`; const w = Math.max(dvfctx.measureText(f.value || "Text").width, 40);
@@ -991,9 +970,7 @@
         const f = dvBackFields[i]; dvbctx.font = `bold ${f.size}px ${f.font}`; const w = Math.max(dvbctx.measureText(f.value || "Text").width, 40);
         if (p.x >= f.x - 10 && p.x <= f.x + w + 10 && p.y >= f.y - f.size - 8 && p.y <= f.y + 10) { dvbActiveId = f.id; dvbDragMode = "text"; dvbOffX = p.x - f.x; dvbOffY = p.y - f.y; syncDvbToolbar(); if (e.cancelable) e.preventDefault(); return; }
       }
-      if (p.x >= dvBarBox.x && p.x <= dvBarBox.x + dvBarBox.w && p.y >= dvBarBox.y && p.y <= dvBarBox.y + dvBarBox.h) {
-        dvbDragMode = "barpng"; dvbOffX = p.x - dvBarBox.x; dvbOffY = p.y - dvBarBox.y; if (e.cancelable) e.preventDefault();
-      }
+      if (p.x >= dvBarBox.x && p.x <= dvBarBox.x + dvBarBox.w && p.y >= dvBarBox.y && p.y <= dvBarBox.y + dvBarBox.h) { dvbDragMode = "barpng"; dvbOffX = p.x - dvBarBox.x; dvbOffY = p.y - dvBarBox.y; if (e.cancelable) e.preventDefault(); }
     };
     const dvbMove = e => {
       if (!dvbDragMode) return; const p = getDvbPos(e);
@@ -1030,11 +1007,14 @@
     document.getElementById("fingerprintUpload").onchange = e => loadImage(e.target.files[0], img => { fingerprintImg = img; drawBackCard(); });
     document.getElementById("mockupCustomBgUpload").onchange = e => loadImage(e.target.files[0], img => { mockupCustomBg = img; drawMockup(); });
     document.getElementById("mockupFrontUpload").onchange = e => loadImage(e.target.files[0], img => { mockupFrontOverride = img; drawMockup(); });
-    document.getElementById("mockupBackUpload").onchange = e => loadImage(e.target.files[0], img => { mockupBackOverride = img; drawMockup(); });
+    document.getElementById("mockupBackUpload").onchange = e => { if (!isVip && !isAdmin) { e.target.value = ""; document.getElementById("payModal").style.display = "flex"; return; } loadImage(e.target.files[0], img => { mockupBackOverride = img; drawMockup(); }); };
 
-    let mkState = { front: { x: 295, y: 400, w: 450, h: 290, rot: 0 }, back: { x: 785, y: 400, w: 450, h: 290, rot: 0 } };
+    let mkState = { front: { x: 540, y: 400, w: 660, h: 425, rot: 0 }, back: { x: 785, y: 400, w: 450, h: 290, rot: 0 } };
     function applyMockupPreset() {
-      const style = document.getElementById("holderStyleSelect").value, mode = document.getElementById("cardModeSelect").value;
+      const style = document.getElementById("holderStyleSelect").value;
+      const modeEl = document.getElementById("cardModeSelect");
+      if (!isVip && !isAdmin && modeEl.value !== "frontOnly") { modeEl.value = "frontOnly"; document.getElementById("payModal").style.display = "flex"; }
+      const mode = modeEl.value;
       if (style === "sideBySide" || style === "plasticCard") {
         if (mode === "frontOnly") mkState.front = { x: 540, y: 400, w: 660, h: 425, rot: 0 };
         else if (mode === "backOnly") mkState.back = { x: 540, y: 400, w: 660, h: 425, rot: 0 };
@@ -1086,14 +1066,13 @@
     function drawMockup() {
       const style = document.getElementById("holderStyleSelect").value, mode = document.getElementById("cardModeSelect").value, bgStyle = document.getElementById("mockupBgSelect").value, holderColor = document.getElementById("holderColorInput").value;
       const isPlastic = style === "plasticCard";
-      drawMockupBg(bgStyle); drawCard(false); drawBackCard();
+      drawMockupBg(bgStyle); drawCard(); if (isVip || isAdmin) drawBackCard();
       const fSrc = mockupFrontOverride || canvas, bSrc = mockupBackOverride || backCanvas;
       if (style === "lanyard") { mctx.fillStyle = holderColor; mctx.fillRect(510, 0, 60, 130); mctx.fillStyle = "#9ca3af"; drawRoundRect(mctx, 495, 115, 90, 34, 8); mctx.fill(); mctx.save(); mctx.shadowColor = "rgba(0,0,0,0.3)"; mctx.shadowBlur = 24; drawRoundRect(mctx, 270, 145, 540, 560, 22); mctx.fillStyle = holderColor; mctx.fill(); mctx.restore(); drawRoundRect(mctx, 292, 175, 496, 505, 16); mctx.fillStyle = "rgba(255,255,255,0.22)"; mctx.fill(); }
       else if (style === "sleeve") { mctx.save(); mctx.shadowColor = "rgba(0,0,0,0.35)"; mctx.shadowBlur = 28; drawRoundRect(mctx, 180, 110, 720, 580, 28); mctx.fillStyle = holderColor; mctx.fill(); mctx.restore(); mctx.save(); mctx.setLineDash([8, 6]); mctx.strokeStyle = "rgba(255,255,255,0.45)"; mctx.lineWidth = 2; drawRoundRect(mctx, 196, 126, 688, 548, 22); mctx.stroke(); mctx.restore(); }
-      if (mode === "both" || mode === "backOnly") drawCardTransformed(bSrc, mkState.back, isPlastic);
+      if ((mode === "both" || mode === "backOnly") && (isVip || isAdmin)) drawCardTransformed(bSrc, mkState.back, isPlastic);
       if (mode === "both" || mode === "frontOnly") drawCardTransformed(fSrc, mkState.front, isPlastic);
       if (style === "sleeve") { drawRoundRect(mctx, 210, 460, 660, 200, 16); mctx.fillStyle = holderColor; mctx.fill(); mctx.fillStyle = "rgba(255,255,255,0.75)"; mctx.textAlign = "center"; mctx.font = "bold 24px sans-serif"; mctx.fillText("GBTK STUDIO • ID HOLDER", 540, 575); }
-      drawCard(true);
     }
 
     let mkDragging = false, mkOffX = 0, mkOffY = 0;
@@ -1101,7 +1080,7 @@
     const mkStart = e => {
       const p = getMkPos(e), mode = document.getElementById("cardModeSelect").value, hit = st => Math.abs(p.x - st.x) <= st.w / 2 && Math.abs(p.y - st.y) <= st.h / 2;
       if ((mode === "both" || mode === "frontOnly") && hit(mkState.front)) { document.getElementById("mockupTargetSelect").value = "front"; mkDragging = true; mkOffX = p.x - mkState.front.x; mkOffY = p.y - mkState.front.y; }
-      else if ((mode === "both" || mode === "backOnly") && hit(mkState.back)) { document.getElementById("mockupTargetSelect").value = "back"; mkDragging = true; mkOffX = p.x - mkState.back.x; mkOffY = p.y - mkState.back.y; }
+      else if ((mode === "both" || mode === "backOnly") && (isVip || isAdmin) && hit(mkState.back)) { document.getElementById("mockupTargetSelect").value = "back"; mkDragging = true; mkOffX = p.x - mkState.back.x; mkOffY = p.y - mkState.back.y; }
       if (mkDragging) { syncMockupControls(); if (e.cancelable) e.preventDefault(); }
     };
     const mkMove = e => { if (!mkDragging) return; const p = getMkPos(e), t = document.getElementById("mockupTargetSelect").value; mkState[t].x = Math.round(p.x - mkOffX); mkState[t].y = Math.round(p.y - mkOffY); drawMockup(); if (e.cancelable) e.preventDefault(); };
@@ -1185,48 +1164,32 @@
       c.restore();
     }
 
-    // NEW: Draw Circular Watermark Logo + MYANMAR / ROAD TRANSPORT / Name / NRC on Photo
+    function drawPhotoOverlay(c, box) {
+      const enabled = document.getElementById("dvPhotoOverlayToggle")?.checked;
+      if (!enabled) return;
+      const op = (Number(document.getElementById("dvPhOvOpRange")?.value) || 35) / 100;
+      const nameVal = (dvFrontFields.find(f => f.id === "dvNameEn")?.value || "").trim();
+      const nrcVal = (dvFrontFields.find(f => f.id === "dvNrcEn")?.value || "").trim();
+      c.save(); c.beginPath(); c.rect(box.x, box.y, box.w, box.h); c.clip();
+      c.globalAlpha = Math.min(0.9, op + 0.45); c.fillStyle = "#064e3b"; c.font = "bold 9px Arial, sans-serif";
+      c.textAlign = "left"; if (nameVal) c.fillText(nameVal, box.x + 6, box.y + 13);
+      c.textAlign = "right"; if (nrcVal) c.fillText(nrcVal, box.x + box.w - 6, box.y + 13);
+      c.restore();
+    }
 
-                function drawPhotoOverlay(c, box) {
-  const enabled = document.getElementById("dvPhotoOverlayToggle")?.checked;
-  if (!enabled) return;
-  const op = (Number(document.getElementById("dvPhOvOpRange")?.value) || 35) / 100;
-  const nameVal = (dvFrontFields.find(f => f.id === "dvNameEn")?.value || "").trim();
-  const nrcVal = (dvFrontFields.find(f => f.id === "dvNrcEn")?.value || "").trim();
+    window.adjustDvPhoto = function(id, step) {
+      const el = document.getElementById(id); if (!el) return;
+      let val = Number(el.value) + step;
+      if (val < Number(el.min)) val = Number(el.min);
+      if (val > Number(el.max)) val = Number(el.max);
+      el.value = val; el.dispatchEvent(new Event("input"));
+    };
 
-  c.save();
-  c.beginPath(); c.rect(box.x, box.y, box.w, box.h); c.clip();
-
-  // Top microtext: Name (Left) & NRC (Right)
-  c.globalAlpha = Math.min(0.9, op + 0.45);
-  c.fillStyle = "#064e3b";
-  c.font = "bold 9px Arial, sans-serif";
-  c.textAlign = "left";
-  if (nameVal) c.fillText(nameVal, box.x + 6, box.y + 13);
-  c.textAlign = "right";
-  if (nrcVal) c.fillText(nrcVal, box.x + box.w - 6, box.y + 13);
-
-  c.restore();
-}
-function adjustDvPhoto(id, step) {
-  const el = document.getElementById(id);
-  if (!el) return;
-  const min = Number(el.min);
-  const max = Number(el.max);
-  let val = Number(el.value) + step;
-  if (val < min) val = min;
-  if (val > max) val = max;
-  el.value = val;
-  el.dispatchEvent(new Event("input"));
-}
     function drawDvFront() {
       dvfctx.clearRect(0, 0, dvFrontCanvas.width, dvFrontCanvas.height);
       if (dvFrontBg) {
-        dvfctx.save();
-                drawRoundRect(dvfctx, 14, 14, dvFrontCanvas.width - 28, dvFrontCanvas.height - 42, 70);
-        dvfctx.clip();
-        dvfctx.drawImage(dvFrontBg, 0, 0, dvFrontCanvas.width, dvFrontCanvas.height);
-        dvfctx.restore();
+        dvfctx.save(); drawRoundRect(dvfctx, 14, 14, dvFrontCanvas.width - 28, dvFrontCanvas.height - 42, 70); dvfctx.clip();
+        dvfctx.drawImage(dvFrontBg, 0, 0, dvFrontCanvas.width, dvFrontCanvas.height); dvfctx.restore();
       } else {
         const g = dvfctx.createLinearGradient(0, 0, dvFrontCanvas.width, dvFrontCanvas.height);
         g.addColorStop(0, "#d9f99d"); g.addColorStop(0.5, "#bbf7d0"); g.addColorStop(1, "#a7f3d0");
@@ -1242,28 +1205,15 @@ function adjustDvPhoto(id, step) {
         dvfctx.fillStyle = "#111111"; dvfctx.textAlign = "center"; dvfctx.font = 'bold 20px "Myanmar Text", sans-serif';
         dvfctx.fillText("ညွှန်ကြားရေးမှူး(ယာဉ်စစ်)", 738, 520);
       }
-            if (dvUserPhoto) {
-  
-        // 2. Draw user photo on top
+      if (dvUserPhoto) {
         drawPhotoCover(dvfctx, dvUserPhoto, dvPhotoBox.x, dvPhotoBox.y, dvPhotoBox.w, dvPhotoBox.h);
-
-        // 3. Draw MYANMAR / ROAD TRANSPORT / Name / NRC overlay
         drawPhotoOverlay(dvfctx, dvPhotoBox);
-
-        // 4. Blend original card's diagonal circular logo seamlessly over the photo
         if (dvFrontBg) {
-          dvfctx.save();
-                        dvfctx.globalCompositeOperation = "screen";
-          dvfctx.globalAlpha = 0.70;
-
-          dvfctx.beginPath();
-          dvfctx.rect(dvPhotoBox.x, dvPhotoBox.y, dvPhotoBox.w, dvPhotoBox.h);
-          dvfctx.clip();
-                             dvfctx.drawImage(dvFrontBg, 0, 0, dvFrontCanvas.width, dvFrontCanvas.height);
-          dvfctx.restore();
+          dvfctx.save(); dvfctx.globalCompositeOperation = "screen"; dvfctx.globalAlpha = 0.70;
+          dvfctx.beginPath(); dvfctx.rect(dvPhotoBox.x, dvPhotoBox.y, dvPhotoBox.w, dvPhotoBox.h); dvfctx.clip();
+          dvfctx.drawImage(dvFrontBg, 0, 0, dvFrontCanvas.width, dvFrontCanvas.height); dvfctx.restore();
         }
       }
-      
       const sealBlur = Number(document.getElementById("dvSealBlurRange").value) || 0;
       const sealOp = (Number(document.getElementById("dvSealOpRange").value) || 75) / 100;
       const sealSize = Number(document.getElementById("dvSealSizeRange").value) || 120;
@@ -1307,48 +1257,31 @@ function adjustDvPhoto(id, step) {
         else { dvbctx.fillStyle = f.color || "#111111"; dvbctx.textAlign = "left"; dvbctx.font = `bold ${f.size || 22}px ${f.font || "'Myanmar Text', Arial, sans-serif"}`; dvbctx.fillText(f.value || "", f.x, f.y); }
         dvbctx.restore();
       });
-
-      if (dvBarPngImg) {
-        dvbctx.drawImage(dvBarPngImg, dvBarBox.x, dvBarBox.y, dvBarBox.w, dvBarBox.h);
-      } else {
-        dvbctx.save();
-        dvbctx.fillStyle = "rgba(156, 163, 175, 0.14)";
-        dvbctx.strokeStyle = "rgba(107, 114, 128, 0.35)";
-        dvbctx.lineWidth = 2;
-        dvbctx.setLineDash([8, 6]);
-        dvbctx.fillRect(dvBarBox.x, dvBarBox.y, dvBarBox.w, dvBarBox.h);
-        dvbctx.strokeRect(dvBarBox.x, dvBarBox.y, dvBarBox.w, dvBarBox.h);
-        dvbctx.restore();
-      }
+      if (dvBarPngImg) dvbctx.drawImage(dvBarPngImg, dvBarBox.x, dvBarBox.y, dvBarBox.w, dvBarBox.h);
+      else { dvbctx.save(); dvbctx.fillStyle = "rgba(156,163,175,0.14)"; dvbctx.strokeStyle = "rgba(107,114,128,0.35)"; dvbctx.lineWidth = 2; dvbctx.setLineDash([8,6]); dvbctx.fillRect(dvBarBox.x, dvBarBox.y, dvBarBox.w, dvBarBox.h); dvbctx.strokeRect(dvBarBox.x, dvBarBox.y, dvBarBox.w, dvBarBox.h); dvbctx.restore(); }
       drawQrOnCanvas(dvbctx, document.getElementById("dvQrTextInput").value, 755, 422, 118);
     }
 
-    // Bind Photo Overlay Controls
     document.getElementById("dvPhotoOverlayToggle").onchange = drawDvFront;
     document.getElementById("dvPhOvOpRange").oninput = e => { document.getElementById("dvPhOvOpVal").textContent = (Number(e.target.value) / 100).toFixed(2); drawDvFront(); };
     document.getElementById("dvPhOvSizeRange").oninput = e => { document.getElementById("dvPhOvSizeVal").textContent = e.target.value; drawDvFront(); };
     document.getElementById("dvPhTopLeftInput").oninput = drawDvFront;
     document.getElementById("dvPhTopRightInput").oninput = drawDvFront;
-
     ["dvPhXRange", "dvPhYRange", "dvPhWRange", "dvPhHRange"].forEach(id => {
       document.getElementById(id).oninput = e => {
         const val = Number(e.target.value);
-        if (id === "dvPhXRange") dvPhotoBox.x = val;
-        if (id === "dvPhYRange") dvPhotoBox.y = val;
-        if (id === "dvPhWRange") dvPhotoBox.w = val;
-        if (id === "dvPhHRange") dvPhotoBox.h = val;
+        if (id === "dvPhXRange") dvPhotoBox.x = val; if (id === "dvPhYRange") dvPhotoBox.y = val;
+        if (id === "dvPhWRange") dvPhotoBox.w = val; if (id === "dvPhHRange") dvPhotoBox.h = val;
         syncDvPhotoSliders(); drawDvFront();
       };
     });
-    document.getElementById("dvAutoFitPhotoBtn").onclick = () => { dvPhotoBox = { x: 634, y: 130, w: 220, h: 270 }; syncDvPhotoSliders(); drawDvFront(); };
+    document.getElementById("dvAutoFitPhotoBtn").onclick = () => { dvPhotoBox = { x: 636, y: 139, w: 220, h: 260 }; syncDvPhotoSliders(); drawDvFront(); };
 
     ["dvBarXRange", "dvBarYRange", "dvBarWRange", "dvBarHRange"].forEach(id => {
       document.getElementById(id).oninput = e => {
         const val = Number(e.target.value);
-        if (id === "dvBarXRange") dvBarBox.x = val;
-        if (id === "dvBarYRange") dvBarBox.y = val;
-        if (id === "dvBarWRange") dvBarBox.w = val;
-        if (id === "dvBarHRange") dvBarBox.h = val;
+        if (id === "dvBarXRange") dvBarBox.x = val; if (id === "dvBarYRange") dvBarBox.y = val;
+        if (id === "dvBarWRange") dvBarBox.w = val; if (id === "dvBarHRange") dvBarBox.h = val;
         syncDvBarSliders(); drawDvBack();
       };
     });
@@ -1379,32 +1312,36 @@ function adjustDvPhoto(id, step) {
     document.getElementById("dvbMoveDown").onclick = () => { const f = getDvbActive(); if (f) { f.y += 5; drawDvBack(); } };
     document.getElementById("dvbBlurRange").oninput = e => { const f = getDvbActive(); if (f) { f.blur = Number(e.target.value); document.getElementById("dvbBlurVal").textContent = f.blur; drawDvBack(); } };
 
+    // ✅ DV Front = FREE, DV Back = VIP ONLY
     document.getElementById("dvShowFrontBtn").onclick = () => { document.getElementById("dvFrontWrap").style.display = "block"; document.getElementById("dvBackWrap").style.display = "none"; document.getElementById("dvShowFrontBtn").className = "btn-primary"; document.getElementById("dvShowBackBtn").className = "btn-gray"; drawDvFront(); };
-    document.getElementById("dvShowBackBtn").onclick = () => { document.getElementById("dvFrontWrap").style.display = "none"; document.getElementById("dvBackWrap").style.display = "block"; document.getElementById("dvShowBackBtn").className = "btn-primary"; document.getElementById("dvShowFrontBtn").className = "btn-gray"; drawDvBack(); };
+    document.getElementById("dvShowBackBtn").onclick = () => {
+      if (!isVip && !isAdmin) { document.getElementById("payModal").style.display = "flex"; return; }
+      document.getElementById("dvFrontWrap").style.display = "none"; document.getElementById("dvBackWrap").style.display = "block";
+      document.getElementById("dvShowBackBtn").className = "btn-primary"; document.getElementById("dvShowFrontBtn").className = "btn-gray"; drawDvBack();
+    };
     document.getElementById("dvFrontBgUpload").onchange = e => loadImage(e.target.files[0], img => { dvFrontBg = img; drawDvFront(); });
     document.getElementById("dvBackBgUpload").onchange = e => loadImage(e.target.files[0], img => { dvBackBg = img; drawDvBack(); });
     document.getElementById("dvPhotoUpload").onchange = e => loadImage(e.target.files[0], img => { dvUserPhoto = img; drawDvFront(); });
     document.getElementById("dvSealUpload").onchange = e => loadImage(e.target.files[0], img => { dvSealImg = img; drawDvFront(); });
     document.getElementById("dvBarPngUpload").onchange = e => loadImage(e.target.files[0], img => { dvBarPngImg = img; drawDvBack(); });
     document.getElementById("dvQrTextInput").oninput = drawDvBack;
-    document.getElementById("downloadDvFrontBtn").onclick = () => downloadCanvas(dvFrontCanvas, "funny-dv-front.png");
-    document.getElementById("downloadDvBackBtn").onclick = () => downloadCanvas(dvBackCanvas, "funny-dv-back.png");
 
     function downloadCanvas(cnv, filename) { const a = document.createElement("a"); a.download = filename; a.href = cnv.toDataURL("image/png"); a.click(); }
-    document.getElementById("downloadBtn").onclick = () => { if (isVip || isAdmin) { drawCard(false); downloadCanvas(canvas, "funny-id-front-vip.png"); drawCard(true); } else document.getElementById("payModal").style.display = "flex"; };
-    document.getElementById("downloadFreeBtn").onclick = () => { document.getElementById("payModal").style.display = "none"; drawCard(true); downloadCanvas(canvas, "funny-id-preview.png"); };
-    document.getElementById("downloadBackBtn").onclick = () => downloadCanvas(backCanvas, "funny-id-back-vip.png");
-    document.getElementById("downloadMockupBtn").onclick = () => { drawMockup(); downloadCanvas(mockupCanvas, "funny-id-mockup-vip.png"); };
+    // ✅ Front ID, DV Front, and Card Holder (Front Only) download FREE
+    document.getElementById("downloadBtn").onclick = () => { drawCard(); downloadCanvas(canvas, "funny-id-front.png"); };
+    document.getElementById("downloadFreeBtn").onclick = () => { document.getElementById("payModal").style.display = "none"; drawCard(); downloadCanvas(canvas, "funny-id-front.png"); };
+    document.getElementById("downloadDvFrontBtn").onclick = () => { drawDvFront(); downloadCanvas(dvFrontCanvas, "funny-dv-front.png"); };
+    document.getElementById("downloadMockupBtn").onclick = () => { drawMockup(); downloadCanvas(mockupCanvas, "funny-id-mockup.png"); };
+    // 🔒 Back ID & DV Back download VIP ONLY
+    document.getElementById("downloadBackBtn").onclick = () => { if (!isVip && !isAdmin) { document.getElementById("payModal").style.display = "flex"; return; } downloadCanvas(backCanvas, "funny-id-back-vip.png"); };
+    document.getElementById("downloadDvBackBtn").onclick = () => { if (!isVip && !isAdmin) { document.getElementById("payModal").style.display = "flex"; return; } downloadCanvas(dvBackCanvas, "funny-dv-back-vip.png"); };
+
     document.getElementById("openPayBtn").onclick = () => document.getElementById("payModal").style.display = "flex";
     document.getElementById("closePayBtn").onclick = () => document.getElementById("payModal").style.display = "none";
     document.getElementById("resetBtn").onclick = () => { fields.forEach(f => f.value = ""); userPhoto = null; document.getElementById("photoUpload").value = ""; renderUI(); drawCard(); };
 
     document.querySelectorAll("#vipPlansGrid [data-plan]").forEach(btn => {
-      btn.onclick = () => {
-        document.querySelectorAll("#vipPlansGrid [data-plan]").forEach(b => b.classList.remove("active"));
-        btn.classList.add("active"); selectedPlanId = btn.dataset.plan; selectedPlanUsd = Number(btn.dataset.usd);
-        document.getElementById("selectedPlanPriceText").textContent = "$" + selectedPlanUsd;
-      };
+      btn.onclick = () => { document.querySelectorAll("#vipPlansGrid [data-plan]").forEach(b => b.classList.remove("active")); btn.classList.add("active"); selectedPlanId = btn.dataset.plan; selectedPlanUsd = Number(btn.dataset.usd); document.getElementById("selectedPlanPriceText").textContent = "$" + selectedPlanUsd; };
     });
     document.getElementById("copyWalletBtn").onclick = () => { const i = document.getElementById("walletAddrInput"); i.select(); navigator.clipboard.writeText(i.value); alert("Wallet Address ကို Copy ကူးပြီးပါပြီ။"); };
 
@@ -1447,49 +1384,35 @@ function adjustDvPhoto(id, step) {
     function renderAdminLists() {
       const fList = document.getElementById("fontListAdmin");
       fList.innerHTML = fonts.map((fn, idx) => `<div class="row-flex"><span>${fn.name}</span><button class="btn-danger" style="padding:2px 6px;" data-delfont="${idx}">x</button></div>`).join("");
-      fList.querySelectorAll("[data-delfont]").forEach(btn => btn.onclick = async () => {
-        if (fonts.length > 1) { fonts.splice(Number(btn.dataset.delfont), 1); renderUI(); renderBackUI(); renderDvUI(); await saveSettingsToFirebase("saveStatus1"); }
-      });
+      fList.querySelectorAll("[data-delfont]").forEach(btn => btn.onclick = async () => { if (fonts.length > 1) { fonts.splice(Number(btn.dataset.delfont), 1); renderUI(); renderBackUI(); renderDvUI(); await saveSettingsToFirebase("saveStatus1"); } });
       const rmList = document.getElementById("rmListAdmin");
       rmList.innerHTML = readymadeTemplates.map((t, idx) => `<div class="row-flex"><span>[${t.type.toUpperCase()}] ${t.name}</span><button class="btn-danger" style="padding:2px 6px;" data-delrm="${idx}">x</button></div>`).join("");
-      rmList.querySelectorAll("[data-delrm]").forEach(btn => btn.onclick = async () => {
-        readymadeTemplates.splice(Number(btn.dataset.delrm), 1); renderReadymadeButtons(); renderAdminLists(); await saveSettingsToFirebase("saveStatus2");
-      });
+      rmList.querySelectorAll("[data-delrm]").forEach(btn => btn.onclick = async () => { readymadeTemplates.splice(Number(btn.dataset.delrm), 1); renderReadymadeButtons(); renderAdminLists(); await saveSettingsToFirebase("saveStatus2"); });
       const fdList = document.getElementById("fieldListAdmin");
       fdList.innerHTML = fields.map((f, idx) => `<div class="row-flex"><input type="text" value="${f.label}" data-editlabel="${idx}" style="flex:1; padding:4px;" /><button class="btn-danger" style="padding:4px 8px;" data-delfield="${idx}">ဖျက်</button></div>`).join("");
       fdList.querySelectorAll("[data-editlabel]").forEach(inp => inp.oninput = e => fields[Number(inp.dataset.editlabel)].label = e.target.value);
-      fdList.querySelectorAll("[data-delfield]").forEach(btn => btn.onclick = async () => {
-        fields.splice(Number(btn.dataset.delfield), 1);
-        if (!fields.find(x => x.id === activeFieldId) && fields[0]) activeFieldId = fields[0].id;
-        renderUI(); drawCard(); await saveSettingsToFirebase("saveStatus3");
-      });
+      fdList.querySelectorAll("[data-delfield]").forEach(btn => btn.onclick = async () => { fields.splice(Number(btn.dataset.delfield), 1); if (!fields.find(x => x.id === activeFieldId) && fields[0]) activeFieldId = fields[0].id; renderUI(); drawCard(); await saveSettingsToFirebase("saveStatus3"); });
     }
 
     document.getElementById("addFontBtn").onclick = async () => {
       const n = document.getElementById("newFontName").value.trim(), fam = document.getElementById("newFontFamily").value.trim() || `'${n}', sans-serif`, u = document.getElementById("newFontUrl").value.trim();
-      if (!n) return alert("Font နာမည်ထည့်ပါ");
-      injectFontUrl(u); fonts.push({ name: n, family: fam, url: u });
+      if (!n) return alert("Font နာမည်ထည့်ပါ"); injectFontUrl(u); fonts.push({ name: n, family: fam, url: u });
       document.getElementById("newFontName").value = ""; document.getElementById("newFontFamily").value = ""; document.getElementById("newFontUrl").value = "";
       renderUI(); renderBackUI(); renderDvUI(); await saveSettingsToFirebase("saveStatus1");
     };
     document.getElementById("addRmBtn").onclick = async () => {
       const t = document.getElementById("newRmType").value, n = document.getElementById("newRmName").value.trim(), u = document.getElementById("newRmUrl").value.trim();
-      if (!n || !u) return alert("Readymade နာမည်နှင့် URL ထည့်ပါ");
-      readymadeTemplates.push({ type: t, name: n, url: u });
+      if (!n || !u) return alert("Readymade နာမည်နှင့် URL ထည့်ပါ"); readymadeTemplates.push({ type: t, name: n, url: u });
       document.getElementById("newRmName").value = ""; document.getElementById("newRmUrl").value = "";
       renderReadymadeButtons(); renderAdminLists(); await saveSettingsToFirebase("saveStatus2");
     };
     document.getElementById("addFieldBtn").onclick = async () => {
       const l = document.getElementById("newFieldLabel").value.trim(), v = document.getElementById("newFieldDefault").value.trim();
-      if (!l) return alert("Field အမည်ထည့်ပါ");
-      fields.push({ id: "f_" + Date.now(), label: l, value: v, x: 400, y: 200, size: 24, color: "#111111", font: fonts[0].family });
+      if (!l) return alert("Field အမည်ထည့်ပါ"); fields.push({ id: "f_" + Date.now(), label: l, value: v, x: 400, y: 200, size: 24, color: "#111111", font: fonts[0].family });
       document.getElementById("newFieldLabel").value = ""; document.getElementById("newFieldDefault").value = "";
       renderUI(); drawCard(); await saveSettingsToFirebase("saveStatus3");
     };
-    document.getElementById("adminShortcutIconInput").oninput = e => {
-      const prev = document.getElementById("adminShortcutIconPreview");
-      if (prev && e.target.value.trim()) prev.src = e.target.value.trim();
-    };
+    document.getElementById("adminShortcutIconInput").oninput = e => { const prev = document.getElementById("adminShortcutIconPreview"); if (prev && e.target.value.trim()) prev.src = e.target.value.trim(); };
     document.getElementById("saveGuideLinkBtn").onclick = () => saveSettingsToFirebase("saveStatusGuide", true);
     document.getElementById("saveShortcutIconBtn").onclick = () => saveSettingsToFirebase("saveStatusIcon", true);
     document.getElementById("saveVipPricesBtn").onclick = async () => {
