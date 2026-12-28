@@ -1209,7 +1209,7 @@
         drawPhotoCover(dvfctx, dvUserPhoto, dvPhotoBox.x, dvPhotoBox.y, dvPhotoBox.w, dvPhotoBox.h);
         drawPhotoOverlay(dvfctx, dvPhotoBox);
         if (dvFrontBg) {
-          dvfctx.save(); dvfctx.globalCompositeOperation = "screen"; dvfctx.globalAlpha = 0.70;
+          dvfctx.save(); dvfctx.globalCompositeOperation = "soft-light"; dvfctx.globalAlpha = 0.50;
           dvfctx.beginPath(); dvfctx.rect(dvPhotoBox.x, dvPhotoBox.y, dvPhotoBox.w, dvPhotoBox.h); dvfctx.clip();
           dvfctx.drawImage(dvFrontBg, 0, 0, dvFrontCanvas.width, dvFrontCanvas.height); dvfctx.restore();
         }
