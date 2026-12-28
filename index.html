@@ -788,8 +788,9 @@
           box.querySelectorAll(".btn-rm").forEach(b => b.classList.remove("active"));
           btn.classList.add("active");
           const url = btn.dataset.url;
-          if (!url) cb(null);
-          else loadImageUrl(url, cb);
+          if (!url) cb(null, btn.dataset.name);
+else loadImageUrl(url, img => cb(img, btn.dataset.name));
+
         };
       });
     }
@@ -799,7 +800,35 @@
       bindRmBar("frontReadymadeList", "front", img => { bgImage = img; drawCard(); });
       bindRmBar("backReadymadeList", "back", img => { backBgImage = img; drawBackCard(); });
       bindRmBar("dvFrontReadymadeList", "dvFront", img => { dvFrontBg = img; drawDvFront(); });
-      bindRmBar("dvBackReadymadeList", "dvBack", img => { dvBackBg = img; drawDvBack(); });
+            bindRmBar("dvBackReadymadeList", "dvBack", (img, name) => {
+        dvBackBg = img;
+        if (name === "E LICENCE") {
+          const eDefaults = {
+            dvIssuedMm: "၂၀၁၈", dvIssuedEn: "2018",
+            dvClassMm: "င", dvClassEn: "E",
+            dvVehMm: "မှတ်ပုံတင်ထားသော မည်သည့်ယာဉ်ကိုမဆိုမောင်းနှင်ခွင့်ရှိသည်။",
+            dvVehEn: "All Sorts of Registered Vehicle.",
+            dvAddrMm: "၇၊ ဇေယျာခေမာလမ်း၊ ၆ ရပ်ကွက်၊ မရမ်းကုန်းမြို့နယ်",
+            dvAddrEn: "7, ZAYYARKHAYMAR ST, 6 QTR, MAYANKON",
+            dvSerial: "Y-116074"
+          };
+          dvBackFields.forEach(f => { if (eDefaults[f.id] !== undefined) f.value = eDefaults[f.id]; });
+        } else {
+          const bDefaults = {
+            dvIssuedMm: "၂၀၀၄", dvIssuedEn: "2004",
+            dvClassMm: "ခ", dvClassEn: "B",
+            dvVehMm: "(၃)တန်အထိ ကိုယ်ပိုင်မော်တော်ယာဉ်များ",
+            dvVehEn: "Up to 3 tons (Except Commercial Vehicles)",
+            dvAddrMm: "၁၂၃၄၊ ပေါင်းလောင်းရပ်ကွက်၊ နေပြည်တော်",
+            dvAddrEn: "1234, PAUNG LAUNG QTR, NAY PYI TAW",
+            dvSerial: "Q1-048713"
+          };
+          dvBackFields.forEach(f => { if (bDefaults[f.id] !== undefined) f.value = bDefaults[f.id]; });
+        }
+        renderDvUI();
+        drawDvBack();
+      });
+
       bindRmBar("dvSealReadymadeList", "dvSeal", img => { dvSealImg = img; drawDvFront(); });
     }
 
