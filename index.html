@@ -1267,7 +1267,7 @@ else loadImageUrl(url, img => cb(img, btn.dataset.name));
     function drawDvFront() {
       dvfctx.clearRect(0, 0, dvFrontCanvas.width, dvFrontCanvas.height);
       if (dvFrontBg) {
-        dvfctx.save(); drawRoundRect(dvfctx, 18, 26, dvFrontCanvas.width - 36, dvFrontCanvas.height - 56, 60); dvfctx.clip();
+        dvfctx.save(); drawRoundRect(dvfctx, 18, 26, dvFrontCanvas.width - 36, dvFrontCanvas.height - 58, 60); dvfctx.clip();
         dvfctx.drawImage(dvFrontBg, 0, 0, dvFrontCanvas.width, dvFrontCanvas.height); dvfctx.restore();
       } else {
         const g = dvfctx.createLinearGradient(0, 0, dvFrontCanvas.width, dvFrontCanvas.height);
